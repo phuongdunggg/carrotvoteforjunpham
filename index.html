@@ -1,0 +1,2390 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARROT x JUN PHẠM | Bình Chọn Giải Mai Vàng Lần Thứ 32 - 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Identity Services & Google Drive Picker API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        carrot: {
+                            bg: '#FFF0BE',
+                            pastel: '#FFEDB9',
+                            light: '#FFA239',
+                            main: '#FFA259',
+                            dark: '#3b1806',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Giữ nguyên tông màu cam: Nền #FFF0BE, Cam đậm #FFA259, Cam nhạt #FFA239, Cam pastel #FFEDB9 */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFF0BE;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 162, 89, 0.35) 0px, transparent 55%),
+                radial-gradient(at 100% 10%, rgba(255, 162, 57, 0.30) 0px, transparent 55%),
+                radial-gradient(at 50% 100%, rgba(255, 237, 185, 0.75) 0px, transparent 60%);
+            color: #3b1806;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 252, 242, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 162, 89, 0.45);
+            box-shadow: 0 12px 32px -8px rgba(180, 83, 9, 0.12);
+        }
+        .carrot-text-gradient {
+            background: linear-gradient(135deg, #d95d09 0%, #FFA239 55%, #e65100 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .carrot-btn-gradient {
+            background: linear-gradient(135deg, #FFA259 0%, #FFA239 100%);
+        }
+        .carrot-btn-gradient:hover {
+            background: linear-gradient(135deg, #FFA239 0%, #f58216 100%);
+        }
+        /* Hide scrollbar for mobile horizontal nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        /* Căn chỉnh ngắt dòng cân đối cho tiêu đề và câu dài */
+        .balanced-text {
+            text-wrap: balance;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#FFA259] selection:text-white">
+
+    <!-- Floating Toast Notification (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Header & 5-Tab Navigation -->
+    <header class="sticky top-0 z-30 bg-[#FFF0BE]/95 backdrop-blur-md border-b border-[#FFA259]/45 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 pt-3 pb-2.5 space-y-2.5">
+            <!-- Top Brand Bar -->
+            <div class="flex items-center justify-between gap-2">
+                <!-- Right Wallet Balance, Google Account & Quick Vote CTA -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button onclick="switchTab('doi-qua')" title="Xem ví Carrot của bạn"
+                            class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FFEDB9] border border-[#FFA259] text-[#3b1806] text-xs font-bold hover:bg-[#FFA259]/25 transition cursor-pointer">
+                        <span>🥕</span>
+                        <span id="header-carrot-balance">0</span>
+                        <span class="hidden md:inline text-[#7c370b]">Carrot</span>
+                    </button>
+
+                    <!-- Nút Đăng nhập / Hồ sơ Google -->
+                    <div id="auth-header-slot">
+                        <button onclick="openAuthModal()"
+                                class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-[#FFA259] text-[#3b1806] text-xs font-bold hover:bg-[#FFEDB9] transition cursor-pointer shadow-sm">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+                                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                                <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                                <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+                            </svg>
+                            <span>Đăng nhập Google</span>
+                        </button>
+                    </div>
+
+                    <a href="https://giaimaivang.com.vn/jun-pham-245261202165128489.htm" target="_blank" rel="noopener noreferrer"
+                       class="carrot-btn-gradient text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-full shadow-md shadow-[#FFA259]/40 hover:scale-105 active:scale-95 transition flex items-center gap-1.5 shrink-0">
+                        <span>Vote Ngay</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5 Main Navigation Tabs -->
+            <nav aria-label="Menu chính" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button data-tab="trang-chu" onclick="switchTab('trang-chu')"
+                        class="nav-tab active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>1. Trang chủ</span>
+                </button>
+                <button data-tab="tuoi-nuoc" onclick="switchTab('tuoi-nuoc')"
+                        class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="droplets" class="w-4 h-4"></i>
+                    <span>2. Carrot tưới nước</span>
+                </button>
+                <button data-tab="thu-hoach" onclick="switchTab('thu-hoach')"
+                        class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                    <span>3. Thu hoạch Carrot</span>
+                </button>
+                <button data-tab="doi-qua" onclick="switchTab('doi-qua')"
+                        class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="gift" class="w-4 h-4"></i>
+                    <span>4. Đổi Carrot lấy quà</span>
+                </button>
+                <button data-tab="bang-tin" onclick="switchTab('bang-tin')"
+                        class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="megaphone" class="w-4 h-4"></i>
+                    <span>5. Bảng tin Carrot</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container (Shows 1 selected tab at a time so layout stays clean) -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- MỤC 1: TRANG CHỦ                                                      -->
+        <!-- Bao gồm: Hạng mục vote Jun Phạm, Hướng dẫn bình chọn, Hướng dẫn web,  -->
+        <!-- Check-in Carrot                                                       -->
+        <!-- ===================================================================== -->
+        <div id="tab-trang-chu" class="tab-panel active space-y-8">
+            <!-- Hero & Hạng mục vote cho Jun Phạm -->
+            <section class="glass-card rounded-3xl p-6 sm:p-8 overflow-hidden relative">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#FFA259]/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA259] text-[#7c370b] text-xs font-bold">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-[#e65100]"></i>
+                            <span>Vòng Bầu Chọn Giải Mai Vàng Lần Thứ 32 - 2026</span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-snug text-[#3b1806] balanced-text">
+                            Cùng <span class="text-[#e65100]">Carrot</span> Đưa <span class="carrot-text-gradient font-extrabold">JUN PHẠM</span><br class="hidden sm:inline"> Chạm Cúp Mai Vàng!
+                        </h1>
+
+                        <!-- Hạng mục trọng tâm -->
+                        <div class="bg-[#FFEDB9] border-2 border-[#FFA259] rounded-2xl p-4 text-left flex items-center gap-4 shadow-sm">
+                            <div class="w-12 h-12 rounded-2xl carrot-btn-gradient flex items-center justify-center shrink-0 text-white shadow">
+                                <i data-lucide="trophy" class="w-6 h-6"></i>
+                            </div>
+                            <div class="space-y-0.5">
+                                <p class="text-[11px] uppercase tracking-wider text-[#c2410c] font-bold">Hạng mục vote trọng điểm</p>
+                                <p class="text-base sm:text-lg font-bold text-[#3b1806] leading-snug">Nam ca sĩ được yêu thích nhất</p>
+                                <p class="text-xs text-[#5c2808] font-medium leading-relaxed">
+                                    Nghệ sĩ: <strong>Jun Phạm</strong> • Ca khúc: <em>Rồi Sẽ Qua</em><br class="sm:hidden"> • Thời gian: 04/12/2026 – 22/01/2027
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                            <a href="https://giaimaivang.com.vn/jun-pham-245261202165128489.htm" target="_blank" rel="noopener noreferrer"
+                               class="w-full sm:w-auto carrot-btn-gradient text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-[#FFA259]/40 hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2">
+                                <i data-lucide="vote" class="w-5 h-5"></i>
+                                <span>BÌNH CHỌN CHO JUN PHẠM</span>
+                            </a>
+                            <button onclick="copyVoteLink()"
+                                    class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#3b1806] font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4 text-[#e65100]"></i>
+                                <span>Copy link vote</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ảnh Jun Phạm -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-[300px] aspect-[3/4] rounded-3xl overflow-hidden border-4 border-[#FFA259] shadow-xl bg-[#FFEDB9] animate-float">
+                            <!-- ===================================================================== -->
+                            <!-- [VỊ TRÍ 1 - ĐÍNH KÈM ẢNH CHÍNH JUN PHẠM]                             -->
+                            <!-- ===================================================================== -->
+                            <img src="Jun Mai Vàng.jpg" 
+                                 onerror="this.src='https://placehold.co/600x800/FFA259/FFFFFF?text=JUN+PH%E1%BA%A0M%0AMai+V%C3%A0ng+2026'"
+                                 alt="Jun Phạm - Nam ca sĩ được yêu thích nhất" 
+                                 class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#3b1806]/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 text-left">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#FFA259] text-white font-bold text-[10px] uppercase tracking-wider mb-1">Mai Vàng 2026</span>
+                                <h2 class="text-xl font-bold text-white leading-none">JUN PHẠM</h2>
+                                <p class="text-xs text-[#FFEDB9] mt-1 font-semibold">Nam ca sĩ được yêu thích nhất</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hướng dẫn bình chọn & Hướng dẫn sử dụng trang web (2 cột gọn gàng) -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Cột 1: Hướng dẫn bình chọn -->
+                <div class="glass-card rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-[#FFA259]/35 pb-3">
+                        <div class="w-9 h-9 rounded-xl carrot-btn-gradient text-white flex items-center justify-center">
+                            <i data-lucide="list-checks" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-[#3b1806]">Hướng Dẫn Bình Chọn Mai Vàng</h2>
+                            <p class="text-xs text-[#7c370b]">4 bước đơn giản để phiếu bầu hợp lệ</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-xs sm:text-sm">
+                        <div class="flex gap-3 p-3 rounded-2xl bg-[#FFF0BE]/70 border border-[#FFA259]/40">
+                            <span class="w-6 h-6 rounded-lg carrot-btn-gradient text-white font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                            <p class="text-[#3b1806]">Bấm nút <strong>"Bình Chọn Cho Jun Phạm"</strong> để mở cổng bầu chọn chính thức của Báo Người Lao Động.</p>
+                        </div>
+                        <div class="flex gap-3 p-3 rounded-2xl bg-[#FFF0BE]/70 border border-[#FFA259]/40">
+                            <span class="w-6 h-6 rounded-lg carrot-btn-gradient text-white font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                            <p class="text-[#3b1806]">Đăng nhập nhanh bằng <strong>Số điện thoại</strong> hoặc <strong>Email / Google</strong> và xác thực tài khoản.</p>
+                        </div>
+                        <div class="flex gap-3 p-3 rounded-2xl bg-[#FFF0BE]/70 border border-[#FFA259]/40">
+                            <span class="w-6 h-6 rounded-lg carrot-btn-gradient text-white font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                            <p class="text-[#3b1806]">Chọn đúng hạng mục <strong class="text-[#c2410c]">Nam ca sĩ được yêu thích nhất</strong>, bấm chọn <strong class="text-[#e65100]">Jun Phạm</strong> và xác nhận.</p>
+                        </div>
+                        <div class="flex gap-3 p-3 rounded-2xl bg-[#FFF0BE]/70 border border-[#FFA259]/40">
+                            <span class="w-6 h-6 rounded-lg carrot-btn-gradient text-white font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+                            <p class="text-[#3b1806]"><strong>Chụp màn hình</strong> phiếu bầu thành công để tải lên mục <em>"Thu hoạch Carrot"</em> đổi quà!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Hướng dẫn sử dụng trang web -->
+                <div class="glass-card rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-[#FFA259]/35 pb-3">
+                        <div class="w-9 h-9 rounded-xl bg-[#FFEDB9] border border-[#FFA259] text-[#e65100] flex items-center justify-center">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-[#3b1806]">Hướng Dẫn Sử Dụng Trang Web</h2>
+                            <p class="text-xs text-[#7c370b]">Khám phá 5 khu vực đồng hành cùng chiến dịch</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs sm:text-sm text-[#3b1806]">
+                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA259]/50">
+                            <p class="font-bold text-[#c2410c]">💧 Mục 2 - Carrot tưới nước:</p>
+                            <p class="text-xs text-[#5c2808] mt-0.5 leading-relaxed">Xem mã QR quỹ vote team, gửi link Google Drive minh chứng và theo dõi bảng tri ân.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA259]/50">
+                            <p class="font-bold text-[#c2410c]">🌱 Mục 3 - Thu hoạch Carrot:</p>
+                            <p class="text-xs text-[#5c2808] mt-0.5 leading-relaxed">Đăng nhập Google, nhập điểm vote & gửi link Google Drive ảnh minh chứng để nhận <strong>Carrot</strong>.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA259]/50">
+                            <p class="font-bold text-[#c2410c]">🎁 Mục 4 - Đổi Carrot lấy quà:</p>
+                            <p class="text-xs text-[#5c2808] mt-0.5 leading-relaxed">Quy ước <strong>3 điểm vote = 1 lượt vote = 1 Carrot</strong>. Dùng Carrot đổi quà hoặc tải quà tặng lên.</p>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA259]/50">
+                            <p class="font-bold text-[#c2410c]">📢 Mục 5 - Bảng tin Carrot:</p>
+                            <p class="text-xs text-[#5c2808] mt-0.5 leading-relaxed">Đăng tải và cập nhật các project, giveaway khều vote/donate từ cộng đồng Carrot.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Check-in Carrot -->
+            <section class="glass-card rounded-3xl p-6 border-2 border-[#FFA259]/60 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#FFA259]/30 pb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#e65100] mb-1">
+                            <span>🥕 ĐIỂM DANH HÀNG NGÀY</span>
+                            <span>•</span>
+                            <span>Tổng cộng: <strong id="carrot-count" class="text-[#3b1806]">1,989</strong> lượt Carrot check-in</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-[#3b1806]">Check-in Carrot & Gửi Lời Chúc Jun Phạm</h2>
+                    </div>
+
+                    <button id="btn-checkin" onclick="handleCarrotCheckin()"
+                            class="carrot-btn-gradient text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-[#FFA259]/35 hover:scale-105 active:scale-95 transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>Check-in Hôm Nay (+1 Carrot)</span>
+                    </button>
+                </div>
+
+                <!-- Form lời chúc -->
+                <form onsubmit="submitCheer(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <input type="text" id="carrot-name" placeholder="Tên Carrot của bạn..." maxlength="30" required
+                           class="sm:col-span-4 px-4 py-3 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] placeholder-[#7c370b]/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                    <input type="text" id="carrot-msg" placeholder="Viết lời nhắn cổ vũ Jun Phạm..." maxlength="120" required
+                           class="sm:col-span-6 px-4 py-3 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] placeholder-[#7c370b]/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                    <button type="submit"
+                            class="sm:col-span-2 carrot-btn-gradient text-white font-bold text-sm py-3 rounded-xl shadow hover:brightness-105 transition cursor-pointer">
+                        Gửi Lời Chúc
+                    </button>
+                </form>
+                <!-- Danh sách lời chúc -->
+                <div id="cheer-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                <!-- Khung duyệt lời chúc dành riêng cho Admin -->
+                <div id="pending-cheers-section" class="hidden pt-3 border-t border-[#FFA259]/35 space-y-2.5">
+                    <p class="text-xs font-bold text-[#c2410c]">🛡️ [Admin Team] Lời Chúc Đang Chờ Duyệt:</p>
+                    <div id="pending-cheers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- MỤC 2: CARROT TƯỚI NƯỚC                                               -->
+        <!-- Bao gồm: Mã QR & TK quỹ, Form điền thông tin (bảo mật số tiền/email + -->
+        <!-- nút link Google Form team), Bảng cập nhật tên & lời chúc người ủng hộ  -->
+        <!-- ===================================================================== -->
+        <div id="tab-tuoi-nuoc" class="tab-panel space-y-8">
+            <div class="text-center space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#e65100]">JUNRISE - ALL FOR JUN PHẠM</span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#3b1806] balanced-text">💧 Carrot Tưới Nước — Góp Quỹ “Hái” Mai</h1>
+                <p class="text-xs sm:text-sm text-[#5c2808] max-w-2xl mx-auto leading-relaxed balanced-text">
+                    Chiến dịch <strong>“Thuận” Gió Hái “Mai”</strong> — Chung tay tiếp nguồn dinh dưỡng cho vườn cà rốt đẩy vote hạng mục <strong>Nam ca sĩ được yêu thích nhất</strong>.
+                </p>
+            </div>
+
+            <!-- Phần 1: Mã QR và Thông tin tài khoản quỹ donate -->
+            <section class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-[#FFA259]/60">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- QR Box -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="bg-[#FFEDB9] p-4 rounded-3xl shadow-lg border-4 border-[#FFA259] w-full max-w-[260px]">
+                            <div class="text-center mb-2">
+                                <span class="inline-block px-3 py-0.5 rounded-full bg-[#3b1806] text-[#FFF0BE] text-[10px] font-bold uppercase">
+                                    VietQR • Ngân hàng MSB
+                                </span>
+                            </div>
+                            <div class="aspect-square rounded-2xl overflow-hidden bg-white flex items-center justify-center p-1 border border-[#FFA259]/40">
+                                <!-- ===================================================================== -->
+                                <!-- [VỊ TRÍ 2 - ĐÍNH KÈM ẢNH MÃ QR DONATE]                                -->
+                                <!-- ===================================================================== -->
+                                <img src="https://img.vietqr.io/image/MSB-4202011994-qr_only.png?accountName=VUONG%20NGOC%20SON%20DUY&addInfo=CARROT%20TUOI%20NUOC%20JUN%20PHAM"
+                                     onerror="this.src='https://placehold.co/400x400/ffffff/3b1806?text=QR+MSB+4202011994'"
+                                     alt="Mã QR Donate Quỹ Vote Jun Phạm - MSB 4202011994"
+                                     class="w-full h-full object-contain">
+                            </div>
+                            <div class="mt-2.5 text-center border-t border-[#3b1806]/15 pt-2">
+                                <p class="text-xs font-bold text-[#3b1806]">VUONG NGOC SON DUY</p>
+                                <p class="text-[11px] font-bold text-[#c2410c]">4202011994 • MSB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bank Info -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA259] text-[#7c370b] text-xs font-bold">
+                            <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#e65100]"></i>
+                            <span>THÔNG TIN TÀI KHOẢN TIẾP NHẬN QUỸ</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-[#FFF0BE]/80 border border-[#FFA259]/50 rounded-2xl p-3.5">
+                                <p class="text-[11px] uppercase text-[#7c370b] font-bold">Ngân hàng</p>
+                                <p class="text-base font-bold text-[#3b1806]">Ngân hàng MSB</p>
+                            </div>
+                            <div class="bg-[#FFF0BE]/80 border border-[#FFA259]/50 rounded-2xl p-3.5">
+                                <p class="text-[11px] uppercase text-[#7c370b] font-bold">Chủ tài khoản</p>
+                                <p class="text-base font-bold text-[#c2410c]">VUONG NGOC SON DUY</p>
+                            </div>
+                            <div class="sm:col-span-2 bg-[#FFEDB9] border-2 border-[#FFA259] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-[11px] uppercase text-[#7c370b] font-bold">Số tài khoản</p>
+                                    <p class="text-2xl font-bold tracking-wider text-[#3b1806] font-mono">4202011994</p>
+                                </div>
+                                <button onclick="copyBankAccount()"
+                                        class="carrot-btn-gradient text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:brightness-105 transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span>Sao chép STK</span>
+                                </button>
+                            </div>
+                            <div class="sm:col-span-2 bg-[#FFF0BE]/80 border border-[#FFA259]/50 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[11px] uppercase text-[#7c370b] font-bold">Nội dung chuyển khoản</p>
+                                    <p class="text-sm font-bold text-[#c2410c]">[Tên Carrot] ung ho quy vote Jun Pham</p>
+                                </div>
+                                <button onclick="copyTransferNote()"
+                                        class="px-3 py-2 rounded-xl bg-[#FFEDB9] border border-[#FFA259] text-[#3b1806] font-bold text-xs transition inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                                    <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-[#e65100]"></i>
+                                    <span>Copy nội dung</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phần 2 & 3: Form điền thông tin ủng hộ + Bảng cập nhật công khai -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Cột trái: Form điền thông tin + Link Google Form của team -->
+                <section class="lg:col-span-6 glass-card rounded-3xl p-6 space-y-4">
+                    <div class="flex items-start justify-between gap-2 border-b border-[#FFA259]/35 pb-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-[#3b1806]">Gửi Xác Nhận Tưới Nước</h2>
+                            <p class="text-xs text-[#7c370b]">Tên & lời chúc sẽ hiển thị lên bảng tri ân bên cạnh.</p>
+                        </div>
+                        <!-- ===================================================================== -->
+                        <!-- [VỊ TRÍ 3 - LINK GOOGLE FORM DONATE CỦA TEAM]                         -->
+                        <!-- Thay dấu # trong href="#" bằng link Google Form của team bạn          -->
+                        <!-- ===================================================================== -->
+                        <a id="link-gg-form-donate" 
+                           href="https://docs.google.com/forms/" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="shrink-0 px-3 py-1.5 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#c2410c] text-xs font-bold inline-flex items-center gap-1 transition">
+                            <span>Mở Google Form</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+
+                    <!-- Security Note -->
+                    <div class="p-3 rounded-2xl bg-[#FFEDB9]/80 border border-[#FFA259] flex items-start gap-2.5 text-xs text-[#5c2808] leading-relaxed">
+                        <i data-lucide="lock" class="w-4 h-4 text-[#e65100] shrink-0 mt-0.5"></i>
+                        <span><strong>Cam kết bảo mật:</strong> <em>Số tiền ủng hộ</em>, <em>Email</em> và <em>Link Google Drive minh chứng</em> được ẩn hoàn toàn trên bảng công khai, chỉ gửi về cho team đối soát.</span>
+                    </div>
+
+                    <form onsubmit="submitDonationRecord(event)" class="space-y-3 text-sm">
+                        <div>
+                            <label class="block text-xs font-bold text-[#3b1806] mb-1">Tên người ủng hộ (Công khai) *</label>
+                            <input type="text" id="donate-name" required maxlength="40" placeholder="VD: Carrot Nhà Jun / Bạn Cà Rốt Nhỏ"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-[#3b1806] mb-1 flex items-center gap-1">
+                                    <span>Số tiền ủng hộ (Bảo mật) *</span>
+                                    <i data-lucide="eye-off" class="w-3 h-3 text-[#7c370b]"></i>
+                                </label>
+                                <input type="text" id="donate-amount" required placeholder="VD: 100.000đ"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#3b1806] mb-1 flex items-center gap-1">
+                                    <span>Email liên hệ (Bảo mật) *</span>
+                                    <i data-lucide="eye-off" class="w-3 h-3 text-[#7c370b]"></i>
+                                </label>
+                                <input type="email" id="donate-email" required placeholder="carrot@email.com"
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-[#3b1806] mb-1">Ghi chú / Lời chúc gửi Jun Phạm (Công khai) *</label>
+                            <textarea id="donate-note" rows="2" required maxlength="140" placeholder="Lời chúc sẽ hiện trực tiếp trên Bảng Tri Ân..."
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]"></textarea>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-[#3b1806] flex items-center gap-1">
+                                    <span>Ảnh minh chứng chuyển khoản (Bảo mật) *</span>
+                                    <i data-lucide="shield" class="w-3 h-3 text-[#e65100]"></i>
+                                </label>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <button type="button" onclick="openGoogleDrivePicker('donate-proof', 'donate-proof-badge')"
+                                        class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#3b1806] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
+                                    <i data-lucide="folder-up" class="w-4 h-4 text-[#e65100]"></i>
+                                    <span>Chèn tệp</span>
+                                </button>
+                                <input type="url" id="donate-proof" required placeholder="Chọn tệp từ Drive hoặc dán link Google Drive..."
+                                       class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                            </div>
+                            <p id="donate-proof-badge" class="hidden text-[11px] font-bold text-emerald-700 mt-1"></p>
+                            <p class="text-[11px] text-[#7c370b] mt-1">Bấm <strong>"Chèn tệp"</strong> để chọn ảnh trực tiếp từ Google Drive cá nhân (tự động cấp quyền xem cho team).</p>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full carrot-btn-gradient text-white font-bold text-sm py-3.5 rounded-2xl shadow-md hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Gửi Thông Tin & Cập Nhật Bảng Tri Ân</span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Cột phải: Bảng cập nhật người ủng hộ (Chỉ hiện Tên & Lời chúc) -->
+                <section class="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-[#FFA259]/35 pb-3">
+                            <div>
+                                <h2 class="text-lg font-bold text-[#3b1806]">Bảng Cập Nhật Người Ủng Hộ</h2>
+                                <p class="text-xs text-[#7c370b]">Hiển thị công khai Tên & Lời chúc (Bảo mật số tiền)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA259] text-xs font-bold text-[#c2410c]">
+                                <span id="donor-total-count">4</span> lượt tưới nước
+                            </span>
+                        </div>
+
+                        <!-- Danh sách người ủng hộ -->
+                        <div id="donor-board-list" class="space-y-2.5 max-h-[390px] overflow-y-auto pr-1">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <!-- Khung duyệt người ủng hộ dành riêng cho Admin -->
+                        <div id="pending-donors-section" class="hidden pt-3 border-t border-[#FFA259]/35 space-y-2">
+                            <p class="text-xs font-bold text-[#c2410c]">🛡️ [Admin Team] Lượt Tưới Nước Chờ Duyệt:</p>
+                            <div id="pending-donors-list" class="space-y-2 max-h-[200px] overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-[#FFA259]/30 text-[11px] text-[#7c370b] flex items-center justify-between">
+                        <span>Đồng bộ từ form xác nhận & dữ liệu Google Form của team</span>
+                        <span class="font-bold text-[#e65100]">🧡 Cảm ơn Carrot!</span>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- MỤC 3: THU HOẠCH CARROT                                               -->
+        <!-- Đăng nhập Google, tự nhập số điểm bình chọn & gửi link Google Drive   -->
+        <!-- ===================================================================== -->
+        <div id="tab-thu-hoach" class="tab-panel space-y-8">
+            <div class="text-center space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#e65100]">GHI NHẬN BÌNH CHỌN</span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#3b1806] balanced-text">🌱 Thu Hoạch Carrot</h1>
+                <p class="text-xs sm:text-sm text-[#5c2808] max-w-xl mx-auto leading-relaxed balanced-text">
+                    Nhập số điểm bình chọn trong ảnh và gửi link <strong>Google Drive</strong> minh chứng. Team sẽ duyệt và cộng <strong>Carrot</strong> vào tài khoản Google của bạn!
+                </p>
+            </div>
+
+            <!-- Thanh trạng thái Tài khoản & Ví Carrot -->
+            <section class="glass-card rounded-3xl p-5 sm:p-6 border-2 border-[#FFA259] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl carrot-btn-gradient flex items-center justify-center text-3xl shadow-md shrink-0">
+                        🥕
+                    </div>
+                    <div>
+                        <p id="harvest-user-label" class="text-xs font-bold uppercase text-[#7c370b]">Chưa đăng nhập tài khoản Google</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-[#3b1806]">
+                            <span id="harvest-carrot-balance">0</span> <span class="text-base text-[#e65100]">Carrot</span>
+                        </p>
+                        <p class="text-xs text-[#5c2808]">Quy ước: <strong>3 điểm bình chọn = 1 lượt bình chọn = 1 Carrot</strong></p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                    <button id="harvest-login-prompt-btn" onclick="openAuthModal()"
+                            class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white border border-[#FFA259] text-[#3b1806] font-bold text-xs sm:text-sm shadow-sm hover:bg-[#FFEDB9] transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="log-in" class="w-4 h-4 text-[#e65100]"></i>
+                        <span>Đăng nhập Google để ghi nhận</span>
+                    </button>
+                    <button onclick="switchTab('doi-qua')"
+                            class="w-full sm:w-auto carrot-btn-gradient text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow hover:scale-105 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
+                        <span>Đổi Quà Ngay</span>
+                    </button>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Form tự nhập số điểm & dán link Google Drive -->
+                <section class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
+                    <div class="border-b border-[#FFA259]/35 pb-3">
+                        <h2 class="text-lg font-bold text-[#3b1806]">Gửi Minh Chứng Bình Chọn</h2>
+                        <p id="proof-account-note" class="text-xs text-[#7c370b] mt-0.5">Tự động ghi nhận theo tài khoản Google của bạn</p>
+                    </div>
+
+                    <form onsubmit="submitVoteProof(event)" class="space-y-3.5 text-sm">
+                        <div>
+                            <label class="block text-xs font-bold text-[#3b1806] mb-1">Số điểm bình chọn trong ảnh *</label>
+                            <input type="number" id="proof-points" required min="3" step="1" placeholder="VD: 3, 6, 9, 15, 30..."
+                                   oninput="updateCalculatedCarrots()"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-bold focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                            <div class="mt-1.5 px-3 py-2 rounded-xl bg-[#FFEDB9]/80 border border-[#FFA259]/60 flex items-center justify-between text-xs">
+                                <span class="text-[#5c2808] font-medium">Quy đổi dự kiến (3 điểm = 1 Carrot):</span>
+                                <span id="calculated-carrot-preview" class="font-bold text-[#c2410c]">0 lượt = 0 🥕</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs font-bold text-[#3b1806]">Ảnh minh chứng bình chọn *</label>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <button type="button" onclick="openGoogleDrivePicker('proof-drive-link', 'proof-drive-badge')"
+                                        class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#3b1806] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
+                                    <i data-lucide="folder-up" class="w-4 h-4 text-[#e65100]"></i>
+                                    <span>Chèn tệp</span>
+                                </button>
+                                <input type="url" id="proof-drive-link" required placeholder="Chọn ảnh từ Drive hoặc dán link Google Drive..."
+                                       class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                            </div>
+                            <p id="proof-drive-badge" class="hidden text-[11px] font-bold text-emerald-700 mt-1"></p>
+                            <p class="text-[11px] text-[#7c370b] mt-1 leading-relaxed">
+                                Bấm nút <strong>"Chèn tệp"</strong> để mở trình chọn ảnh trực tiếp từ Google Drive của bạn.
+                            </p>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full carrot-btn-gradient text-white font-bold text-sm py-3.5 rounded-2xl shadow-md hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                            <span>Gửi Minh Chứng Để Team Duyệt</span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Lịch sử minh chứng & Duyệt quy đổi Carrot -->
+                <section class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#FFA259]/35 pb-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-[#3b1806]">Lịch Sử Ghi Nhận & Duyệt Phiếu</h2>
+                            <p class="text-xs text-[#7c370b]">Team kiểm duyệt và cộng Carrot vào ví của bạn</p>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFEDB9] text-[#c2410c] border border-[#FFA259]">
+                            3 điểm = 1 lượt = 1 🥕
+                        </span>
+                    </div>
+
+                    <div id="proof-history-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- MỤC 4: ĐỔI CARROT LẤY QUÀ                                             -->
+        <!-- Quy ước: 3 điểm = 1 lượt = 1 Carrot + Gallery quà + Tải ảnh quà lên   -->
+        <!-- ===================================================================== -->
+        <div id="tab-doi-qua" class="tab-panel space-y-8">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#e65100]">GIAN HÀNG QUÀ TẶNG CARROT</span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#3b1806] balanced-text">🎁 Đổi Carrot Lấy Quà</h1>
+                <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA259] text-xs sm:text-sm font-bold text-[#3b1806]">
+                    <span>Quy ước quy đổi:</span>
+                    <span class="text-[#c2410c]">3 điểm bình chọn = 1 lượt bình chọn = 1 Carrot 🥕</span>
+                </div>
+            </div>
+
+            <!-- Thanh công cụ số dư & nút tải ảnh quà mới lên -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🥕</span>
+                    <p class="text-xs sm:text-sm font-bold text-[#3b1806]">
+                        Ví của bạn: <span id="shop-carrot-balance" class="text-lg sm:text-xl text-[#e65100]">0</span> Carrot
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button onclick="toggleGiftSubmitModal(true)"
+                            class="px-4 py-2 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#3b1806] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="image-plus" class="w-4 h-4 text-[#e65100]"></i>
+                        <span>Đóng góp gian hàng</span>
+                    </button>
+                    <button onclick="switchTab('thu-hoach')"
+                            class="px-4 py-2 rounded-xl carrot-btn-gradient text-white text-xs font-bold shadow cursor-pointer">
+                        + Thu hoạch Carrot
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách quà đang chờ team duyệt (Chỉ hiển thị khi Admin của team đăng nhập) -->
+            <section id="pending-gifts-section" class="hidden glass-card rounded-3xl p-5 border-2 border-[#FFA259] space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm sm:text-base font-bold text-[#3b1806]">🛡️ [Admin Team] Quà Tặng Đang Chờ Duyệt</h2>
+                    <span class="text-[11px] font-bold text-[#c2410c]">Chỉ Team Vote mới thấy mục này</span>
+                </div>
+                <div id="pending-gifts-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- Gallery Quà Tặng: Ảnh quà ở trên, thông tin quà ở dưới -->
+            <section id="gift-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered by JS -->
+            </section>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- MỤC 5: BẢNG TIN CARROT                                                -->
+        <!-- Tương tự mục "Hoạt động": Tải lên các project, giveaway của Carrot    -->
+        <!-- khều vote hoặc donate cho chiến dịch                                  -->
+        <!-- ===================================================================== -->
+        <div id="tab-bang-tin" class="tab-panel space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#e65100]">HOẠT ĐỘNG CỘNG ĐỒNG</span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#3b1806]">📢 Bảng Tin Carrot</h1>
+                    <p class="text-sm text-[#5c2808]">Nơi tổng hợp các Project, Giveaway, Minigame khều vote & donate từ nhà Carrot.</p>
+                </div>
+
+                <button onclick="togglePostModal(true)"
+                        class="carrot-btn-gradient text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-lg shadow-[#FFA259]/35 hover:scale-105 transition flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Đăng Project / Giveaway</span>
+                </button>
+            </div>
+
+            <!-- Bộ lọc loại hoạt động -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterPosts('ALL')" data-filter="ALL" class="post-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition">Tất cả hoạt động</button>
+                <button onclick="filterPosts('GIVEAWAY')" data-filter="GIVEAWAY" class="post-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition">🎁 Giveaway Khều Vote</button>
+                <button onclick="filterPosts('PROJECT')" data-filter="PROJECT" class="post-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition">✨ Project Tiếp Sức</button>
+                <button onclick="filterPosts('DONATE')" data-filter="DONATE" class="post-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition">💧 Kêu Gọi Tưới Nước</button>
+            </div>
+
+            <!-- Danh sách bài đăng chờ duyệt (Chỉ hiển thị cho Admin Team Vote) -->
+            <section id="pending-posts-section" class="hidden glass-card rounded-3xl p-5 border-2 border-[#FFA259] space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm sm:text-base font-bold text-[#3b1806]">🛡️ [Admin Team] Bài Đăng Bảng Tin Chờ Duyệt</h2>
+                    <span class="text-[11px] font-bold text-[#c2410c]">Duyệt để hiển thị công khai lên web</span>
+                </div>
+                <div id="pending-posts-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </section>
+
+            <!-- Danh sách bài đăng hoạt động -->
+            <section id="community-posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Rendered by JS -->
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Modal Đăng Project / Giveaway cho Mục 5 -->
+    <div id="post-modal" class="fixed inset-0 z-50 hidden bg-[#3b1806]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFF0BE] border-2 border-[#FFA259] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#FFA259]/40 pb-3">
+                <h3 class="text-lg font-bold text-[#3b1806]">Đăng Hoạt Động Mới Lên Bảng Tin</h3>
+                <button onclick="togglePostModal(false)" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#3b1806] hover:bg-[#FFA259]/30 cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitCommunityPost(event)" class="space-y-3 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#3b1806] mb-1">Phân loại hoạt động *</label>
+                        <select id="post-type" class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#FFA259] font-bold text-[#3b1806]">
+                            <option value="GIVEAWAY">🎁 Giveaway Khều Vote</option>
+                            <option value="PROJECT">✨ Project Tiếp Sức</option>
+                            <option value="DONATE">💧 Kêu Gọi Tưới Nước</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#3b1806] mb-1">Người tổ chức (Tên Carrot) *</label>
+                        <input type="text" id="post-author" required maxlength="35" placeholder="VD: Trạm Cà Rốt Miền Nam"
+                               class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#FFA259] font-medium text-[#3b1806]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Tiêu đề Project / Giveaway *</label>
+                    <input type="text" id="post-title" required maxlength="80" placeholder="VD: [GA] Tặng 10 Set Card Jun Phạm khi đạt 500 vote hôm nay!"
+                           class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#FFA259] font-medium text-[#3b1806]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Nội dung chi tiết & Thể lệ tham gia *</label>
+                    <textarea id="post-desc" rows="3" required maxlength="300" placeholder="Mô tả thể lệ khều vote, cách thức nhận quà giveaway hoặc link tham gia..."
+                              class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#FFA259] font-medium text-[#3b1806]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Link bài viết gốc (Threads / Facebook / X) (Không bắt buộc)</label>
+                    <input type="url" id="post-link" placeholder="https://..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] font-medium text-[#3b1806]">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-bold text-[#3b1806]">Ảnh poster hoạt động (Không bắt buộc)</label>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button type="button" onclick="openGoogleDrivePicker('post-image', 'post-image-badge')"
+                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#3b1806] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
+                            <i data-lucide="folder-up" class="w-4 h-4 text-[#e65100]"></i>
+                            <span>Chèn tệp</span>
+                        </button>
+                        <input type="url" id="post-image" placeholder="Chọn ảnh từ Drive hoặc dán link Google Drive..."
+                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-xs font-medium text-[#3b1806]">
+                    </div>
+                    <p id="post-image-badge" class="hidden text-[11px] font-bold text-emerald-700 mt-1"></p>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="togglePostModal(false)"
+                            class="px-4 py-2.5 rounded-xl bg-[#FFEDB9] border border-[#FFA259] text-[#3b1806] font-bold text-xs cursor-pointer">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">
+                        Đăng Lên Bảng Tin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Đăng Nhập / Đăng Ký Tài Khoản Google (Firebase Auth) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-[#3b1806]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFF0BE] border-2 border-[#FFA259] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#FFA259]/40 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🥕</span>
+                    <h3 class="text-lg font-bold text-[#3b1806]">Đăng Nhập / Đăng Ký Carrot</h3>
+                </div>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#3b1806] cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#5c2808] leading-relaxed">
+                Đăng nhập bằng tài khoản <strong>Google</strong> để đồng bộ ví <strong>Carrot</strong>, ghi nhận minh chứng bình chọn và đổi quà trên mọi thiết bị.
+            </p>
+
+            <!-- Đăng nhập Google OAuth thật qua Firebase -->
+            <button type="button" onclick="signInWithGooglePopup()"
+                    class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-[#FFEDB9] border-2 border-[#FFA259] text-[#3b1806] font-bold text-sm shadow flex items-center justify-center gap-2.5 transition cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                    <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                    <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+                </svg>
+                <span>Đăng Nhập Nhanh Với Google</span>
+            </button>
+
+            <div class="relative flex py-1 items-center">
+                <div class="flex-grow border-t border-[#FFA259]/50"></div>
+                <span class="flex-shrink mx-3 text-[11px] font-bold text-[#7c370b]">Hoặc nhập thông tin hồ sơ Carrot</span>
+                <div class="flex-grow border-t border-[#FFA259]/50"></div>
+            </div>
+
+            <form onsubmit="handleGoogleSignIn(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Địa chỉ Gmail của bạn *</label>
+                    <input type="email" id="google-email-input" required placeholder="tenban@gmail.com"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Tên hiển thị Carrot *</label>
+                    <input type="text" id="google-name-input" required maxlength="35" placeholder="VD: Cà Rốt Nhà Jun"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium focus:outline-none focus:ring-2 focus:ring-[#FFA259]">
+                </div>
+                <button type="submit"
+                        class="w-full py-3 px-4 rounded-2xl carrot-btn-gradient text-white font-bold text-sm shadow flex items-center justify-center gap-2 transition cursor-pointer">
+                    <span>Xác Nhận Hồ Sơ Carrot</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Đóng Góp Gian Hàng (Mục 4 - Tải Ảnh Quà Tặng Lên Chờ Team Duyệt) -->
+    <div id="gift-submit-modal" class="fixed inset-0 z-50 hidden bg-[#3b1806]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFF0BE] border-2 border-[#FFA259] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#FFA259]/40 pb-3">
+                <h3 class="text-lg font-bold text-[#3b1806]">Đóng Góp Gian Hàng Quà Tặng</h3>
+                <button onclick="toggleGiftSubmitModal(false)" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#3b1806] cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-[#5c2808] leading-relaxed">
+                Gửi thông tin và ảnh quà tặng của bạn. Sau khi team xét duyệt, quà sẽ xuất hiện công khai trên Gian hàng để các Carrot dùng điểm đổi!
+            </p>
+            <form onsubmit="submitNewGiftItem(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Tên phần quà *</label>
+                    <input type="text" id="new-gift-title" required maxlength="65" placeholder="VD: Set Card Bo Góc Jun Phạm - Ver 2"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-[#3b1806] mb-1">Mức quy đổi (Số Carrot) *</label>
+                        <input type="number" id="new-gift-cost" required min="1" value="5"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#3b1806] mb-1">Số lượng suất quà *</label>
+                        <input type="number" id="new-gift-stock" required min="1" value="10"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Mô tả chi tiết phần quà *</label>
+                    <textarea id="new-gift-desc" rows="2" required maxlength="150" placeholder="Mô tả kích thước, chất liệu hoặc cách thức nhận quà..."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium"></textarea>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-xs font-bold text-[#3b1806]">Ảnh quà tặng *</label>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <button type="button" onclick="openGoogleDrivePicker('new-gift-drive', 'new-gift-drive-badge')"
+                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA259] text-[#3b1806] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
+                            <i data-lucide="folder-up" class="w-4 h-4 text-[#e65100]"></i>
+                            <span>Chèn tệp</span>
+                        </button>
+                        <input type="url" id="new-gift-drive" required placeholder="Chọn ảnh từ Drive hoặc dán link Google Drive..."
+                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] text-xs font-medium">
+                    </div>
+                    <p id="new-gift-drive-badge" class="hidden text-[11px] font-bold text-emerald-700 mt-1"></p>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="toggleGiftSubmitModal(false)"
+                            class="px-4 py-2.5 rounded-xl bg-[#FFEDB9] border border-[#FFA259] text-[#3b1806] font-bold text-xs cursor-pointer">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">
+                        Gửi Quà Chờ Duyệt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Xác Nhận Đổi Quà (Mục 4) -->
+    <div id="redeem-modal" class="fixed inset-0 z-50 hidden bg-[#3b1806]/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFF0BE] border-2 border-[#FFA259] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#FFA259]/40 pb-3">
+                <h3 class="text-lg font-bold text-[#3b1806]">Xác Nhận Đổi Quà Carrot</h3>
+                <button onclick="closeRedeemModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#3b1806] cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="redeem-gift-summary" class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA259]"></div>
+            <form onsubmit="confirmRedeemGift(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Họ tên người nhận quà *</label>
+                    <input type="text" id="redeem-fullname" required placeholder="Nhập họ tên người nhận..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Email / SĐT / Link Facebook liên hệ *</label>
+                    <input type="text" id="redeem-contact" required placeholder="Email hoặc SĐT để team gửi quà..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#3b1806] mb-1">Địa chỉ nhận quà (Nếu là quà hiện vật)</label>
+                    <input type="text" id="redeem-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố..."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA259] text-[#3b1806] font-medium">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeRedeemModal()"
+                            class="px-4 py-2.5 rounded-xl bg-[#FFEDB9] border border-[#FFA259] text-[#3b1806] font-bold text-xs cursor-pointer">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">
+                        Xác Nhận Đổi Quà
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#FFA259]/40 bg-[#FFEDB9]/90 py-6 px-4 mt-10">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+                <p class="font-bold text-[#3b1806] text-xs sm:text-sm">CARROT FC × JUN PHẠM — GIẢI MAI VÀNG LẦN THỨ 32 (2026)</p>
+                <p class="text-[11px] text-[#5c2808]">Hạng mục: <strong>Nam ca sĩ được yêu thích nhất</strong> • Chiến dịch “Thuận” Gió Hái “Mai”</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="cloud-sync-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-[#FFA259] text-[#7c370b]">
+                    ☁️ Đang kết nối máy chủ...
+                </span>
+                <span class="text-xs text-[#7c370b] font-bold">Made with 🧡 by Carrot</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script with Firebase Firestore & Auth -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            getDoc, 
+            setDoc, 
+            addDoc, 
+            updateDoc, 
+            deleteDoc, 
+            onSnapshot, 
+            collection, 
+            increment 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        lucide.createIcons();
+
+        // =========================================================================
+        // 1. DANH SÁCH EMAIL ADMIN TEAM VOTE & CẤU HÌNH FIREBASE / GOOGLE DRIVE
+        // =========================================================================
+        const TEAM_ADMIN_EMAILS = [
+            "admin1@gmail.com",
+            "admin2@gmail.com"
+        ];
+
+        const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+        const GOOGLE_API_KEY = "YOUR_GOOGLE_API_KEY";
+
+        const fallbackFirebaseConfig = {
+            apiKey: "AIzaSyBAZBruJBKOMDuYk8ZCXZZN4aomqtRWeiQ",
+            authDomain: "carrotvoteforjunpham-7df37.firebaseapp.com",
+            projectId: "carrotvoteforjunpham-7df37",
+            storageBucket: "carrotvoteforjunpham-7df37.firebasestorage.app",
+            messagingSenderId: "300390975976",
+            appId: "1:300390975976:web:bdaeafd4959f8c934e3c5d",
+            measurementId: "G-Q5LRJJS758"
+        };
+
+        const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+            ? JSON.parse(__firebase_config)
+            : fallbackFirebaseConfig;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'carrot-jun-pham-maivang-2026';
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let currentFirebaseUser = null;
+        let isFirebaseReady = false;
+
+        function isTeamAdmin() {
+            if (!state.user || !state.user.email) return false;
+            return TEAM_ADMIN_EMAILS.some(
+                em => em.trim().toLowerCase() === state.user.email.trim().toLowerCase()
+            );
+        }
+
+        window.openGoogleDrivePicker = function(targetInputId, badgeId) {
+            const inputEl = document.getElementById(targetInputId);
+            const badgeEl = document.getElementById(badgeId);
+
+            if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith("YOUR_") || !window.google || !window.gapi) {
+                window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener,noreferrer");
+                if (badgeEl) {
+                    badgeEl.textContent = "📂 Đã mở Google Drive — Hãy tải ảnh lên, bật quyền 'Bất kỳ ai có liên kết đều có thể xem' rồi dán link vào ô bên trên!";
+                    badgeEl.classList.remove("hidden");
+                }
+                showToast("Đã mở Google Drive! Bạn hãy sao chép link ảnh đã bật quyền xem công khai và dán vào ô nhé.");
+                return;
+            }
+
+            try {
+                const tokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: GOOGLE_CLIENT_ID,
+                    scope: 'https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/drive.file',
+                    callback: (tokenResponse) => {
+                        if (tokenResponse && tokenResponse.access_token) {
+                            gapi.load('picker', () => {
+                                const docsView = new google.picker.DocsView(google.picker.ViewId.DOCS_IMAGES)
+                                    .setIncludeFolders(true)
+                                    .setSelectFolderEnabled(false);
+                                const uploadView = new google.picker.DocsUploadView();
+
+                                const picker = new google.picker.PickerBuilder()
+                                    .addView(docsView)
+                                    .addView(uploadView)
+                                    .setOAuthToken(tokenResponse.access_token)
+                                    .setDeveloperKey(GOOGLE_API_KEY)
+                                    .setCallback((data) => {
+                                        if (data.action === google.picker.Action.PICKED) {
+                                            const docItem = data.docs[0];
+                                            const fileUrl = docItem.url || `https://drive.google.com/file/d/${docItem.id}/view?usp=sharing`;
+                                            if (inputEl) inputEl.value = fileUrl;
+                                            if (badgeEl) {
+                                                badgeEl.textContent = `✅ Đã chọn từ Google Drive: ${docItem.name}`;
+                                                badgeEl.classList.remove("hidden");
+                                            }
+                                            showToast(`Đã chèn tệp "${docItem.name}" từ Google Drive!`);
+                                        }
+                                    })
+                                    .build();
+                                picker.setVisible(true);
+                            });
+                        }
+                    }
+                });
+                tokenClient.requestAccessToken({ prompt: '' });
+            } catch (err) {
+                window.open("https://drive.google.com/drive/my-drive", "_blank", "noopener,noreferrer");
+                showToast("Đã mở Google Drive để bạn lấy link tệp minh chứng!");
+            }
+        };
+
+        // =========================================================================
+        // 3. DỮ LIỆU KHỞI TẠO TRỐNG (CHỈ HIỂN THỊ NỘI DUNG SAU KHI ADMIN DUYỆT)
+        // =========================================================================
+        let state = {
+            activeTab: 'trang-chu',
+            user: null, // { uid, name, email }
+            checkinCount: 0,
+            checkedInToday: false,
+            carrotBalance: 0,
+            cheers: [],
+            pendingCheers: [],
+            donors: [],
+            pendingDonors: [],
+            proofs: [],
+            gifts: [],
+            pendingGifts: [],
+            posts: [],
+            pendingPosts: [],
+            postFilter: 'ALL',
+            selectedGift: null
+        };
+
+        // =========================================================================
+        // 4. KHỞI TẠO FIREBASE & ĐỒNG BỘ DỮ LIỆU THỜI GIAN THỰC (FIRESTORE)
+        // =========================================================================
+        async function initFirebaseSystem() {
+            const badge = document.getElementById('cloud-sync-badge');
+            const isValidConfig = firebaseConfig && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("YOUR_");
+
+            if (!isValidConfig) {
+                if (badge) badge.textContent = "⚠️ Chưa gắn Firebase Config";
+                renderAll();
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Xác thực trước khi truy vấn Firestore (Rule 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentFirebaseUser = auth.currentUser;
+                isFirebaseReady = true;
+                if (badge) {
+                    badge.textContent = "☁️ Đã đồng bộ Firebase Real-time";
+                    badge.classList.add("text-emerald-700", "border-emerald-400");
+                }
+
+                // Lắng nghe thay đổi đăng nhập
+                onAuthStateChanged(auth, async (user) => {
+                    currentFirebaseUser = user;
+                    if (user && !user.isAnonymous && user.email) {
+                        state.user = {
+                            uid: user.uid,
+                            name: user.displayName || user.email.split('@')[0],
+                            email: user.email
+                        };
+                        await syncUserProfileFromFirestore(user.uid, state.user.name, state.user.email);
+                    }
+                    renderAll();
+                });
+
+                // Lắng nghe toàn bộ dữ liệu công khai theo thời gian thực
+                subscribePublicCollections();
+            } catch (err) {
+                console.error("Lỗi khởi tạo Firebase:", err);
+                if (badge) badge.textContent = "⚠️ Lỗi kết nối máy chủ";
+                renderAll();
+            }
+        }
+
+        // Đồng bộ hồ sơ & ví Carrot của người dùng trên Firestore (/artifacts/{appId}/users/{userId}/profile/main)
+        async function syncUserProfileFromFirestore(uid, name, email) {
+            if (!db || !uid) return;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'users', uid, 'profile', 'main');
+                const snap = await getDoc(profileRef);
+                const todayStr = new Date().toISOString().slice(0, 10);
+
+                if (snap.exists()) {
+                    const data = snap.data();
+                    state.carrotBalance = typeof data.carrotBalance === 'number' ? data.carrotBalance : 0;
+                    state.checkedInToday = data.lastCheckinDate === todayStr;
+                    if (data.name) state.user.name = data.name;
+                } else {
+                    await setDoc(profileRef, {
+                        name,
+                        email,
+                        carrotBalance: 0,
+                        lastCheckinDate: "",
+                        createdAt: Date.now()
+                    });
+                    state.carrotBalance = 0;
+                    state.checkedInToday = false;
+                }
+                renderAll();
+            } catch (e) {
+                console.error("Lỗi đọc hồ sơ người dùng:", e);
+            }
+        }
+
+        // Lắng nghe các collection công khai (/artifacts/{appId}/public/data/{collectionName})
+        function subscribePublicCollections() {
+            if (!db || !currentFirebaseUser) return;
+
+            // 1. Bộ đếm Check-in tổng
+            const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'checkin');
+            onSnapshot(statsRef, (snap) => {
+                if (snap.exists() && typeof snap.data().total === 'number') {
+                    state.checkinCount = snap.data().total;
+                    renderAll();
+                } else {
+                    setDoc(statsRef, { total: 0 }, { merge: true }).catch(() => {});
+                }
+            }, (err) => console.warn("Lỗi stats:", err));
+
+            // 2. Lời chúc Check-in (cheers - chỉ hiện bài đã duyệt)
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'cheers'), (snapshot) => {
+                const approved = [];
+                const pending = [];
+                snapshot.forEach(d => {
+                    const item = { id: d.id, ...d.data() };
+                    if (item.status === 'APPROVED') approved.push(item);
+                    else pending.push(item);
+                });
+                approved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                pending.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.cheers = approved;
+                state.pendingCheers = pending;
+                renderAll();
+            }, (err) => console.warn("Lỗi cheers:", err));
+
+            // 3. Bảng cập nhật người ủng hộ tưới nước (donors - chỉ hiện lượt đã duyệt)
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'donors'), (snapshot) => {
+                const approved = [];
+                const pending = [];
+                snapshot.forEach(d => {
+                    const item = { id: d.id, ...d.data() };
+                    if (item.status === 'APPROVED') approved.push(item);
+                    else pending.push(item);
+                });
+                approved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                pending.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.donors = approved;
+                state.pendingDonors = pending;
+                renderAll();
+            }, (err) => console.warn("Lỗi donors:", err));
+
+            // 4. Lịch sử minh chứng vote (proofs - không có dữ liệu mẫu)
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'proofs'), (snapshot) => {
+                const items = [];
+                snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.proofs = items;
+                renderAll();
+            }, (err) => console.warn("Lỗi proofs:", err));
+
+            // 5. Gian hàng quà tặng & Quà chờ duyệt (gifts - chỉ hiện quà đã duyệt)
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'gifts'), (snapshot) => {
+                const approved = [];
+                const pending = [];
+                snapshot.forEach(d => {
+                    const item = { id: d.id, ...d.data() };
+                    if (item.status === 'APPROVED') approved.push(item);
+                    else pending.push(item);
+                });
+                approved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                pending.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.gifts = approved;
+                state.pendingGifts = pending;
+                renderAll();
+            }, (err) => console.warn("Lỗi gifts:", err));
+
+            // 6. Bảng tin Carrot (posts - chỉ hiện bài đã duyệt)
+            onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'posts'), (snapshot) => {
+                const approved = [];
+                const pending = [];
+                snapshot.forEach(d => {
+                    const item = { id: d.id, ...d.data() };
+                    if (item.status === 'APPROVED') approved.push(item);
+                    else pending.push(item);
+                });
+                approved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                pending.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                state.posts = approved;
+                state.pendingPosts = pending;
+                renderAll();
+            }, (err) => console.warn("Lỗi posts:", err));
+        }
+
+        // =========================================================================
+        // 5. CÁC HÀM TƯƠNG TÁC GIAO DIỆN (ĐÃ GẮN VÀO WINDOW ĐỂ ONCLICK HOẠT ĐỘNG)
+        // =========================================================================
+        function resolveDriveImageUrl(url, fallbackText) {
+            if (!url) return '';
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+                return `https://drive.google.com/uc?export=view&id=${match[1]}`;
+            }
+            if (url.includes('drive.google.com')) {
+                return `https://placehold.co/600x450/FFA259/FFFFFF?text=${encodeURIComponent(fallbackText || 'Anh+Google+Drive')}`;
+            }
+            return url;
+        }
+
+        window.openAuthModal = function() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+        };
+        window.closeAuthModal = function() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        };
+
+        // Đăng nhập Google Popup thật (Firebase GoogleAuthProvider)
+        window.signInWithGooglePopup = async function() {
+            if (!auth) {
+                showToast('Hệ thống chưa gắn Firebase Config. Bạn hãy nhập Gmail ở khung bên dưới để đăng nhập!');
+                return;
+            }
+            try {
+                const provider = new GoogleAuthProvider();
+                const result = await signInWithPopup(auth, provider);
+                const gUser = result.user;
+                state.user = {
+                    uid: gUser.uid,
+                    name: gUser.displayName || gUser.email.split('@')[0],
+                    email: gUser.email
+                };
+                await syncUserProfileFromFirestore(gUser.uid, state.user.name, state.user.email);
+                closeAuthModal();
+                renderAll();
+                showToast(`Chào mừng ${state.user.name} đã đăng nhập bằng Google!`);
+            } catch (err) {
+                console.warn("Popup Google Auth:", err);
+                showToast("Hãy nhập Gmail và tên hiển thị Carrot ở bên dưới để hoàn tất kết nối!");
+            }
+        };
+
+        // Đăng nhập / Đăng ký hồ sơ Carrot bằng Gmail
+        window.handleGoogleSignIn = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('google-email-input').value.trim();
+            const name = document.getElementById('google-name-input').value.trim();
+            if (!email || !name) return;
+
+            const uid = currentFirebaseUser ? currentFirebaseUser.uid : ('carrot_' + btoa(email).replace(/[^a-zA-Z0-9]/g, '').slice(0, 16));
+            state.user = { uid, name, email };
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await syncUserProfileFromFirestore(uid, name, email);
+                await setDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'main'), {
+                    name,
+                    email
+                }, { merge: true });
+            }
+
+            closeAuthModal();
+            e.target.reset();
+            renderAll();
+            showToast(`Chào mừng ${name} (${email}) đã kết nối tài khoản Carrot!`);
+        };
+
+        window.handleGoogleSignOut = async function() {
+            state.user = null;
+            state.carrotBalance = 0;
+            state.checkedInToday = false;
+            if (auth) {
+                try {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                } catch (e) {}
+            }
+            renderAll();
+            showToast('Đã đăng xuất tài khoản.');
+        };
+
+        window.switchTab = function(tabId) {
+            state.activeTab = tabId;
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const targetPanel = document.getElementById(`tab-${tabId}`);
+            if (targetPanel) targetPanel.classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('carrot-btn-gradient', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-[#FFEDB9]/70', 'text-[#3b1806]', 'hover:bg-[#FFA259]/25');
+                } else {
+                    btn.classList.remove('carrot-btn-gradient', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-[#FFEDB9]/70', 'text-[#3b1806]', 'hover:bg-[#FFA259]/25');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        };
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-[#3b1806] text-[#FFF0BE] border-2 border-[#FFA259] px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto max-w-xs sm:max-w-sm';
+            toast.innerHTML = `<span class="text-base">🥕</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // MỤC 1: Check-in & Gửi lời chúc
+        window.handleCarrotCheckin = async function() {
+            if (!state.user) {
+                showToast('Vui lòng đăng nhập tài khoản Google để điểm danh tích Carrot nhé!');
+                openAuthModal();
+                return;
+            }
+            if (state.checkedInToday) {
+                showToast('Carrot đã check-in hôm nay rồi! Hẹn bạn ngày mai nhé 🧡');
+                return;
+            }
+
+            state.checkinCount += 1;
+            state.carrotBalance += 1;
+            state.checkedInToday = true;
+            renderAll();
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                const todayStr = new Date().toISOString().slice(0, 10);
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'checkin'), {
+                        total: increment(1)
+                    }, { merge: true });
+
+                    await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'profile', 'main'), {
+                        name: state.user.name,
+                        email: state.user.email,
+                        carrotBalance: increment(1),
+                        lastCheckinDate: todayStr
+                    }, { merge: true });
+                } catch (e) {
+                    console.error("Lỗi lưu check-in:", e);
+                }
+            }
+
+            showToast(`Check-in thành công! Cộng +1 Carrot vào ví của ${state.user.name} 🥕`);
+        };
+
+        window.submitCheer = async function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('carrot-name');
+            const msgInput = document.getElementById('carrot-msg');
+            const name = nameInput.value.trim();
+            const msg = msgInput.value.trim();
+            if (!name || !msg) return;
+
+            const adminAutoApprove = isTeamAdmin();
+            const newItem = {
+                name,
+                msg,
+                status: adminAutoApprove ? 'APPROVED' : 'PENDING',
+                createdAt: Date.now()
+            };
+            e.target.reset();
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'cheers'), newItem);
+            } else {
+                if (adminAutoApprove) {
+                    state.cheers.unshift({ id: 'c-' + Date.now(), ...newItem });
+                } else {
+                    state.pendingCheers.unshift({ id: 'c-' + Date.now(), ...newItem });
+                }
+                renderAll();
+            }
+            showToast(adminAutoApprove
+                ? 'Đã đăng lời chúc cổ vũ Jun Phạm lên bảng cộng đồng!'
+                : 'Đã gửi lời chúc! Team Vote sẽ xét duyệt trước khi hiển thị công khai.');
+        };
+
+        window.approvePendingCheer = async function(cheerId) {
+            if (!isTeamAdmin()) return;
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cheers', cheerId), {
+                    status: 'APPROVED'
+                });
+            } else {
+                const idx = state.pendingCheers.findIndex(c => c.id === cheerId);
+                if (idx !== -1) {
+                    const [item] = state.pendingCheers.splice(idx, 1);
+                    item.status = 'APPROVED';
+                    state.cheers.unshift(item);
+                    renderAll();
+                }
+            }
+            showToast('Đã duyệt lời chúc hiển thị công khai!');
+        };
+
+        window.rejectPendingCheer = async function(cheerId) {
+            if (!isTeamAdmin()) return;
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'cheers', cheerId));
+            } else {
+                state.pendingCheers = state.pendingCheers.filter(c => c.id !== cheerId);
+                renderAll();
+            }
+            showToast('Đã gỡ lời chúc khỏi hàng chờ.');
+        };
+
+        // MỤC 2: Carrot tưới nước (Gửi xác nhận donate + Chờ Admin duyệt lên bảng tri ân)
+        window.submitDonationRecord = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('donate-name').value.trim();
+            const amount = document.getElementById('donate-amount').value.trim();
+            const email = document.getElementById('donate-email').value.trim();
+            const note = document.getElementById('donate-note').value.trim();
+            const proofLink = document.getElementById('donate-proof').value.trim();
+            if (!name || !note) return;
+
+            const now = Date.now();
+            const adminAutoApprove = isTeamAdmin();
+            const publicDonor = {
+                name,
+                note,
+                time: 'Đã xác nhận',
+                status: adminAutoApprove ? 'APPROVED' : 'PENDING',
+                createdAt: now
+            };
+
+            e.target.reset();
+            const badge = document.getElementById('donate-proof-badge');
+            if (badge) badge.classList.add('hidden');
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'donors'), publicDonor);
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'donation_audit_logs'), {
+                    name,
+                    amount,
+                    email,
+                    note,
+                    proofLink,
+                    createdAt: now
+                });
+            } else {
+                if (adminAutoApprove) {
+                    state.donors.unshift({ id: 'd-' + now, ...publicDonor });
+                } else {
+                    state.pendingDonors.unshift({ id: 'd-' + now, ...publicDonor });
+                }
+                renderAll();
+            }
+
+            showToast(adminAutoApprove
+                ? 'Đã cập nhật lượt tưới nước lên Bảng Tri Ân!'
+                : 'Cảm ơn bạn đã tưới nước! Team sẽ kiểm tra sao kê và duyệt hiển thị lên Bảng Tri Ân.');
+        };
+
+        window.approvePendingDonor = async function(donorId) {
+            if (!isTeamAdmin()) return;
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', donorId), {
+                    status: 'APPROVED'
+                });
+            } else {
+                const idx = state.pendingDonors.findIndex(d => d.id === donorId);
+                if (idx !== -1) {
+                    const [item] = state.pendingDonors.splice(idx, 1);
+                    item.status = 'APPROVED';
+                    state.donors.unshift(item);
+                    renderAll();
+                }
+            }
+            showToast('Đã duyệt lượt tưới nước hiển thị lên Bảng Tri Ân!');
+        };
+
+        window.rejectPendingDonor = async function(donorId) {
+            if (!isTeamAdmin()) return;
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', donorId));
+            } else {
+                state.pendingDonors = state.pendingDonors.filter(d => d.id !== donorId);
+                renderAll();
+            }
+            showToast('Đã gỡ lượt tưới nước khỏi hàng chờ.');
+        };
+
+        // MỤC 3: Thu hoạch Carrot (Tự nhập số điểm bình chọn & dán link Google Drive)
+        window.updateCalculatedCarrots = function() {
+            const pts = parseInt(document.getElementById('proof-points').value, 10) || 0;
+            const votes = Math.floor(pts / 3);
+            document.getElementById('calculated-carrot-preview').textContent = `${votes} lượt = ${votes} 🥕`;
+        };
+
+        window.submitVoteProof = async function(e) {
+            e.preventDefault();
+            if (!state.user) {
+                showToast('Bạn cần đăng nhập tài khoản Google trước khi gửi minh chứng thu hoạch Carrot!');
+                openAuthModal();
+                return;
+            }
+
+            const points = parseInt(document.getElementById('proof-points').value, 10) || 0;
+            const driveLink = document.getElementById('proof-drive-link').value.trim();
+            if (points < 3 || !driveLink) {
+                showToast('Số điểm tối thiểu là 3 điểm (tương đương 1 lượt vote = 1 Carrot).');
+                return;
+            }
+
+            const votes = Math.floor(points / 3);
+            const newProof = {
+                uid: state.user.uid,
+                nickname: state.user.name,
+                email: state.user.email,
+                points,
+                votes,
+                carrots: votes, // Quy ước: 3 điểm = 1 lượt = 1 Carrot
+                driveLink,
+                status: 'PENDING',
+                time: 'Vừa gửi • Chờ team duyệt',
+                createdAt: Date.now()
+            };
+
+            e.target.reset();
+            const badge = document.getElementById('proof-drive-badge');
+            if (badge) badge.classList.add('hidden');
+            updateCalculatedCarrots();
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'proofs'), newProof);
+            } else {
+                state.proofs.unshift({ id: 'p-' + Date.now(), ...newProof });
+                renderAll();
+            }
+            showToast(`Đã gửi minh chứng (${points} điểm = ${votes} Carrot)! Vui lòng chờ Team Vote kiểm duyệt.`);
+        };
+
+        // Duyệt phiếu bình chọn & cộng Carrot vào tài khoản người dùng trên Firestore (Chỉ Admin Team)
+        window.approveProof = async function(proofId) {
+            if (!isTeamAdmin()) {
+                showToast('Chỉ tài khoản Admin của Team Vote mới có quyền xét duyệt!');
+                return;
+            }
+            const item = state.proofs.find(p => p.id === proofId);
+            if (!item || item.status === 'APPROVED') return;
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'proofs', proofId), {
+                        status: 'APPROVED',
+                        time: `Đã duyệt • +${item.carrots} Carrot`
+                    });
+
+                    if (item.uid && item.uid !== 'demo') {
+                        await setDoc(doc(db, 'artifacts', appId, 'users', item.uid, 'profile', 'main'), {
+                            carrotBalance: increment(item.carrots)
+                        }, { merge: true });
+                    }
+                    if (state.user && state.user.uid === item.uid) {
+                        state.carrotBalance += item.carrots;
+                    }
+                } catch (e) {
+                    console.error("Lỗi duyệt phiếu:", e);
+                }
+            } else {
+                item.status = 'APPROVED';
+                item.time = `Đã duyệt • +${item.carrots} Carrot`;
+                state.carrotBalance += item.carrots;
+                renderAll();
+            }
+            showToast(`Đã duyệt minh chứng! Cộng +${item.carrots} Carrot cho ${item.nickname} 🥕`);
+        };
+
+        // MỤC 4: Đổi Carrot lấy quà & Đóng góp gian hàng
+        window.toggleGiftSubmitModal = function(show) {
+            const modal = document.getElementById('gift-submit-modal');
+            if (show) {
+                if (!state.user) {
+                    showToast('Vui lòng đăng nhập Google để đóng góp quà tặng lên gian hàng!');
+                    openAuthModal();
+                    return;
+                }
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        };
+
+        window.submitNewGiftItem = async function(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-gift-title').value.trim();
+            const cost = parseInt(document.getElementById('new-gift-cost').value, 10) || 5;
+            const stock = parseInt(document.getElementById('new-gift-stock').value, 10) || 1;
+            const desc = document.getElementById('new-gift-desc').value.trim();
+            const driveUrl = document.getElementById('new-gift-drive').value.trim();
+
+            const adminAutoApprove = isTeamAdmin();
+            const newGift = {
+                title,
+                cost,
+                stock,
+                desc,
+                driveUrl,
+                imgUrl: resolveDriveImageUrl(driveUrl, title),
+                submittedBy: state.user ? state.user.name : 'Carrot',
+                status: adminAutoApprove ? 'APPROVED' : 'PENDING',
+                createdAt: Date.now()
+            };
+
+            e.target.reset();
+            const badge = document.getElementById('new-gift-drive-badge');
+            if (badge) badge.classList.add('hidden');
+            toggleGiftSubmitModal(false);
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'gifts'), newGift);
+            } else {
+                if (adminAutoApprove) {
+                    state.gifts.unshift({ id: 'gift-' + Date.now(), ...newGift });
+                } else {
+                    state.pendingGifts.unshift({ id: 'gift-' + Date.now(), ...newGift });
+                }
+                renderAll();
+            }
+
+            showToast(adminAutoApprove
+                ? 'Đã đăng phần quà trực tiếp lên Gian hàng Carrot!'
+                : 'Đã gửi quà đóng góp! Team sẽ xét duyệt để hiển thị công khai trên Gian hàng.');
+        };
+
+        window.approvePendingGift = async function(giftId) {
+            if (!isTeamAdmin()) {
+                showToast('Chỉ tài khoản Admin của Team Vote mới có quyền duyệt quà!');
+                return;
+            }
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gifts', giftId), {
+                    status: 'APPROVED'
+                });
+            } else {
+                const idx = state.pendingGifts.findIndex(g => g.id === giftId);
+                if (idx === -1) return;
+                const [approvedGift] = state.pendingGifts.splice(idx, 1);
+                approvedGift.status = 'APPROVED';
+                state.gifts.unshift(approvedGift);
+                renderAll();
+            }
+            showToast('Đã duyệt quà tặng hiển thị công khai lên Gian hàng!');
+        };
+
+        window.rejectPendingGift = async function(giftId) {
+            if (!isTeamAdmin()) return;
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gifts', giftId));
+            } else {
+                state.pendingGifts = state.pendingGifts.filter(g => g.id !== giftId);
+                renderAll();
+            }
+            showToast('Đã từ chối và gỡ quà tặng khỏi danh sách chờ.');
+        };
+
+        window.openRedeemModal = function(giftId) {
+            if (!state.user) {
+                showToast('Vui lòng đăng nhập tài khoản Google để sử dụng Carrot đổi quà!');
+                openAuthModal();
+                return;
+            }
+            const gift = state.gifts.find(g => g.id === giftId);
+            if (!gift) return;
+            if (gift.stock <= 0) {
+                showToast('Phần quà này đã hết suất mất rồi! Bạn chọn quà khác nhé.');
+                return;
+            }
+            if (state.carrotBalance < gift.cost) {
+                showToast(`Bạn cần ${gift.cost} Carrot để đổi món quà này (hiện có ${state.carrotBalance} Carrot). Hãy thu hoạch thêm nhé!`);
+                return;
+            }
+            state.selectedGift = gift;
+            document.getElementById('redeem-gift-summary').innerHTML = `
+                <p class="font-bold text-[#3b1806]">${escapeHtml(gift.title)}</p>
+                <p class="text-xs text-[#5c2808] mt-0.5">Tài khoản đổi quà: <strong>${escapeHtml(state.user.name)}</strong> (${escapeHtml(state.user.email)})</p>
+                <p class="text-xs text-[#c2410c] font-bold mt-1">Số Carrot quy đổi: -${gift.cost} 🥕 (Còn lại: ${state.carrotBalance - gift.cost} 🥕)</p>
+            `;
+            document.getElementById('redeem-fullname').value = state.user.name;
+            document.getElementById('redeem-contact').value = state.user.email;
+            document.getElementById('redeem-modal').classList.remove('hidden');
+        };
+
+        window.closeRedeemModal = function() {
+            document.getElementById('redeem-modal').classList.add('hidden');
+            state.selectedGift = null;
+        };
+
+        window.confirmRedeemGift = async function(e) {
+            e.preventDefault();
+            if (!state.selectedGift || !state.user) return;
+            const gift = state.selectedGift;
+            const cost = gift.cost;
+            if (state.carrotBalance < cost) return;
+
+            const receiverName = document.getElementById('redeem-fullname').value.trim();
+            const receiverContact = document.getElementById('redeem-contact').value.trim();
+            const receiverAddress = document.getElementById('redeem-address').value.trim();
+
+            state.carrotBalance -= cost;
+            closeRedeemModal();
+            e.target.reset();
+            renderAll();
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                try {
+                    // Trừ Carrot trong ví người dùng
+                    await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'profile', 'main'), {
+                        carrotBalance: increment(-cost)
+                    }, { merge: true });
+
+                    // Giảm số lượng tồn kho quà nếu là document thật trên Firestore
+                    if (!gift.id.startsWith('gift-')) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gifts', gift.id), {
+                            stock: increment(-1)
+                        });
+                    }
+
+                    // Ghi nhận đơn đổi quà để team gửi quà
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'redeem_orders'), {
+                        uid: state.user.uid,
+                        email: state.user.email,
+                        giftId: gift.id,
+                        giftTitle: gift.title,
+                        cost,
+                        receiverName,
+                        receiverContact,
+                        receiverAddress,
+                        createdAt: Date.now()
+                    });
+                } catch (err) {
+                    console.error("Lỗi lưu đơn đổi quà:", err);
+                }
+            }
+
+            showToast(`Đổi quà thành công: "${gift.title}"! Team sẽ liên hệ gửi quà cho bạn.`);
+        };
+
+        // MỤC 5: Bảng tin Carrot (Đăng project / giveaway)
+        window.togglePostModal = function(show) {
+            const modal = document.getElementById('post-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        };
+
+        window.filterPosts = function(type) {
+            state.postFilter = type;
+            renderAll();
+        };
+
+        window.submitCommunityPost = async function(e) {
+            e.preventDefault();
+            const type = document.getElementById('post-type').value;
+            const author = document.getElementById('post-author').value.trim();
+            const title = document.getElementById('post-title').value.trim();
+            const desc = document.getElementById('post-desc').value.trim();
+            const link = document.getElementById('post-link').value.trim();
+            const driveImg = document.getElementById('post-image').value.trim();
+
+            const adminAutoApprove = isTeamAdmin();
+            const newPost = {
+                type,
+                author,
+                title,
+                desc,
+                link,
+                img: resolveDriveImageUrl(driveImg, title),
+                likes: 1,
+                status: adminAutoApprove ? 'APPROVED' : 'PENDING',
+                createdAt: Date.now()
+            };
+
+            e.target.reset();
+            const badge = document.getElementById('post-image-badge');
+            if (badge) badge.classList.add('hidden');
+            togglePostModal(false);
+
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'posts'), newPost);
+            } else {
+                if (adminAutoApprove) {
+                    state.posts.unshift({ id: 'post-' + Date.now(), ...newPost });
+                } else {
+                    state.pendingPosts.unshift({ id: 'post-' + Date.now(), ...newPost });
+                }
+                renderAll();
+            }
+
+            if (adminAutoApprove) {
+                showToast('Đã đăng bài viết trực tiếp lên Bảng tin Carrot!');
+            } else {
+                showToast('Đã gửi bài đăng! Team Vote sẽ xét duyệt trước khi hiển thị công khai trên Bảng tin.');
+            }
+        };
+
+        window.approvePendingPost = async function(postId) {
+            if (!isTeamAdmin()) {
+                showToast('Chỉ tài khoản Admin của Team Vote mới có quyền duyệt bài!');
+                return;
+            }
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId), {
+                    status: 'APPROVED'
+                });
+            } else {
+                const idx = state.pendingPosts.findIndex(p => p.id === postId);
+                if (idx === -1) return;
+                const [approvedPost] = state.pendingPosts.splice(idx, 1);
+                approvedPost.status = 'APPROVED';
+                state.posts.unshift(approvedPost);
+                renderAll();
+            }
+            showToast('Đã duyệt bài đăng hiển thị công khai lên Bảng tin Carrot!');
+        };
+
+        window.rejectPendingPost = async function(postId) {
+            if (!isTeamAdmin()) return;
+            if (isFirebaseReady && db && currentFirebaseUser) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId));
+            } else {
+                state.pendingPosts = state.pendingPosts.filter(p => p.id !== postId);
+                renderAll();
+            }
+            showToast('Đã từ chối và gỡ bài đăng khỏi hàng chờ.');
+        };
+
+        window.likeCommunityPost = async function(postId) {
+            const post = state.posts.find(p => p.id === postId);
+            if (!post) return;
+
+            if (isFirebaseReady && db && currentFirebaseUser && !String(postId).startsWith('post-')) {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId), {
+                    likes: increment(1)
+                });
+            } else {
+                post.likes += 1;
+                renderAll();
+            }
+        };
+
+        // Clipboard helpers
+        function copyTextToClipboard(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg);
+            } catch (e) {
+                showToast('Không thể sao chép tự động, bạn hãy copy thủ công nhé!');
+            }
+            document.body.removeChild(ta);
+        }
+
+        window.copyVoteLink = function() {
+            copyTextToClipboard('https://giaimaivang.com.vn/jun-pham-245261202165128489.htm', 'Đã sao chép link bình chọn Jun Phạm!');
+        };
+        window.copyBankAccount = function() {
+            copyTextToClipboard('4202011994', 'Đã sao chép số tài khoản MSB: 4202011994!');
+        };
+        window.copyTransferNote = function() {
+            copyTextToClipboard('CARROT ung ho quy vote Jun Pham', 'Đã sao chép nội dung chuyển khoản!');
+        };
+
+        // =========================================================================
+        // 6. RENDER TOÀN BỘ GIAO DIỆN
+        // =========================================================================
+        function renderAll() {
+            const authSlot = document.getElementById('auth-header-slot');
+            const harvestUserLabel = document.getElementById('harvest-user-label');
+            const harvestLoginBtn = document.getElementById('harvest-login-prompt-btn');
+            const proofAccountNote = document.getElementById('proof-account-note');
+
+            if (state.user) {
+                const adminTag = isTeamAdmin() ? `<span class="px-1.5 py-0.5 rounded bg-[#3b1806] text-[#FFF0BE] text-[9px] uppercase">Admin</span>` : '';
+                authSlot.innerHTML = `
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#FFA259] text-xs font-bold text-[#3b1806]">
+                        <span class="w-5 h-5 rounded-full carrot-btn-gradient text-white flex items-center justify-center text-[11px] uppercase">${escapeHtml(state.user.name.charAt(0))}</span>
+                        <span class="max-w-[95px] truncate">${escapeHtml(state.user.name)}</span>
+                        ${adminTag}
+                        <button onclick="handleGoogleSignOut()" title="Đăng xuất" class="text-[#c2410c] hover:underline ml-1 cursor-pointer">Thoát</button>
+                    </div>
+                `;
+                harvestUserLabel.textContent = `Tài khoản: ${state.user.name} (${state.user.email})`;
+                harvestLoginBtn.classList.add('hidden');
+                proofAccountNote.innerHTML = `Ghi nhận cho tài khoản: <strong class="text-[#c2410c]">${escapeHtml(state.user.name)}</strong>`;
+            } else {
+                authSlot.innerHTML = `
+                    <button onclick="openAuthModal()"
+                            class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-[#FFA259] text-[#3b1806] text-xs font-bold hover:bg-[#FFEDB9] transition cursor-pointer shadow-sm">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+                            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                            <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+                            <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+                        </svg>
+                        <span>Đăng nhập Google</span>
+                    </button>
+                `;
+                harvestUserLabel.textContent = 'Chưa đăng nhập tài khoản Google';
+                harvestLoginBtn.classList.remove('hidden');
+                proofAccountNote.textContent = 'Vui lòng đăng nhập Google để ghi nhận điểm về tài khoản';
+            }
+
+            document.getElementById('header-carrot-balance').textContent = state.carrotBalance;
+            document.getElementById('harvest-carrot-balance').textContent = state.carrotBalance;
+            document.getElementById('shop-carrot-balance').textContent = state.carrotBalance;
+
+            // Mục 1: Check-in & Lời chúc
+            const adminMode = isTeamAdmin();
+            document.getElementById('carrot-count').textContent = state.checkinCount.toLocaleString('vi-VN');
+            const checkinBtn = document.getElementById('btn-checkin');
+            if (state.checkedInToday) {
+                checkinBtn.classList.remove('carrot-btn-gradient', 'text-white');
+                checkinBtn.classList.add('bg-[#FFEDB9]', 'text-[#3b1806]', 'border-2', 'border-[#FFA259]');
+                checkinBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-[#e65100]"></i><span>Đã Check-in Hôm Nay!</span>`;
+            } else {
+                checkinBtn.classList.add('carrot-btn-gradient', 'text-white');
+                checkinBtn.classList.remove('bg-[#FFEDB9]', 'text-[#3b1806]', 'border-2', 'border-[#FFA259]');
+                checkinBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i><span>Check-in Hôm Nay (+1 Carrot)</span>`;
+            }
+
+            const cheerListEl = document.getElementById('cheer-list');
+            if (state.cheers.length === 0) {
+                cheerListEl.innerHTML = `
+                    <div class="sm:col-span-3 p-4 rounded-2xl bg-[#FFF0BE]/70 border border-dashed border-[#FFA259] text-center text-xs text-[#7c370b]">
+                        Chưa có lời chúc nào được duyệt hiển thị. Hãy là Carrot đầu tiên gửi lời chúc cổ vũ Jun Phạm nhé! 🥕
+                    </div>
+                `;
+            } else {
+                cheerListEl.innerHTML = state.cheers.map(c => `
+                    <div class="bg-[#FFF0BE]/85 border border-[#FFA259]/50 rounded-2xl p-3.5 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-xs text-[#c2410c]">${escapeHtml(c.name)}</span>
+                            <span class="text-[10px] text-[#7c370b] font-semibold">Carrot</span>
+                        </div>
+                        <p class="text-xs text-[#3b1806] leading-relaxed">${escapeHtml(c.msg)}</p>
+                    </div>
+                `).join('');
+            }
+
+            const pendingCheersSec = document.getElementById('pending-cheers-section');
+            if (adminMode && state.pendingCheers.length > 0) {
+                pendingCheersSec.classList.remove('hidden');
+                document.getElementById('pending-cheers-list').innerHTML = state.pendingCheers.map(pc => `
+                    <div class="p-3 rounded-2xl bg-[#FFEDB9]/80 border border-[#FFA259] flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-[#3b1806]">${escapeHtml(pc.name)}</p>
+                            <p class="text-xs text-[#5c2808] truncate">${escapeHtml(pc.msg)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="approvePendingCheer('${pc.id}')" class="px-2.5 py-1.5 rounded-lg carrot-btn-gradient text-white text-[11px] font-bold cursor-pointer">Duyệt</button>
+                            <button onclick="rejectPendingCheer('${pc.id}')" class="px-2 py-1.5 rounded-lg bg-white border border-[#FFA259] text-[#c2410c] text-[11px] font-bold cursor-pointer">Xóa</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                pendingCheersSec.classList.add('hidden');
+            }
+
+            // Mục 2: Bảng cập nhật người ủng hộ
+            document.getElementById('donor-total-count').textContent = state.donors.length;
+            const donorBoardEl = document.getElementById('donor-board-list');
+            if (state.donors.length === 0) {
+                donorBoardEl.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-[#FFF0BE]/70 border border-dashed border-[#FFA259] text-center text-xs text-[#7c370b]">
+                        Chưa có lượt tưới nước nào được cập nhật. Bảng tri ân sẽ hiển thị ngay sau khi Team kiểm tra sao kê và phê duyệt! 💧
+                    </div>
+                `;
+            } else {
+                donorBoardEl.innerHTML = state.donors.map((d, idx) => `
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE]/85 border border-[#FFA259]/50 flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-xl carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                            #${idx + 1}
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-bold text-sm text-[#3b1806] truncate">${escapeHtml(d.name)}</p>
+                                <span class="text-[10px] font-semibold text-[#7c370b] shrink-0">${escapeHtml(d.time || 'Đã duyệt')}</span>
+                            </div>
+                            <p class="text-xs text-[#5c2808] mt-0.5 leading-relaxed">${escapeHtml(d.note)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const pendingDonorsSec = document.getElementById('pending-donors-section');
+            if (adminMode && state.pendingDonors.length > 0) {
+                pendingDonorsSec.classList.remove('hidden');
+                document.getElementById('pending-donors-list').innerHTML = state.pendingDonors.map(pd => `
+                    <div class="p-2.5 rounded-xl bg-[#FFEDB9]/80 border border-[#FFA259] flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-[#3b1806]">${escapeHtml(pd.name)}</p>
+                            <p class="text-[11px] text-[#5c2808] truncate">${escapeHtml(pd.note)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="approvePendingDonor('${pd.id}')" class="px-2.5 py-1 rounded-lg carrot-btn-gradient text-white text-[11px] font-bold cursor-pointer">Duyệt</button>
+                            <button onclick="rejectPendingDonor('${pd.id}')" class="px-2 py-1 rounded-lg bg-white border border-[#FFA259] text-[#c2410c] text-[11px] font-bold cursor-pointer">Xóa</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                pendingDonorsSec.classList.add('hidden');
+            }
+
+            // Mục 3: Lịch sử minh chứng & duyệt Carrot (Chỉ hiển thị nút duyệt cho Admin Team)
+            const visibleProofs = adminMode
+                ? state.proofs
+                : state.proofs.filter(p => p.status === 'APPROVED' || (state.user && p.uid === state.user.uid));
+
+            const proofListEl = document.getElementById('proof-history-list');
+            if (visibleProofs.length === 0) {
+                proofListEl.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-[#FFF0BE]/70 border border-dashed border-[#FFA259] text-center text-xs text-[#7c370b]">
+                        Chưa có minh chứng bình chọn nào được ghi nhận. Hãy gửi ảnh chụp phiếu bầu của bạn ở khung bên cạnh nhé! 🌱
+                    </div>
+                `;
+            } else {
+                proofListEl.innerHTML = visibleProofs.map(p => `
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE]/85 border border-[#FFA259]/55 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-sm text-[#3b1806]">${escapeHtml(p.nickname)}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${p.status === 'APPROVED' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-[#FFEDB9] text-[#c2410c] border border-[#FFA259]'}">
+                                    ${p.status === 'APPROVED' ? 'Đã duyệt' : 'Chờ team xét duyệt'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-[#5c2808]">Điểm đã nhập: <strong>${p.points || (p.votes * 3)} điểm</strong> (${p.votes} lượt) = <strong class="text-[#e65100]">+${p.carrots} Carrot 🥕</strong></p>
+                            <div class="flex items-center gap-3 text-[11px] text-[#7c370b]">
+                                <span>${escapeHtml(p.time || '')}</span>
+                                ${(adminMode || (state.user && p.uid === state.user.uid)) && p.driveLink ? `<a href="${escapeHtml(p.driveLink)}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#c2410c] hover:underline inline-flex items-center gap-0.5">Xem ảnh Drive <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
+                            </div>
+                        </div>
+                        ${p.status === 'PENDING' ? (adminMode ? `
+                            <button onclick="approveProof('${p.id}')"
+                                    class="px-3 py-2 rounded-xl carrot-btn-gradient text-white text-xs font-bold shadow hover:brightness-105 transition cursor-pointer shrink-0">
+                                Duyệt & Cộng +${p.carrots} 🥕
+                            </button>
+                        ` : `
+                            <span class="text-xs font-bold text-[#c2410c] flex items-center gap-1 shrink-0">
+                                <i data-lucide="clock" class="w-4 h-4"></i> Chờ team duyệt
+                            </span>
+                        `) : `
+                            <span class="text-xs font-bold text-emerald-700 flex items-center gap-1 shrink-0">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i> Đã cộng ví
+                            </span>
+                        `}
+                    </div>
+                `).join('');
+            }
+
+            // Mục 4: Quà tặng chờ duyệt (Chỉ hiển thị khung duyệt khi Admin Team đăng nhập)
+            const pendingSection = document.getElementById('pending-gifts-section');
+            if (adminMode && state.pendingGifts.length > 0) {
+                pendingSection.classList.remove('hidden');
+                document.getElementById('pending-gifts-list').innerHTML = state.pendingGifts.map(pg => `
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE]/90 border border-[#FFA259] flex items-center justify-between gap-3">
+                        <div class="min-w-0 space-y-0.5">
+                            <p class="font-bold text-xs sm:text-sm text-[#3b1806] truncate">${escapeHtml(pg.title)}</p>
+                            <p class="text-[11px] text-[#5c2808]">Đóng góp bởi <strong>${escapeHtml(pg.submittedBy)}</strong> • ${pg.cost} 🥕 (${pg.stock} suất)</p>
+                            <a href="${escapeHtml(pg.driveUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#c2410c] hover:underline inline-flex items-center gap-1">
+                                Xem ảnh trên Google Drive <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="approvePendingGift('${pg.id}')"
+                                    class="px-3 py-2 rounded-xl carrot-btn-gradient text-white text-xs font-bold shadow cursor-pointer">
+                                Duyệt
+                            </button>
+                            <button onclick="rejectPendingGift('${pg.id}')"
+                                    class="px-2.5 py-2 rounded-xl bg-white border border-[#FFA259] text-[#c2410c] text-xs font-bold cursor-pointer">
+                                Hủy
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                pendingSection.classList.add('hidden');
+            }
+
+            const giftGridEl = document.getElementById('gift-gallery-grid');
+            if (state.gifts.length === 0) {
+                giftGridEl.innerHTML = `
+                    <div class="sm:col-span-2 lg:col-span-3 glass-card rounded-3xl p-8 text-center space-y-2 border-2 border-dashed border-[#FFA259]">
+                        <p class="text-2xl">🎁</p>
+                        <p class="font-bold text-sm sm:text-base text-[#3b1806]">Gian hàng quà tặng đang được Team Vote cập nhật</p>
+                        <p class="text-xs text-[#7c370b]">Các phần quà sẽ hiển thị công khai ngay sau khi Admin phê duyệt!</p>
+                    </div>
+                `;
+            } else {
+                giftGridEl.innerHTML = state.gifts.map(g => {
+                    const canAfford = state.carrotBalance >= g.cost && g.stock > 0;
+                    return `
+                        <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between border-2 border-[#FFA259]/50 hover:border-[#FFA259] transition group">
+                            <div>
+                                <!-- Ảnh quà ở trên -->
+                                <div class="aspect-[4/3] bg-[#FFEDB9] overflow-hidden relative border-b border-[#FFA259]/40">
+                                    <img src="${g.imgUrl}" 
+                                         onerror="this.src='https://placehold.co/600x450/FFA259/FFFFFF?text=Qua+Tang+Carrot'"
+                                         alt="${escapeHtml(g.title)}" 
+                                         class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                                    <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#3b1806]/90 text-[#FFF0BE] text-xs font-bold shadow">
+                                        ${g.cost} 🥕
+                                    </span>
+                                </div>
+                                <!-- Thông tin quà ở dưới -->
+                                <div class="p-5 space-y-2">
+                                    <div class="flex items-center justify-between text-[11px] font-bold text-[#7c370b]">
+                                        <span>Còn lại: ${g.stock} suất</span>
+                                        <span>= ${g.cost * 3} điểm vote</span>
+                                    </div>
+                                    <h3 class="font-bold text-base text-[#3b1806] leading-snug">${escapeHtml(g.title)}</h3>
+                                    <p class="text-xs text-[#5c2808] leading-relaxed">${escapeHtml(g.desc)}</p>
+                                </div>
+                            </div>
+
+                            <div class="px-5 pb-5 pt-1">
+                                <button onclick="openRedeemModal('${g.id}')"
+                                        class="w-full py-3 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer ${canAfford ? 'carrot-btn-gradient text-white shadow-md hover:brightness-105' : 'bg-[#FFEDB9] text-[#7c370b] border border-[#FFA259]'}">
+                                    <i data-lucide="gift" class="w-4 h-4"></i>
+                                    <span>${g.stock <= 0 ? 'Đã Hết Quà' : (canAfford ? `Đổi Ngay (${g.cost} Carrot)` : `Cần ${g.cost} Carrot`)}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Mục 5: Bảng tin Carrot (Khung chờ duyệt chỉ hiển thị cho Admin Team)
+            const pendingPostsSection = document.getElementById('pending-posts-section');
+            if (adminMode && state.pendingPosts.length > 0) {
+                pendingPostsSection.classList.remove('hidden');
+                document.getElementById('pending-posts-list').innerHTML = state.pendingPosts.map(pp => `
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE]/90 border border-[#FFA259] flex flex-col justify-between gap-2.5">
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-[#7c370b]">
+                                <span>${escapeHtml(pp.type)}</span>
+                                <span>bởi ${escapeHtml(pp.author)}</span>
+                            </div>
+                            <p class="font-bold text-xs sm:text-sm text-[#3b1806]">${escapeHtml(pp.title)}</p>
+                            <p class="text-xs text-[#5c2808] line-clamp-2">${escapeHtml(pp.desc)}</p>
+                        </div>
+                        <div class="flex items-center justify-end gap-2 pt-1 border-t border-[#FFA259]/30">
+                            <button onclick="rejectPendingPost('${pp.id}')"
+                                    class="px-3 py-1.5 rounded-xl bg-white border border-[#FFA259] text-[#c2410c] text-xs font-bold cursor-pointer">
+                                Từ chối
+                            </button>
+                            <button onclick="approvePendingPost('${pp.id}')"
+                                    class="px-3.5 py-1.5 rounded-xl carrot-btn-gradient text-white text-xs font-bold shadow cursor-pointer">
+                                Duyệt đăng công khai
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                pendingPostsSection.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.post-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === state.postFilter) {
+                    btn.classList.add('carrot-btn-gradient', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-[#FFEDB9]', 'text-[#3b1806]', 'border', 'border-[#FFA259]');
+                } else {
+                    btn.classList.remove('carrot-btn-gradient', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-[#FFEDB9]', 'text-[#3b1806]', 'border', 'border-[#FFA259]');
+                }
+            });
+
+            const filteredPosts = state.postFilter === 'ALL'
+                ? state.posts
+                : state.posts.filter(p => p.type === state.postFilter);
+
+            const badgeMap = {
+                GIVEAWAY: { label: '🎁 Giveaway Khều Vote', cls: 'bg-[#FFEDB9] text-[#c2410c] border-[#FFA259]' },
+                PROJECT: { label: '✨ Project Tiếp Sức', cls: 'bg-[#FFF0BE] text-[#3b1806] border-[#FFA259]' },
+                DONATE: { label: '💧 Kêu Gọi Tưới Nước', cls: 'bg-orange-100 text-orange-900 border-[#FFA239]' }
+            };
+
+            const postsGridEl = document.getElementById('community-posts-grid');
+            if (filteredPosts.length === 0) {
+                postsGridEl.innerHTML = `
+                    <div class="md:col-span-2 glass-card rounded-3xl p-8 text-center space-y-2 border-2 border-dashed border-[#FFA259]">
+                        <p class="text-2xl">📢</p>
+                        <p class="font-bold text-sm sm:text-base text-[#3b1806]">Chưa có Project hay Giveaway nào được đăng tải</p>
+                        <p class="text-xs text-[#7c370b]">Các hoạt động do cộng đồng gửi lên sẽ xuất hiện tại đây sau khi Team Vote phê duyệt!</p>
+                    </div>
+                `;
+            } else {
+                postsGridEl.innerHTML = filteredPosts.map(post => {
+                    const badge = badgeMap[post.type] || badgeMap.PROJECT;
+                    return `
+                        <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between border border-[#FFA259]/55">
+                            <div>
+                                ${post.img ? `
+                                    <div class="aspect-[16/9] bg-[#FFEDB9] overflow-hidden border-b border-[#FFA259]/35">
+                                        <img src="${post.img}" onerror="this.style.display='none'" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover object-top">
+                                    </div>
+                                ` : ''}
+                                <div class="p-5 space-y-2.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${badge.cls}">${badge.label}</span>
+                                        <span class="text-[11px] font-bold text-[#7c370b]">bởi ${escapeHtml(post.author)}</span>
+                                    </div>
+                                    <h3 class="font-bold text-base sm:text-lg text-[#3b1806] leading-snug">${escapeHtml(post.title)}</h3>
+                                    <p class="text-xs sm:text-sm text-[#5c2808] leading-relaxed">${escapeHtml(post.desc)}</p>
+                                </div>
+                            </div>
+
+                            <div class="px-5 py-3.5 bg-[#FFEDB9]/50 border-t border-[#FFA259]/30 flex items-center justify-between gap-2">
+                                <button onclick="likeCommunityPost('${post.id}')"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#FFA259] text-xs font-bold text-[#c2410c] hover:bg-[#FFEDB9] transition cursor-pointer">
+                                    <span>🧡 Thả tim</span>
+                                    <span>(${post.likes || 0})</span>
+                                </button>
+                                ${post.link ? `
+                                    <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1 text-xs font-bold text-[#e65100] hover:underline">
+                                        <span>Tham gia ngay</span>
+                                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                ` : `<span class="text-[11px] font-semibold text-[#7c370b]">Chiến dịch Mai Vàng 2026</span>`}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = String(str);
+            return div.innerHTML;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+            switchTab(state.activeTab);
+            initFirebaseSystem();
+        });
+    </script>
+</body>
+</html>
