@@ -16,7 +16,7 @@
             background-image:
                 radial-gradient(circle at 12% 10%, rgba(255, 162, 57, 0.25) 0%, transparent 45%),
                 radial-gradient(circle at 88% 85%, rgba(255, 162, 89, 0.28) 0%, transparent 48%);
-            color: #000080;
+            color: #476038;
             overflow-x: hidden;
         }
         h1, h2, h3, h4, p {
@@ -62,9 +62,9 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-1.5">
-                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#000080]">CARROT</span>
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#476038]">CARROT</span>
                         <span class="text-xs font-extrabold text-[#FFA239]">×</span>
-                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#000080]">JUN PHẠM</span>
+                        <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#476038]">JUN PHẠM</span>
                     </div>
                     <p class="text-[11px] font-semibold text-[#6F4E37]">Mai Vàng Lần Thứ 32 • 2026</p>
                 </div>
@@ -73,7 +73,7 @@
             <!-- Ví Carrot & Tài khoản -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <button onclick="switchSection('harvest')" title="Xem ví Carrot của bạn"
-                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#000080] text-xs font-extrabold shadow-sm hover:bg-[#FFA259]/30 transition cursor-pointer">
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-extrabold shadow-sm hover:bg-[#FFA259]/30 transition cursor-pointer">
                     <span>🥕</span>
                     <span id="header-carrot-balance">0</span>
                     <span class="hidden sm:inline font-semibold text-[#6F4E37]">Carrot</span>
@@ -86,27 +86,27 @@
         <nav class="max-w-6xl mx-auto px-4 pb-3 overflow-x-auto no-scrollbar">
             <div class="flex items-center gap-2 min-w-max">
                 <button data-nav="home" onclick="switchSection('home')"
-                        class="nav-pill tab-active px-3.5 py-2 rounded-2xl text-xs font-bold text-[#000080] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
+                        class="nav-pill tab-active px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="home" class="w-3.5 h-3.5"></i>
                     <span>1. Trang chủ</span>
                 </button>
                 <button data-nav="donate" onclick="switchSection('donate')"
-                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#000080] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
+                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="droplets" class="w-3.5 h-3.5"></i>
                     <span>2. Carrot tưới nước</span>
                 </button>
                 <button data-nav="harvest" onclick="switchSection('harvest')"
-                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#000080] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
+                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="sprout" class="w-3.5 h-3.5"></i>
                     <span>3. Thu hoạch Carrot</span>
                 </button>
                 <button data-nav="gift" onclick="switchSection('gift')"
-                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#000080] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
+                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="gift" class="w-3.5 h-3.5"></i>
                     <span>4. Đổi Carrot lấy quà</span>
                 </button>
                 <button data-nav="board" onclick="switchSection('board')"
-                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#000080] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
+                        class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA259]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
                     <span>5. Bảng tin Carrot</span>
                 </button>
@@ -125,13 +125,14 @@
             <div class="glass-card rounded-3xl p-5 sm:p-8 bg-gradient-to-br from-[#FFFDF7] via-[#FFEDB9]/65 to-[#FFA259]/25">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#000080]">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">
                             <span>🏆</span>
                             <span>Vòng bầu chọn Giải Mai Vàng Lần Thứ 32 - 2026</span>
                         </div>
 
-                        <h1 class="text-xl sm:text-[28px] lg:text-[31px] font-bold text-[#000080] leading-[1.3] tracking-tight">
-                            Cùng <span class="text-[#FFA239]">CARROT</span> Đưa <span class="text-[#FFA239]">JUN PHẠM</span><br class="hidden sm:inline"> Chạm Cúp Mai Vàng!
+                        <h1 class="text-xl sm:text-[26px] lg:text-[29px] font-bold text-[#476038] leading-[1.35] tracking-tight">
+                            <span class="text-[#FFA239]">THUẬN</span> GIÓ HÁI <span class="text-[#FFA239]">MAI</span><br>
+                            Cùng <span class="text-[#FFA239]">CARROT</span> hái Mai cho <span class="text-[#FFA239]">JUN PHẠM</span>
                         </h1>
 
                         <!-- Hạng mục trọng điểm -->
@@ -141,7 +142,7 @@
                             </div>
                             <div class="space-y-0.5">
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-[#FFA239]">HẠNG MỤC VOTE</p>
-                                <p class="text-[15px] sm:text-base font-bold text-[#000080]">Nam ca sĩ được yêu thích nhất</p>
+                                <p class="text-[15px] sm:text-base font-bold text-[#476038]">Nam ca sĩ được yêu thích nhất</p>
                                 <p class="text-[11px] sm:text-xs font-semibold text-[#6F4E37] leading-relaxed">
                                     Nghệ sĩ: Jun Phạm • Thời gian: 04/12/2026 – 07/01/2027
                                 </p>
@@ -150,13 +151,13 @@
 
                         <!-- Nút hành động chính -->
                         <div class="flex flex-wrap items-center gap-3 pt-1">
-                            <a href="https://maivang.nld.com.vn/bau-chon.htm" target="_blank" rel="noopener noreferrer"
+                            <a href="https://giaimaivang.com.vn/jun-pham-245261202165128489.htm" target="_blank" rel="noopener noreferrer"
                                class="px-6 py-3.5 rounded-2xl carrot-btn-gradient text-white font-extrabold text-sm shadow-lg inline-flex items-center gap-2 transition hover:scale-[1.01]">
                                 <span>🗳️ BÌNH CHỌN CHO JUN PHẠM</span>
                                 <i data-lucide="external-link" class="w-4 h-4"></i>
                             </a>
                             <button onclick="copyVoteLink()"
-                                    class="px-5 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#FFEDB9] border-2 border-[#FFA239] text-[#000080] font-bold text-sm inline-flex items-center gap-2 transition cursor-pointer">
+                                    class="px-5 py-3.5 rounded-2xl bg-[#FFFDF7] hover:bg-[#FFEDB9] border-2 border-[#FFA239] text-[#476038] font-bold text-sm inline-flex items-center gap-2 transition cursor-pointer">
                                 <i data-lucide="copy" class="w-4 h-4 text-[#FFA239]"></i>
                                 <span>Copy link vote</span>
                             </button>
@@ -165,12 +166,12 @@
 
                     <!-- Poster Jun Phạm -->
                     <div class="lg:col-span-5">
-                        <div class="relative rounded-3xl overflow-hidden border-2 border-[#FFA239] shadow-xl bg-[#000080] aspect-[4/4.3]">
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-[#FFA239] shadow-xl bg-[#476038] aspect-[4/4.3]">
                             <img src="Jun Mai Vàng.jpg"
                                  onerror="this.src='https://placehold.co/600x650/FFA239/FFFFFF?text=JUN+PHAM+-+MAI+VANG+2026'"
                                  alt="Jun Phạm - Mai Vàng 2026"
                                  class="w-full h-full object-cover">
-                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#000080]/95 via-[#000080]/60 to-transparent p-4 text-white">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#476038]/95 via-[#476038]/60 to-transparent p-4 text-white">
                                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FFA239] text-[10px] font-extrabold uppercase tracking-wider mb-1">
                                     MAI VÀNG 2026
                                 </span>
@@ -185,64 +186,68 @@
             <!-- 2 Cột Hướng Dẫn -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Hướng dẫn bình chọn -->
-                <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] flex items-center justify-center text-[#FFA239]">
-                            <i data-lucide="list-checks" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-[15px] sm:text-base font-bold text-[#000080]">Hướng Dẫn Bình Chọn Mai Vàng</h2>
-                            <p class="text-xs font-medium text-[#6F4E37]">4 bước đơn giản để phiếu bầu hợp lệ</p>
-                        </div>
-                    </div>
+                <!-- Hướng dẫn bình chọn -->
+<div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+    <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] flex items-center justify-center text-[#FFA239]">
+            <i data-lucide="list-checks" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h2 class="text-[15px] sm:text-base font-bold text-[#476038]">Hướng Dẫn Bình Chọn Mai Vàng</h2>
+            <p class="text-xs font-medium text-[#6F4E37]">3 bước đơn giản để phiếu bầu hợp lệ</p>
+        </div>
+    </div>
 
-                    <div class="space-y-2.5 text-xs sm:text-[13px]">
-                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                            <p class="text-[#6F4E37] leading-relaxed">Bấm nút <strong class="text-[#000080]">"Bình Chọn Cho Jun Phạm"</strong> để mở cổng bầu chọn chính thức của Báo Người Lao Động.</p>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                            <p class="text-[#6F4E37] leading-relaxed">Đăng nhập bằng số điện thoại / tài khoản và tìm hạng mục <strong class="text-[#000080]">Nam ca sĩ được yêu thích nhất</strong>.</p>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                            <p class="text-[#6F4E37] leading-relaxed">Chọn <strong class="text-[#000080]">Jun Phạm</strong>, hoàn tất lượt bình chọn và chụp ảnh màn hình xác nhận đã bầu chọn thành công.</p>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
-                            <p class="text-[#6F4E37] leading-relaxed">Vào <strong class="text-[#000080]">Mục 3 - Thu hoạch Carrot</strong> để gửi ảnh minh chứng và tích lũy điểm đổi quà.</p>
-                        </div>
-                    </div>
-                </div>
+    <div class="space-y-2.5 text-xs sm:text-[13px]">
+        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <p class="text-[#6F4E37] leading-relaxed">
+                <strong class="text-[#476038]">Bước 1:</strong> Truy cập website
+                <a href="https://giaimaivang.com.vn/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#FFA239] underline">https://giaimaivang.com.vn/</a>, đăng nhập tài khoản.
+            </p>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <p class="text-[#6F4E37] leading-relaxed">
+                <strong class="text-[#476038]">Bước 2:</strong> “Bầu chọn ngay” → Nạp điểm <strong class="text-[#476038]">(Mỗi điểm tương ứng 1.000đ, ưu tiên số điểm chia hết cho 3)</strong> → Thanh toán.
+            </p>
+        </div>
+        <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40 flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full carrot-btn-gradient text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <p class="text-[#6F4E37] leading-relaxed">
+                <strong class="text-[#476038]">Bước 3:</strong> Bầu chọn cho <strong class="text-[#476038]">Jun Phạm</strong> tại hạng mục <strong class="text-[#FFA239]">nam ca sĩ</strong> (mỗi lượt bầu chọn tương đương 3 điểm).
+            </p>
+        </div>
+    </div>
+</div>
 
                 <!-- Hướng dẫn sử dụng trang web -->
                 <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] flex items-center justify-center text-[#000080]">
+                        <div class="w-10 h-10 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] flex items-center justify-center text-[#476038]">
                             <i data-lucide="compass" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h2 class="text-[15px] sm:text-base font-bold text-[#000080]">Hướng Dẫn Sử Dụng Trang Web</h2>
+                            <h2 class="text-[15px] sm:text-base font-bold text-[#476038]">Hướng Dẫn Sử Dụng Trang Web</h2>
                             <p class="text-xs font-medium text-[#6F4E37]">Khám phá 5 khu vực đồng hành cùng chiến dịch</p>
                         </div>
                     </div>
 
                     <div class="space-y-2.5 text-xs sm:text-[13px]">
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
-                            <p class="font-bold text-[#000080]">💧 Mục 2 - Carrot tưới nước:</p>
+                            <p class="font-bold text-[#476038]">💧 Mục 2 - Carrot tưới nước:</p>
                             <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Xem mã QR tiếp sức quỹ vote, gửi ảnh minh chứng chuyển khoản và theo dõi bảng tri ân.</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
-                            <p class="font-bold text-[#000080]">🌱 Mục 3 - Thu hoạch Carrot:</p>
-                            <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Đăng nhập <strong class="text-[#000080]">tài khoản Google</strong>, nhập điểm vote & chèn ảnh minh chứng để nhận <strong class="text-[#FFA239]">Carrot</strong>.</p>
+                            <p class="font-bold text-[#476038]">🌱 Mục 3 - Thu hoạch Carrot:</p>
+                            <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Đăng nhập <strong class="text-[#476038]">tài khoản Google</strong>, nhập điểm vote & chèn ảnh minh chứng để nhận <strong class="text-[#FFA239]">Carrot</strong>.</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
-                            <p class="font-bold text-[#000080]">🎁 Mục 4 - Đổi Carrot lấy quà:</p>
+                            <p class="font-bold text-[#476038]">🎁 Mục 4 - Đổi Carrot lấy quà:</p>
                             <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Dùng Carrot đã tích trữ (qua tài khoản Google) để đổi card bo góc, quà fanmade hoặc đóng góp quà mới.</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
-                            <p class="font-bold text-[#000080]">📢 Mục 5 - Bảng tin Carrot:</p>
+                            <p class="font-bold text-[#476038]">📢 Mục 5 - Bảng tin Carrot:</p>
                             <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Cập nhật và đăng tải các Project, Giveaway khều vote từ cộng đồng fan Jun Phạm.</p>
                         </div>
                     </div>
@@ -253,7 +258,7 @@
             <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#FFA239]/35">
                     <div class="space-y-1">
-                        <h2 class="text-[15px] sm:text-base font-bold text-[#000080]">Điểm Danh Carrot & Gửi Lời Chúc Cổ Vũ</h2>
+                        <h2 class="text-[15px] sm:text-base font-bold text-[#476038]">Điểm Danh Carrot & Gửi Lời Chúc Cổ Vũ</h2>
                         <p class="text-xs text-[#6F4E37]">
                             Tổng lượt Carrot đã điểm danh tiếp lửa:
                             <span id="total-checkin-count" class="px-2.5 py-0.5 rounded-full bg-[#FFA239] text-white font-bold">0</span>
@@ -268,18 +273,18 @@
                 <!-- Form gửi lời chúc -->
                 <form onsubmit="submitCheerMessage(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <input type="text" id="cheer-name" required maxlength="35" placeholder="Tên / Biệt danh của bạn..."
-                           class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#000080] font-semibold">
+                           class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#476038] font-semibold">
                     <input type="text" id="cheer-message" required maxlength="140" placeholder="Viết lời chúc gửi Jun Phạm & các Carrot..."
-                           class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#000080] font-medium">
+                           class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#476038] font-medium">
                     <button type="submit"
-                            class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+                            class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
                         Gửi Lời Chúc
                     </button>
                 </form>
 
                 <!-- Admin chờ duyệt lời chúc -->
-                <div id="pending-cheers-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#000080] space-y-2">
-                    <p class="text-xs font-extrabold text-[#000080]">🛡️ [Admin Team] Lời Chúc Đang Chờ Duyệt:</p>
+                <div id="pending-cheers-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2">
+                    <p class="text-xs font-extrabold text-[#476038]">🛡️ [Admin Team] Lời Chúc Đang Chờ Duyệt:</p>
                     <div id="pending-cheers-list" class="space-y-2"></div>
                 </div>
 
@@ -297,8 +302,8 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <!-- Cột Thẻ VietQR MSB -->
                     <div class="lg:col-span-5 flex justify-center">
-                        <div class="w-full max-w-[300px] rounded-3xl bg-white border-[3px] border-[#000080] p-4 shadow-lg text-center space-y-3">
-                            <div class="inline-block px-4 py-1.5 rounded-full bg-[#000080] text-white text-[11px] font-extrabold tracking-wide">
+                        <div class="w-full max-w-[300px] rounded-3xl bg-white border-[3px] border-[#476038] p-4 shadow-lg text-center space-y-3">
+                            <div class="inline-block px-4 py-1.5 rounded-full bg-[#476038] text-white text-[11px] font-extrabold tracking-wide">
                                 VIETQR • NGÂN HÀNG MSB
                             </div>
                             <div class="aspect-square w-full rounded-2xl bg-white p-2 flex items-center justify-center">
@@ -308,7 +313,7 @@
                                      class="w-full h-full object-contain">
                             </div>
                             <div class="pt-1 border-t border-[#808080]/20 space-y-0.5">
-                                <p class="text-xs sm:text-sm font-extrabold text-[#000080] uppercase">VUONG NGOC SON DUY</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#476038] uppercase">VUONG NGOC SON DUY</p>
                                 <p class="text-xs font-extrabold text-[#FFA239]">4202011994 • MSB</p>
                             </div>
                         </div>
@@ -316,7 +321,7 @@
 
                     <!-- Cột Chi Tiết Tài Khoản & Nút Sao Chép -->
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[11px] font-extrabold text-[#000080] uppercase tracking-wide">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[11px] font-extrabold text-[#476038] uppercase tracking-wide">
                             <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#FFA239]"></i>
                             <span>THÔNG TIN TÀI KHOẢN TIẾP NHẬN QUỸ</span>
                         </div>
@@ -324,11 +329,11 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-2xl bg-white border border-[#FFA239]/55">
                                 <p class="text-[10px] font-bold uppercase text-[#6F4E37]">NGÂN HÀNG</p>
-                                <p class="text-sm sm:text-base font-extrabold text-[#000080] mt-0.5">Ngân hàng MSB</p>
+                                <p class="text-sm sm:text-base font-extrabold text-[#476038] mt-0.5">Ngân hàng MSB</p>
                             </div>
                             <div class="p-3.5 rounded-2xl bg-white border border-[#FFA239]/55">
                                 <p class="text-[10px] font-bold uppercase text-[#6F4E37]">CHỦ TÀI KHOẢN</p>
-                                <p class="text-sm sm:text-base font-extrabold text-[#000080] mt-0.5">VUONG NGOC SON DUY</p>
+                                <p class="text-sm sm:text-base font-extrabold text-[#476038] mt-0.5">VUONG NGOC SON DUY</p>
                             </div>
                         </div>
 
@@ -336,7 +341,7 @@
                         <div class="p-4 rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <p class="text-[10px] font-bold uppercase text-[#6F4E37]">SỐ TÀI KHOẢN</p>
-                                <p class="text-lg sm:text-xl font-extrabold text-[#000080] tracking-wider mt-0.5">4202011994</p>
+                                <p class="text-lg sm:text-xl font-extrabold text-[#476038] tracking-wider mt-0.5">4202011994</p>
                             </div>
                             <button type="button" onclick="copyTextWithToast('4202011994', 'Đã sao chép số tài khoản 4202011994!')"
                                     class="px-4 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
@@ -349,17 +354,17 @@
                         <div class="p-4 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <p class="text-[10px] font-bold uppercase text-[#6F4E37]">NỘI DUNG CHUYỂN KHOẢN</p>
-                                <p class="text-xs sm:text-sm font-extrabold text-[#000080] mt-0.5">[Tên Carrot] ung ho quy vote Jun Pham</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-[#476038] mt-0.5">[Tên Carrot] ung ho quy vote Jun Pham</p>
                             </div>
                             <button type="button" onclick="copyTextWithToast('ung ho quy vote Jun Pham', 'Đã sao chép nội dung chuyển khoản!')"
-                                    class="px-4 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold text-xs shadow inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                                    class="px-4 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shadow inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
                                 <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>
                                 <span>Copy nội dung</span>
                             </button>
                         </div>
 
                         <p class="text-xs text-[#6F4E37] leading-relaxed">
-                            <strong class="text-[#000080]">Bảo mật thông tin:</strong> Số tiền ủng hộ, email và ảnh sao kê của bạn chỉ hiển thị cho Team Vote đối soát sổ quỹ, không công khai trên trang web.
+                            <strong class="text-[#476038]">Bảo mật thông tin:</strong> Số tiền ủng hộ, email và ảnh sao kê của bạn chỉ hiển thị cho Team Vote đối soát sổ quỹ, không công khai trên trang web.
                         </p>
                     </div>
                 </div>
@@ -370,40 +375,40 @@
                 <!-- Cột Form Xác Nhận -->
                 <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-[#000080]">Gửi Xác Nhận Tưới Nước</h3>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">Gửi Xác Nhận Tưới Nước</h3>
                         <p class="text-xs text-[#6F4E37] mt-0.5">Tên & lời chúc sẽ hiển thị lên bảng tri ân sau khi team duyệt.</p>
                     </div>
                     <form onsubmit="submitDonationConfirm(event)" class="space-y-3 text-sm">
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
                             <input type="text" id="donor-name" required maxlength="40" placeholder="VD: Carrot Nhà Cam"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Số tiền đã tưới nước (Bảo mật) *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Số tiền đã tưới nước (Bảo mật) *</label>
                             <input type="text" id="donor-amount" required maxlength="30" placeholder="VD: 100.000đ"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Email / Liên hệ đối soát (Bảo mật) *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Email / Liên hệ đối soát (Bảo mật) *</label>
                             <input type="text" id="donor-email" required maxlength="80" placeholder="Email hoặc tài khoản mạng xã hội của bạn..."
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai) *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai) *</label>
                             <input type="text" id="donor-note" required maxlength="120" placeholder="Chúc anh Jun rinh cúp Mai Vàng rực rỡ!"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Ảnh sao kê / minh chứng chuyển khoản (Bảo mật) *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh sao kê / minh chứng chuyển khoản (Bảo mật) *</label>
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <button type="button" onclick="openFileAttachmentPicker('donor-drive', 'donor-drive-badge')"
-                                        class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                                        class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
                                     <span>Chèn tệp ảnh</span>
                                 </button>
                                 <input type="text" id="donor-drive" required placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link ảnh..."
-                                       class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#000080] font-medium">
+                                       class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
                             </div>
                             <p id="donor-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
                         </div>
@@ -419,16 +424,16 @@
                 <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-base sm:text-lg font-extrabold text-[#000080]">💧 Bảng Tri Ân</h3>
+                            <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">💧 Bảng Tri Ân</h3>
                         </div>
-                        <span id="approved-donors-count" class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-extrabold text-[#000080]">
+                        <span id="approved-donors-count" class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-extrabold text-[#476038]">
                             0 lượt tưới nước
                         </span>
                     </div>
 
                     <!-- Admin chờ duyệt Donate -->
-                    <div id="pending-donors-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#000080] space-y-2">
-                        <p class="text-xs font-extrabold text-[#000080]">🛡️ [Admin Team] Lượt Tưới Nước Chờ Duyệt (Bấm để xem ảnh & đối soát):</p>
+                    <div id="pending-donors-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2">
+                        <p class="text-xs font-extrabold text-[#476038]">🛡️ [Admin Team] Lượt Tưới Nước Chờ Duyệt (Bấm để xem ảnh & đối soát):</p>
                         <div id="pending-donors-list" class="space-y-2"></div>
                     </div>
 
@@ -444,7 +449,7 @@
             <div class="glass-card rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#FFFDF7] to-[#FFEDB9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
                     <span class="px-3 py-1 rounded-full bg-[#FFA239] text-white text-[11px] font-bold">🌱 VÍ CARROT</span>
-                    <h2 class="text-base sm:text-lg font-bold text-[#000080] pt-1">Thu Hoạch Carrot Khi Bình Chọn</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-[#476038] pt-1">Thu Hoạch Carrot Khi Bình Chọn</h2>
                     <p id="harvest-user-label" class="text-xs font-semibold text-[#6F4E37]">
                         Chế độ ẩn danh (Đăng nhập Google để tích trữ Carrot & đổi quà)
                     </p>
@@ -452,10 +457,10 @@
                 <div class="flex items-center gap-3 shrink-0">
                     <div class="px-4 py-2.5 rounded-2xl bg-white border-2 border-[#FFA239] text-center shadow-sm">
                         <p class="text-[11px] font-bold text-[#6F4E37]">Số dư hiện tại</p>
-                        <p class="text-lg sm:text-xl font-bold text-[#000080]"><span id="harvest-carrot-balance">0</span> 🥕</p>
+                        <p class="text-lg sm:text-xl font-bold text-[#476038]"><span id="harvest-carrot-balance">0</span> 🥕</p>
                     </div>
                     <button id="harvest-login-prompt-btn" onclick="openAuthModal()"
-                            class="px-4 py-3 rounded-2xl bg-[#000080] text-white font-bold text-xs shadow shrink-0 cursor-pointer">
+                            class="px-4 py-3 rounded-2xl bg-[#476038] text-white font-bold text-xs shadow shrink-0 cursor-pointer">
                         Đăng nhập Google
                     </button>
                 </div>
@@ -465,7 +470,7 @@
                 <!-- Form gửi minh chứng vote -->
                 <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-[#000080]">Gửi Minh Chứng Bình Chọn</h3>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">Gửi Minh Chứng Bình Chọn</h3>
                         <p class="text-xs font-bold text-[#6F4E37] mt-0.5">Quy đổi: <span class="text-[#FFA239]">3 điểm bình chọn = 1 lượt bình chọn = 1 🥕</span></p>
                     </div>
                     <p id="proof-account-note" class="text-xs font-bold text-[#FFA239]">
@@ -474,28 +479,28 @@
 
                     <form onsubmit="submitVoteProof(event)" class="space-y-3 text-sm">
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Tên hiển thị của bạn *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị của bạn *</label>
                             <input type="text" id="proof-username" required maxlength="35" placeholder="Nhập tên Carrot của bạn..."
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Số điểm bình chọn trên phiếu (3 điểm = 1 🥕) *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Số điểm bình chọn trên phiếu (3 điểm = 1 🥕) *</label>
                             <input type="number" id="proof-points" required min="3" step="1" value="3" oninput="updateConvertedCarrotPreview()"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-extrabold">
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-extrabold">
                             <p id="proof-converted-preview" class="text-[11px] font-bold text-[#808000] mt-1">
                                 Quy đổi tương đương: 1 lượt bình chọn = +1 🥕
                             </p>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#000080] mb-1">Ảnh chụp màn hình đã bầu chọn *</label>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh chụp màn hình đã bầu chọn *</label>
                             <div class="flex flex-col gap-2">
                                 <button type="button" onclick="openFileAttachmentPicker('proof-drive', 'proof-drive-badge')"
-                                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
                                     <span>Chèn tệp ảnh minh chứng</span>
                                 </button>
                                 <input type="text" id="proof-drive" required placeholder="Hoặc dán link Google Drive ảnh minh chứng..."
-                                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#000080] font-medium">
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
                             </div>
                             <p id="proof-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
                         </div>
@@ -511,15 +516,15 @@
                 <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-base sm:text-lg font-extrabold text-[#000080]">🏆  Bảng Vàng Nông Dân</h3>
+                            <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">🏆  Bảng Vàng Nông Dân</h3>
                             <p class="text-xs text-[#6F4E37]">Vinh danh Top 20 Nông dân tích cực nhất</p>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#000080]">3 điểm = 1 🥕</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">3 điểm = 1 🥕</span>
                     </div>
 
                     <!-- Admin chờ duyệt phiếu minh chứng -->
-                    <div id="pending-proofs-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#000080] space-y-2">
-                        <p class="text-xs font-extrabold text-[#000080]">🛡️ [Admin Team] Phiếu Minh Chứng Chờ Duyệt (Bấm để xem ảnh & duyệt):</p>
+                    <div id="pending-proofs-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2">
+                        <p class="text-xs font-extrabold text-[#476038]">🛡️ [Admin Team] Phiếu Minh Chứng Chờ Duyệt (Bấm để xem ảnh & duyệt):</p>
                         <div id="pending-proofs-list" class="space-y-2"></div>
                     </div>
 
@@ -535,7 +540,7 @@
         <section id="section-gift" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
-                    <h2 class="text-base sm:text-lg font-bold text-[#000080]">🎁 Gian Hàng Đổi Carrot Lấy Quà</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-[#476038]">🎁 Gian Hàng Đổi Carrot Lấy Quà</h2>
                     <p class="text-xs text-[#6F4E37] leading-relaxed">
                         Số dư ví Carrot của bạn: <strong id="gift-carrot-balance" class="text-[#FFA239] text-sm">0</strong> <strong>🥕</strong> • Bấm vào từng phần quà để xem chi tiết
                     </p>
@@ -548,8 +553,8 @@
             </div>
 
             <!-- Admin chờ duyệt Quà đóng góp -->
-            <div id="pending-gifts-section" class="hidden p-4 rounded-3xl bg-[#FFEDB9] border-2 border-dashed border-[#000080] space-y-2.5">
-                <p class="text-xs font-extrabold text-[#000080]">🛡️ [Admin Team] Quà Tặng Đóng Góp Chờ Duyệt (Bấm vào để xem chi tiết, liên hệ bảo mật & ảnh):</p>
+            <div id="pending-gifts-section" class="hidden p-4 rounded-3xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2.5">
+                <p class="text-xs font-extrabold text-[#476038]">🛡️ [Admin Team] Quà Tặng Đóng Góp Chờ Duyệt (Bấm vào để xem chi tiết, liên hệ bảo mật & ảnh):</p>
                 <div id="pending-gifts-list" class="space-y-2"></div>
             </div>
 
@@ -563,7 +568,7 @@
         <section id="section-board" class="app-section hidden space-y-6">
             <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
-                    <h2 class="text-base sm:text-lg font-bold text-[#000080]">📢 Bảng Tin Project & Giveaway Carrot</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-[#476038]">📢 Bảng Tin Project & Giveaway Carrot</h2>
                     <p class="text-xs text-[#6F4E37] leading-relaxed">Nơi tổng hợp các chiến dịch khều vote, giveaway và project tiếp sức cho Jun Phạm</p>
                 </div>
                 <button onclick="togglePostModal(true)"
@@ -576,26 +581,26 @@
             <!-- Bộ lọc bài đăng -->
             <div class="flex flex-wrap items-center gap-2">
                 <button onclick="filterPosts('ALL')" data-filter="ALL"
-                        class="post-filter-btn tab-active px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#000080] cursor-pointer">
+                        class="post-filter-btn tab-active px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer">
                     Tất cả hoạt động
                 </button>
                 <button onclick="filterPosts('GIVEAWAY')" data-filter="GIVEAWAY"
-                        class="post-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#000080] cursor-pointer">
+                        class="post-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer">
                     🎁 Giveaway Khều Vote
                 </button>
                 <button onclick="filterPosts('PROJECT')" data-filter="PROJECT"
-                        class="post-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#000080] cursor-pointer">
+                        class="post-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer">
                     ✨ Project Tiếp Sức
                 </button>
                 <button onclick="filterPosts('DONATE')" data-filter="DONATE"
-                        class="post-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#000080] cursor-pointer">
+                        class="post-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer">
                     💧 Kêu Gọi Tưới Nước
                 </button>
             </div>
 
             <!-- Admin chờ duyệt Bài đăng -->
-            <div id="pending-posts-section" class="hidden p-4 rounded-3xl bg-[#FFEDB9] border-2 border-dashed border-[#000080] space-y-2.5">
-                <p class="text-xs font-extrabold text-[#000080]">🛡️ [Admin Team] Bài Đăng Bảng Tin Chờ Duyệt (Bấm để xem chi tiết & poster):</p>
+            <div id="pending-posts-section" class="hidden p-4 rounded-3xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2.5">
+                <p class="text-xs font-extrabold text-[#476038]">🛡️ [Admin Team] Bài Đăng Bảng Tin Chờ Duyệt (Bấm để xem chi tiết & poster):</p>
                 <div id="pending-posts-list" class="space-y-2"></div>
             </div>
 
@@ -607,7 +612,7 @@
 
     <!-- Footer -->
     <footer class="mt-10 border-t border-[#FFA239]/40 bg-[#FFEDB9]/75 py-6 px-4 text-center text-xs text-[#6F4E37]">
-        <p class="font-bold text-[#000080]">🥕 Chiến Dịch Đồng Hành Cùng Jun Phạm — Giải Mai Vàng Lần Thứ 32 (2026)</p>
+        <p class="font-bold text-[#476038]">🥕 Chiến Dịch Đồng Hành Cùng Jun Phạm — Giải Mai Vàng Lần Thứ 32 (2026)</p>
         <p class="mt-1">Được xây dựng bởi Tình yêu của Carrot • Cùng nhau đưa Jun Phạm chạm cúp Mai Vàng!</p>
     </footer>
 
@@ -616,17 +621,17 @@
     <!-- ========================================================================= -->
 
     <!-- Modal Đăng Nhập Google -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-[#000080]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAuthModal()">
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAuthModal()">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
-                <h3 class="text-lg font-extrabold text-[#000080]">Đăng Nhập Tài Khoản Carrot</h3>
-                <button onclick="closeAuthModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#000080] cursor-pointer">
+                <h3 class="text-lg font-extrabold text-[#476038]">Đăng Nhập Tài Khoản Carrot</h3>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <p class="text-xs sm:text-sm text-[#6F4E37] leading-relaxed">
-                Chỉ khi đăng nhập bằng <strong class="text-[#000080]">tài khoản Google</strong> bạn mới có thể tích trữ <strong class="text-[#FFA239]">Carrot</strong>, quy đổi phiếu vote và đổi quà trên gian hàng.
+                Chỉ khi đăng nhập bằng <strong class="text-[#476038]">tài khoản Google</strong> bạn mới có thể tích trữ <strong class="text-[#FFA239]">Carrot</strong>, quy đổi phiếu vote và đổi quà trên gian hàng.
             </p>
 
             <button type="button" onclick="signInWithGooglePopup()"
@@ -650,18 +655,18 @@
 
             <form onsubmit="handleEmailPasswordAuth(event)" class="space-y-2.5 text-xs">
                 <input type="text" id="auth-display-name" maxlength="35" placeholder="Tên hiển thị (chỉ cần nhập khi Đăng ký mới)"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                 <input type="email" id="auth-email-input" required placeholder="Nhập địa chỉ Email của bạn..."
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                 <input type="password" id="auth-password-input" required minlength="6" placeholder="Mật khẩu riêng cho web (tối thiểu 6 ký tự)..."
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     <button type="submit" data-mode="login" onclick="window._emailAuthMode='login'"
-                            class="py-2.5 px-3 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold cursor-pointer">
+                            class="py-2.5 px-3 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold cursor-pointer">
                         Đăng Nhập
                     </button>
                     <button type="submit" data-mode="register" onclick="window._emailAuthMode='register'"
-                            class="py-2.5 px-3 rounded-xl bg-[#FFEDB9] border border-[#FFA239] text-[#000080] font-bold hover:bg-[#FFA259]/30 cursor-pointer">
+                            class="py-2.5 px-3 rounded-xl bg-[#FFEDB9] border border-[#FFA239] text-[#476038] font-bold hover:bg-[#FFA259]/30 cursor-pointer">
                         Đăng Ký Mới
                     </button>
                 </div>
@@ -678,11 +683,11 @@
     </div>
 
     <!-- Modal Đóng Góp / Chỉnh Sửa Gian Hàng -->
-    <div id="gift-submit-modal" class="fixed inset-0 z-50 hidden bg-[#000080]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) toggleGiftSubmitModal(false)">
+    <div id="gift-submit-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) toggleGiftSubmitModal(false)">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
-                <h3 id="gift-modal-title" class="text-lg font-extrabold text-[#000080]">Đóng Góp Gian Hàng Quà Tặng</h3>
-                <button onclick="toggleGiftSubmitModal(false)" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#000080] cursor-pointer">
+                <h3 id="gift-modal-title" class="text-lg font-extrabold text-[#476038]">Đóng Góp Gian Hàng Quà Tặng</h3>
+                <button onclick="toggleGiftSubmitModal(false)" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -692,57 +697,57 @@
             <form onsubmit="submitNewGiftItem(event)" class="space-y-3 text-sm">
                 <input type="hidden" id="edit-gift-id" value="">
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Tên phần quà *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Tên phần quà *</label>
                     <input type="text" id="new-gift-title" required maxlength="65" placeholder="VD: Set Card Bo Góc Jun Phạm - Ver 2"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-[#000080] mb-1">Mức quy đổi (Số Carrot) *</label>
+                        <label class="block text-xs font-bold text-[#476038] mb-1">Mức quy đổi (Số Carrot) *</label>
                         <input type="number" id="new-gift-cost" required min="1" value="5"
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-bold">
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-[#000080] mb-1">Số lượng suất quà *</label>
+                        <label class="block text-xs font-bold text-[#476038] mb-1">Số lượng suất quà *</label>
                         <input type="number" id="new-gift-stock" required min="1" value="10"
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-bold">
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1 flex items-center gap-1">
+                    <label class="block text-xs font-bold text-[#476038] mb-1 flex items-center gap-1">
                         <span>Thông tin liên hệ của người đóng góp (Bảo mật - Chỉ Admin thấy) *</span>
                         <i data-lucide="lock" class="w-3 h-3 text-[#FFA239]"></i>
                     </label>
                     <input type="text" id="new-gift-contact" required maxlength="120" placeholder="Link Threads / Facebook / Instagram hoặc SĐT Zalo..."
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Hình thức vận chuyển (Hiển thị công khai) *</label>
-                    <select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-bold">
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Hình thức vận chuyển (Hiển thị công khai) *</label>
+                    <select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
                         <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
                         <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Mô tả chi tiết phần quà *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Mô tả chi tiết phần quà *</label>
                     <textarea id="new-gift-desc" rows="2" required maxlength="300" placeholder="Mô tả kích thước, chất liệu hoặc thông tin quà tặng..."
-                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium"></textarea>
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Ghi chú thêm (Hiển thị công khai) (Không bắt buộc)</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Ghi chú thêm (Hiển thị công khai) (Không bắt buộc)</label>
                     <input type="text" id="new-gift-note" maxlength="120" placeholder="VD: Chỉ áp dụng khu vực TP.HCM, quà về muộn khoảng 2 tuần..."
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Ảnh quà tặng *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh quà tặng *</label>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <button type="button" onclick="openFileAttachmentPicker('new-gift-drive', 'new-gift-drive-badge')"
-                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
+                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
                             <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
                             <span>Chèn tệp ảnh</span>
                         </button>
                         <input type="text" id="new-gift-drive" required placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link Google Drive..."
-                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] text-xs font-medium">
+                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] text-xs font-medium">
                     </div>
                     <p id="new-gift-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
                 </div>
@@ -761,30 +766,30 @@
     </div>
 
     <!-- Modal Xác Nhận Đổi Quà -->
-    <div id="redeem-modal" class="fixed inset-0 z-50 hidden bg-[#000080]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeRedeemModal()">
+    <div id="redeem-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeRedeemModal()">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
-                <h3 class="text-lg font-extrabold text-[#000080]">Xác Nhận Đổi Quà Carrot</h3>
-                <button onclick="closeRedeemModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#000080] cursor-pointer">
+                <h3 class="text-lg font-extrabold text-[#476038]">Xác Nhận Đổi Quà Carrot</h3>
+                <button onclick="closeRedeemModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
             <div id="redeem-gift-summary" class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] text-xs space-y-1"></div>
             <form onsubmit="confirmRedeemGift(event)" class="space-y-3 text-sm">
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Họ và tên người nhận *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Họ và tên người nhận *</label>
                     <input type="text" id="redeem-receiver-name" required maxlength="50" placeholder="Nhập tên người nhận quà..."
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">SĐT / Zalo / Link FB liên hệ gửi quà *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">SĐT / Zalo / Link FB liên hệ gửi quà *</label>
                     <input type="text" id="redeem-receiver-contact" required maxlength="100" placeholder="Nhập SĐT Zalo hoặc link mạng xã hội..."
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Địa chỉ nhận quà (hoặc khu vực) *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Địa chỉ nhận quà (hoặc khu vực) *</label>
                     <textarea id="redeem-receiver-address" rows="2" required maxlength="180" placeholder="Nhập địa chỉ giao quà hoặc ghi chú nhận trực tiếp..."
-                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium"></textarea>
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeRedeemModal()"
@@ -801,11 +806,11 @@
     </div>
 
     <!-- Modal Đăng / Chỉnh Sửa Project / Giveaway -->
-    <div id="post-modal" class="fixed inset-0 z-50 hidden bg-[#000080]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) togglePostModal(false)">
+    <div id="post-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) togglePostModal(false)">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
-                <h3 id="post-modal-title" class="text-lg font-extrabold text-[#000080]">Đăng Hoạt Động Mới Lên Bảng Tin</h3>
-                <button onclick="togglePostModal(false)" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#000080] hover:bg-[#FFA259]/30 cursor-pointer">
+                <h3 id="post-modal-title" class="text-lg font-extrabold text-[#476038]">Đăng Hoạt Động Mới Lên Bảng Tin</h3>
+                <button onclick="togglePostModal(false)" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] hover:bg-[#FFA259]/30 cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -814,42 +819,42 @@
                 <input type="hidden" id="edit-post-id" value="">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-[#000080] mb-1">Phân loại hoạt động *</label>
-                        <select id="post-type" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-bold">
+                        <label class="block text-xs font-bold text-[#476038] mb-1">Phân loại hoạt động *</label>
+                        <select id="post-type" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
                             <option value="GIVEAWAY">🎁 Giveaway Khều Vote</option>
                             <option value="PROJECT">✨ Project Tiếp Sức</option>
                             <option value="DONATE">💧 Kêu Gọi Tưới Nước</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-[#000080] mb-1">Đơn vị / Cá nhân tổ chức *</label>
+                        <label class="block text-xs font-bold text-[#476038] mb-1">Đơn vị / Cá nhân tổ chức *</label>
                         <input type="text" id="post-author" required maxlength="40" placeholder="VD: Trạm Carrot Miền Nam"
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Tiêu đề Project / Giveaway *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Tiêu đề Project / Giveaway *</label>
                     <input type="text" id="post-title" required maxlength="85" placeholder="VD: [GA] Tặng 20 Set Card Jun Phạm cho Carrot vote đủ 10 phiếu"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-[#000080] mb-1">Thời gian bắt đầu *</label>
+                        <label class="block text-xs font-bold text-[#476038] mb-1">Thời gian bắt đầu *</label>
                         <input type="text" id="post-start-time" required maxlength="30" placeholder="VD: 15/12/2026"
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-[#000080] mb-1">Thời gian kết thúc *</label>
+                        <label class="block text-xs font-bold text-[#476038] mb-1">Thời gian kết thúc *</label>
                         <input type="text" id="post-end-time" required maxlength="30" placeholder="VD: 22/01/2027"
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium">
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                     </div>
                 </div>
 
                 <!-- Tùy chọn hiển thị tiến độ -->
                 <div class="p-3 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA239]/55 space-y-2.5">
-                    <label class="flex items-center gap-2 text-xs font-bold text-[#000080] cursor-pointer">
+                    <label class="flex items-center gap-2 text-xs font-bold text-[#476038] cursor-pointer">
                         <input type="checkbox" id="post-show-progress" onchange="toggleProgressInputs()" class="w-4 h-4 accent-[#FFA239]">
                         <span>Hiển thị thanh tiến độ mục tiêu (Vote / Quỹ / Suất quà)</span>
                     </label>
@@ -857,43 +862,43 @@
                         <div>
                             <label class="block text-[11px] font-bold text-[#6F4E37] mb-0.5">Hiện tại</label>
                             <input type="number" id="post-progress-current" min="0" value="0"
-                                   class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#808080]/40 text-xs font-bold text-[#000080]">
+                                   class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#808080]/40 text-xs font-bold text-[#476038]">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-[#6F4E37] mb-0.5">Mục tiêu</label>
                             <input type="number" id="post-progress-target" min="1" value="100"
-                                   class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#808080]/40 text-xs font-bold text-[#000080]">
+                                   class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#808080]/40 text-xs font-bold text-[#476038]">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-[#6F4E37] mb-0.5">Đơn vị</label>
                             <input type="text" id="post-progress-unit" maxlength="15" value="vote" placeholder="vote / suất"
-                                   class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#808080]/40 text-xs font-bold text-[#000080]">
+                                   class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#808080]/40 text-xs font-bold text-[#476038]">
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Nội dung chi tiết & Thể lệ tham gia *</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Nội dung chi tiết & Thể lệ tham gia *</label>
                     <textarea id="post-desc" rows="3" required maxlength="600" placeholder="Mô tả chi tiết thể lệ, cách thức tham gia hoặc mục tiêu project..."
-                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#000080] font-medium"></textarea>
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Link bài viết gốc (Threads / FB / X) (Không bắt buộc)</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Link bài viết gốc (Threads / FB / X) (Không bắt buộc)</label>
                     <input type="url" id="post-link" placeholder="https://..."
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#000080] font-medium">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#476038] font-medium">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-[#000080] mb-1">Ảnh poster hoạt động (Không bắt buộc)</label>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh poster hoạt động (Không bắt buộc)</label>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <button type="button" onclick="openFileAttachmentPicker('post-image', 'post-image-badge')"
-                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
                             <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
                             <span>Chèn tệp ảnh</span>
                         </button>
                         <input type="text" id="post-image" placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link Google Drive..."
-                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#000080] font-medium">
+                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#476038] font-medium">
                     </div>
                     <p id="post-image-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
                 </div>
@@ -913,11 +918,11 @@
     </div>
 
     <!-- Modal Xem Chi Tiết Gian Hàng / Project / Giveaway (Dành cho mọi người dùng) -->
-    <div id="item-detail-modal" class="fixed inset-0 z-50 hidden bg-[#000080]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeItemDetailModal()">
+    <div id="item-detail-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeItemDetailModal()">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
-                <h3 id="detail-modal-header" class="text-base sm:text-lg font-extrabold text-[#000080]">Chi Tiết Hoạt Động</h3>
-                <button onclick="closeItemDetailModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#000080] cursor-pointer">
+                <h3 id="detail-modal-header" class="text-base sm:text-lg font-extrabold text-[#476038]">Chi Tiết Hoạt Động</h3>
+                <button onclick="closeItemDetailModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -926,14 +931,14 @@
     </div>
 
     <!-- Modal Xem Chi Tiết Yêu Cầu Chờ Duyệt (Dành riêng cho Admin Team) -->
-    <div id="admin-review-modal" class="fixed inset-0 z-50 hidden bg-[#000080]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAdminReviewModal()">
-        <div class="bg-[#FFFDF7] border-2 border-[#000080] rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div id="admin-review-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAdminReviewModal()">
+        <div class="bg-[#FFFDF7] border-2 border-[#476038] rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded bg-[#000080] text-white text-[10px] font-bold">ADMIN</span>
-                    <h3 id="admin-review-title" class="text-base sm:text-lg font-extrabold text-[#000080]">Chi Tiết Yêu Cầu Chờ Duyệt</h3>
+                    <span class="px-2 py-0.5 rounded bg-[#476038] text-white text-[10px] font-bold">ADMIN</span>
+                    <h3 id="admin-review-title" class="text-base sm:text-lg font-extrabold text-[#476038]">Chi Tiết Yêu Cầu Chờ Duyệt</h3>
                 </div>
-                <button onclick="closeAdminReviewModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#000080] cursor-pointer">
+                <button onclick="closeAdminReviewModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -1107,7 +1112,7 @@
                     </div>
                     ${!isDataUrl ? `
                         <a href="${escapeHTML(trimmed)}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center w-full py-2 rounded-xl bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#000080] hover:bg-[#FFA259]/30 transition">
+                           class="inline-flex items-center justify-center w-full py-2 rounded-xl bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038] hover:bg-[#FFA259]/30 transition">
                             Mở liên kết ảnh gốc trong tab mới ↗
                         </a>
                     ` : ''}
@@ -1129,9 +1134,9 @@
             const container = document.getElementById('toast-container');
             if (!container) return;
             const colors = {
-                success: 'bg-[#000080] text-white border-[#FFA239]',
+                success: 'bg-[#476038] text-white border-[#FFA239]',
                 error: 'bg-red-600 text-white border-red-300',
-                info: 'bg-[#FFFDF7] text-[#000080] border-[#FFA239]'
+                info: 'bg-[#FFFDF7] text-[#476038] border-[#FFA239]'
             };
             const el = document.createElement('div');
             el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold leading-relaxed transition transform translate-y-0 ${colors[type] || colors.info}`;
@@ -1210,7 +1215,7 @@
         };
 
         window.copyVoteLink = function () {
-            const url = 'https://maivang.nld.com.vn/bau-chon.htm';
+            const url = 'https://giaimaivang.com.vn/jun-pham-245261202165128489.htm';
             const temp = document.createElement('textarea');
             temp.value = url;
             document.body.appendChild(temp);
@@ -1332,7 +1337,7 @@ window._emailAuthMode = 'login';
 
             if (isGoogleAccountLoggedIn()) {
                 const adminBadge = isTeamAdmin()
-                    ? `<span class="px-1.5 py-0.5 rounded bg-[#000080] text-white text-[10px] font-extrabold uppercase tracking-wider">ADMIN</span>`
+                    ? `<span class="px-1.5 py-0.5 rounded bg-[#476038] text-white text-[10px] font-extrabold uppercase tracking-wider">ADMIN</span>`
                     : '';
 
                 slot.innerHTML = `
@@ -1340,7 +1345,7 @@ window._emailAuthMode = 'login';
                         <span class="w-5 h-5 rounded-full bg-[#FFA239] text-white font-bold text-[11px] flex items-center justify-center uppercase">
                             ${escapeHTML(currentUser.name.charAt(0))}
                         </span>
-                        <span class="text-xs font-bold text-[#000080] max-w-[95px] truncate">${escapeHTML(currentUser.name)}</span>
+                        <span class="text-xs font-bold text-[#476038] max-w-[95px] truncate">${escapeHTML(currentUser.name)}</span>
                         ${adminBadge}
                         <button onclick="handleSignOut()" title="Đăng xuất" class="ml-1 text-[#808080] hover:text-[#FFA239] cursor-pointer">
                             <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -1353,7 +1358,7 @@ window._emailAuthMode = 'login';
             } else {
                 slot.innerHTML = `
                     <button onclick="openAuthModal()"
-                            class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FFFDF7] border border-[#FFA239]/60 text-[#000080] text-xs font-bold hover:bg-[#FFEDB9] transition cursor-pointer shadow-sm">
+                            class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FFFDF7] border border-[#FFA239]/60 text-[#476038] text-xs font-bold hover:bg-[#FFEDB9] transition cursor-pointer shadow-sm">
                         <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
                             <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
                             <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
@@ -1560,12 +1565,12 @@ window._emailAuthMode = 'login';
                 listEl.innerHTML = displayCheers.map(c => {
                     const isPendingItem = c.status !== 'APPROVED';
                     return `
-                        <div class="p-3.5 rounded-2xl bg-[#FFEDB9]/75 border ${isPendingItem ? 'border-dashed border-[#000080]' : 'border-[#FFA259]/50'} flex items-start justify-between gap-2">
+                        <div class="p-3.5 rounded-2xl bg-[#FFEDB9]/75 border ${isPendingItem ? 'border-dashed border-[#476038]' : 'border-[#FFA259]/50'} flex items-start justify-between gap-2">
                             <div class="space-y-1">
                                 <div class="flex items-center gap-1.5">
                                     <span class="text-xs">🧡</span>
-                                    <p class="text-xs font-extrabold text-[#000080]">${escapeHTML(c.name)}</p>
-                                    ${isPendingItem ? `<span class="px-1.5 py-0.5 rounded bg-[#000080] text-white text-[9px] font-bold">Chờ duyệt</span>` : ''}
+                                    <p class="text-xs font-extrabold text-[#476038]">${escapeHTML(c.name)}</p>
+                                    ${isPendingItem ? `<span class="px-1.5 py-0.5 rounded bg-[#476038] text-white text-[9px] font-bold">Chờ duyệt</span>` : ''}
                                 </div>
                                 <p class="text-xs text-[#6F4E37] leading-relaxed">“${escapeHTML(c.message)}”</p>
                             </div>
@@ -1578,9 +1583,9 @@ window._emailAuthMode = 'login';
             if (admin && pending.length > 0 && pendingSec && pendingList) {
                 pendingSec.classList.remove('hidden');
                 pendingList.innerHTML = pending.map(c => `
-                    <div class="p-2.5 rounded-xl bg-white border border-[#000080]/25 flex items-center justify-between gap-2 text-xs">
+                    <div class="p-2.5 rounded-xl bg-white border border-[#476038]/25 flex items-center justify-between gap-2 text-xs">
                         <div>
-                            <strong class="text-[#000080]">${escapeHTML(c.name)}:</strong>
+                            <strong class="text-[#476038]">${escapeHTML(c.name)}:</strong>
                             <span class="text-[#6F4E37]">“${escapeHTML(c.message)}”</span>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -1675,7 +1680,7 @@ window._emailAuthMode = 'login';
                         <div class="space-y-1">
                             <div class="flex items-center gap-1.5">
                                 <span class="text-sm">💧</span>
-                                <p class="text-xs sm:text-sm font-bold text-[#000080]">${escapeHTML(d.name)}</p>
+                                <p class="text-xs sm:text-sm font-bold text-[#476038]">${escapeHTML(d.name)}</p>
                             </div>
                             <p class="text-xs text-[#6F4E37] leading-relaxed">“${escapeHTML(d.note)}”</p>
                         </div>
@@ -1687,9 +1692,9 @@ window._emailAuthMode = 'login';
             if (isTeamAdmin() && pending.length > 0 && pendingSec && pendingList) {
                 pendingSec.classList.remove('hidden');
                 pendingList.innerHTML = pending.map(d => `
-                    <div onclick="openAdminReviewModal('DONOR', '${d.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#000080]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                    <div onclick="openAdminReviewModal('DONOR', '${d.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
                         <div>
-                            <p class="font-bold text-[#000080]">💧 ${escapeHTML(d.name)} <span class="text-[10px] text-[#FFA239] underline ml-1">(Bấm xem chi tiết & ảnh)</span></p>
+                            <p class="font-bold text-[#476038]">💧 ${escapeHTML(d.name)} <span class="text-[10px] text-[#FFA239] underline ml-1">(Bấm xem chi tiết & ảnh)</span></p>
                             <p class="text-[#6F4E37]">“${escapeHTML(d.note)}”</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
@@ -1818,12 +1823,12 @@ window._emailAuthMode = 'login';
                     const carrotsVal = Number(p.points || 0);
                     const rawPts = p.rawPoints ? `${p.rawPoints} điểm vote → ` : '';
                     return `
-                        <div onclick="openAdminReviewModal('PROOF', '${p.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#000080]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                        <div onclick="openAdminReviewModal('PROOF', '${p.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
                             <div>
-                                <p class="font-bold text-[#000080]">
+                                <p class="font-bold text-[#476038]">
                                     🌱 ${escapeHTML(p.username)}
                                     <span class="px-2 py-0.5 rounded-full bg-[#FFA239] text-white text-[10px] font-extrabold ml-1">${rawPts}+${carrotsVal} 🥕</span>
-                                    <span class="text-[10px] text-[#000080] underline ml-1">(Bấm xem ảnh)</span>
+                                    <span class="text-[10px] text-[#476038] underline ml-1">(Bấm xem ảnh)</span>
                                 </p>
                                 <p class="text-[11px] text-[#6F4E37]">Email: ${escapeHTML(p.userEmail || 'Không có')}</p>
                             </div>
@@ -1878,10 +1883,10 @@ window._emailAuthMode = 'login';
                 return `
                     <div class="px-4 py-3 rounded-2xl ${cardHighlight} flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <span class="px-2.5 py-1 rounded-xl bg-[#000080] text-white text-xs font-extrabold min-w-[46px] text-center">
+                            <span class="px-2.5 py-1 rounded-xl bg-[#476038] text-white text-xs font-extrabold min-w-[46px] text-center">
                                 ${rankBadge}
                             </span>
-                            <p class="text-xs sm:text-sm font-extrabold text-[#000080]">${escapeHTML(entry.displayName)}</p>
+                            <p class="text-xs sm:text-sm font-extrabold text-[#476038]">${escapeHTML(entry.displayName)}</p>
                         </div>
                         <span class="px-2.5 py-1 rounded-full bg-white border border-[#FFA239]/50 text-[11px] font-bold text-[#6F4E37]">
                             ✅ Đã xác nhận
@@ -2037,7 +2042,7 @@ window._emailAuthMode = 'login';
             const summary = document.getElementById('redeem-gift-summary');
             if (summary) {
                 summary.innerHTML = `
-                    <p class="font-extrabold text-[#000080]">🎁 Quà chọn đổi: ${escapeHTML(g.title)}</p>
+                    <p class="font-extrabold text-[#476038]">🎁 Quà chọn đổi: ${escapeHTML(g.title)}</p>
                     <p class="text-[#6F4E37]">Chi phí quy đổi: <strong class="text-[#FFA239]">${g.cost} 🥕</strong> • Hình thức ship: <strong>${escapeHTML(g.shipping || 'Người nhận trả ship')}</strong></p>
                 `;
             }
@@ -2117,20 +2122,20 @@ window._emailAuthMode = 'login';
                     const shippingLabel = g.shipping || 'Người nhận trả ship';
                     const shippingColor = shippingLabel.includes('gửi')
                         ? 'bg-[#808000] text-white'
-                        : 'bg-[#FFEDB9] text-[#000080] border border-[#FFA239]';
+                        : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]';
 
                     return `
-                        <div onclick="openItemDetailModal('GIFT', '${g.id}')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-xl transition ${isPendingItem ? 'border-2 border-dashed border-[#000080]' : ''}">
+                        <div onclick="openItemDetailModal('GIFT', '${g.id}')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-xl transition ${isPendingItem ? 'border-2 border-dashed border-[#476038]' : ''}">
                             <div>
                                 <div class="relative aspect-[4/3] bg-[#FFEDB9] overflow-hidden">
                                     <img src="${escapeHTML(imgSrc)}"
                                          onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang+Jun+Pham'"
                                          alt="${escapeHTML(g.title)}"
                                          class="w-full h-full object-cover">
-                                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#000080] text-white text-xs font-bold shadow">
+                                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#476038] text-white text-xs font-bold shadow">
                                         ${g.cost} 🥕
                                     </span>
-                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FFFDF7]/95 text-[#000080] text-[11px] font-bold shadow">
+                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FFFDF7]/95 text-[#476038] text-[11px] font-bold shadow">
                                         Còn ${g.stock} suất
                                     </span>
                                 </div>
@@ -2139,20 +2144,20 @@ window._emailAuthMode = 'login';
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${shippingColor}">
                                             🚚 ${escapeHTML(shippingLabel)}
                                         </span>
-                                        ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#000080] text-white">⏳ Chờ Admin duyệt</span>` : ''}
+                                        ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#476038] text-white">⏳ Chờ Admin duyệt</span>` : ''}
                                     </div>
-                                    <h3 class="text-base font-extrabold text-[#000080] leading-snug">${escapeHTML(g.title)}</h3>
+                                    <h3 class="text-base font-extrabold text-[#476038] leading-snug">${escapeHTML(g.title)}</h3>
                                     <p class="text-xs text-[#6F4E37] leading-relaxed line-clamp-2">${escapeHTML(g.desc)}</p>
                                     ${g.note ? `
                                         <div class="p-2.5 rounded-xl bg-[#FFEDB9] border border-[#FFA239]/55 text-[11px] text-[#6F4E37]">
-                                            <strong class="text-[#000080]">📌 Ghi chú:</strong> ${escapeHTML(g.note)}
+                                            <strong class="text-[#476038]">📌 Ghi chú:</strong> ${escapeHTML(g.note)}
                                         </div>
                                     ` : ''}
                                 </div>
                             </div>
                             <div class="px-5 pb-5 pt-1 flex items-center gap-1.5" onclick="event.stopPropagation()">
                                 ${isPendingItem ? `
-                                    <span class="flex-grow py-2.5 px-3 rounded-xl bg-[#FFEDB9] text-[#000080] text-center font-bold text-xs border border-[#FFA239]">Đang chờ duyệt</span>
+                                    <span class="flex-grow py-2.5 px-3 rounded-xl bg-[#FFEDB9] text-[#476038] text-center font-bold text-xs border border-[#FFA239]">Đang chờ duyệt</span>
                                 ` : `
                                     <button onclick="openRedeemModal('${g.id}')" ${outOfStock ? 'disabled' : ''}
                                             class="flex-grow py-2.5 px-3 rounded-xl font-bold text-xs shadow transition cursor-pointer ${outOfStock ? 'bg-[#808080]/30 text-[#808080] cursor-not-allowed' : 'carrot-btn-gradient text-white hover:brightness-105'}">
@@ -2161,7 +2166,7 @@ window._emailAuthMode = 'login';
                                 `}
                                 ${canEdit ? `
                                     <button onclick="openEditGiftModal('${g.id}')" title="Chỉnh sửa phần quà"
-                                            class="px-2.5 py-2.5 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white text-xs font-bold cursor-pointer shrink-0">
+                                            class="px-2.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white text-xs font-bold cursor-pointer shrink-0">
                                         Sửa
                                     </button>
                                 ` : ''}
@@ -2180,14 +2185,14 @@ window._emailAuthMode = 'login';
             if (admin && pending.length > 0 && pendingSec && pendingList) {
                 pendingSec.classList.remove('hidden');
                 pendingList.innerHTML = pending.map(g => `
-                    <div onclick="openAdminReviewModal('GIFT', '${g.id}')" class="p-3.5 rounded-2xl bg-white hover:bg-[#FFEDB9]/60 border border-[#000080]/30 flex items-center justify-between gap-3 text-xs cursor-pointer transition">
+                    <div onclick="openAdminReviewModal('GIFT', '${g.id}')" class="p-3.5 rounded-2xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-3 text-xs cursor-pointer transition">
                         <div class="space-y-1">
-                            <p class="font-bold text-[#000080]">🎁 ${escapeHTML(g.title)} (${g.cost} 🥕 • ${g.stock} suất) <span class="text-[10px] text-[#FFA239] underline ml-1">(Xem chi tiết & ảnh)</span></p>
+                            <p class="font-bold text-[#476038]">🎁 ${escapeHTML(g.title)} (${g.cost} 🥕 • ${g.stock} suất) <span class="text-[10px] text-[#FFA239] underline ml-1">(Xem chi tiết & ảnh)</span></p>
                             <p class="text-[#6F4E37]">${escapeHTML(g.shipping || '')} • Liên hệ: <strong>${escapeHTML(g.contactInfo || 'Chưa nhập')}</strong></p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
                             <button onclick="approveGiftItem('${g.id}')" class="px-3 py-1.5 rounded-xl bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
-                            <button onclick="openEditGiftModal('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#000080] text-white font-bold cursor-pointer">Sửa</button>
+                            <button onclick="openEditGiftModal('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#476038] text-white font-bold cursor-pointer">Sửa</button>
                             <button onclick="deleteGiftItem('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
                         </div>
                     </div>
@@ -2411,7 +2416,7 @@ window._emailAuthMode = 'login';
                         : 0;
 
                     return `
-                        <article onclick="openItemDetailModal('POST', '${p.id}')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-xl transition ${isDone ? 'opacity-75 border-[#808080]/40 bg-[#F8F8F8]' : ''} ${isPendingItem ? 'border-2 border-dashed border-[#000080]' : ''}">
+                        <article onclick="openItemDetailModal('POST', '${p.id}')" class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:shadow-xl transition ${isDone ? 'opacity-75 border-[#808080]/40 bg-[#F8F8F8]' : ''} ${isPendingItem ? 'border-2 border-dashed border-[#476038]' : ''}">
                             <div>
                                 ${imgSrc ? `
                                     <div class="aspect-[16/9] bg-[#FFEDB9] overflow-hidden border-b border-[#808080]/20">
@@ -2423,11 +2428,11 @@ window._emailAuthMode = 'login';
                                 ` : ''}
                                 <div class="p-5 space-y-3">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="px-3 py-1 rounded-full text-[11px] font-bold ${isDone ? 'bg-[#808080] text-white' : 'bg-[#FFEDB9] text-[#000080] border border-[#FFA239]'}">
+                                        <span class="px-3 py-1 rounded-full text-[11px] font-bold ${isDone ? 'bg-[#808080] text-white' : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]'}">
                                             ${typeLabels[p.type] || '✨ Hoạt động'}
                                         </span>
                                         <div class="flex items-center gap-1.5">
-                                            ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full bg-[#000080] text-white text-[11px] font-bold">⏳ Chờ duyệt</span>` : ''}
+                                            ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full bg-[#476038] text-white text-[11px] font-bold">⏳ Chờ duyệt</span>` : ''}
                                             ${isDone
                                                 ? `<span class="px-2.5 py-0.5 rounded-full bg-[#808000] text-white text-[11px] font-bold">✅ Đã hoàn thành</span>`
                                                 : `<span class="px-2.5 py-0.5 rounded-full bg-[#FFA239] text-white text-[11px] font-bold">🔥 Đang diễn ra</span>`
@@ -2435,17 +2440,17 @@ window._emailAuthMode = 'login';
                                         </div>
                                     </div>
 
-                                    <h3 class="text-base sm:text-lg font-extrabold text-[#000080] leading-snug">${escapeHTML(p.title)}</h3>
+                                    <h3 class="text-base sm:text-lg font-extrabold text-[#476038] leading-snug">${escapeHTML(p.title)}</h3>
 
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-[#6F4E37]">
-                                        <span>👤 Tổ chức: <strong class="text-[#000080]">${escapeHTML(p.author)}</strong></span>
+                                        <span>👤 Tổ chức: <strong class="text-[#476038]">${escapeHTML(p.author)}</strong></span>
                                         ${(p.startTime || p.endTime) ? `<span>🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</span>` : ''}
                                     </div>
 
                                     ${p.showProgress ? `
                                         <div class="p-3 rounded-2xl bg-[#FFEDB9] border border-[#FFA239]/55 space-y-1.5">
                                             <div class="flex items-center justify-between text-xs font-bold">
-                                                <span class="text-[#000080]">Tiến độ mục tiêu:</span>
+                                                <span class="text-[#476038]">Tiến độ mục tiêu:</span>
                                                 <span class="text-[#FFA239]">${p.progressCurrent} / ${p.progressTarget} ${escapeHTML(p.progressUnit || '')} (${pct}%)</span>
                                             </div>
                                             <div class="w-full h-2.5 rounded-full bg-[#FFFDF7] overflow-hidden border border-[#FFA239]/40">
@@ -2465,12 +2470,12 @@ window._emailAuthMode = 'login';
                                         <span>Xem Bài Gốc</span>
                                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                     </a>
-                                ` : `<button onclick="openItemDetailModal('POST', '${p.id}')" class="text-xs font-bold text-[#000080] underline cursor-pointer">Xem chi tiết</button>`}
+                                ` : `<button onclick="openItemDetailModal('POST', '${p.id}')" class="text-xs font-bold text-[#476038] underline cursor-pointer">Xem chi tiết</button>`}
 
                                 <div class="flex items-center gap-1.5 ml-auto">
                                     ${canEdit ? `
                                         <button onclick="openEditPostModal('${p.id}')"
-                                                class="px-3 py-2 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white text-xs font-bold cursor-pointer">
+                                                class="px-3 py-2 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white text-xs font-bold cursor-pointer">
                                             Chỉnh sửa
                                         </button>
                                     ` : ''}
@@ -2494,14 +2499,14 @@ window._emailAuthMode = 'login';
             if (admin && pending.length > 0 && pendingSec && pendingList) {
                 pendingSec.classList.remove('hidden');
                 pendingList.innerHTML = pending.map(p => `
-                    <div onclick="openAdminReviewModal('POST', '${p.id}')" class="p-3.5 rounded-2xl bg-white hover:bg-[#FFEDB9]/60 border border-[#000080]/30 flex items-center justify-between gap-3 text-xs cursor-pointer transition">
+                    <div onclick="openAdminReviewModal('POST', '${p.id}')" class="p-3.5 rounded-2xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-3 text-xs cursor-pointer transition">
                         <div class="space-y-1">
-                            <p class="font-bold text-[#000080]">${escapeHTML(p.title)} <span class="text-[10px] text-[#FFA239] underline ml-1">(Xem chi tiết & ảnh)</span></p>
+                            <p class="font-bold text-[#476038]">${escapeHTML(p.title)} <span class="text-[10px] text-[#FFA239] underline ml-1">(Xem chi tiết & ảnh)</span></p>
                             <p class="text-[#6F4E37]">Tổ chức: ${escapeHTML(p.author)} • ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
                             <button onclick="approveCommunityPost('${p.id}')" class="px-3 py-1.5 rounded-xl bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
-                            <button onclick="openEditPostModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#000080] text-white font-bold cursor-pointer">Sửa</button>
+                            <button onclick="openEditPostModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#476038] text-white font-bold cursor-pointer">Sửa</button>
                             <button onclick="deleteCommunityPost('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
                         </div>
                     </div>
@@ -2534,22 +2539,22 @@ window._emailAuthMode = 'login';
                         <img src="${escapeHTML(imgSrc)}" onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang'" alt="${escapeHTML(g.title)}" class="w-full max-h-[340px] object-contain mx-auto">
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-3 py-1 rounded-full bg-[#000080] text-white text-xs font-bold">Mức đổi: ${g.cost} 🥕</span>
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#000080] text-xs font-bold">Số lượng còn lại: ${g.stock} suất</span>
+                        <span class="px-3 py-1 rounded-full bg-[#476038] text-white text-xs font-bold">Mức đổi: ${g.cost} 🥕</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-bold">Số lượng còn lại: ${g.stock} suất</span>
                         <span class="px-3 py-1 rounded-full bg-[#808000] text-white text-xs font-bold">🚚 ${escapeHTML(g.shipping || 'Người nhận trả ship')}</span>
                     </div>
-                    <h4 class="text-lg font-extrabold text-[#000080]">${escapeHTML(g.title)}</h4>
+                    <h4 class="text-lg font-extrabold text-[#476038]">${escapeHTML(g.title)}</h4>
                     <div class="p-3.5 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA239]/50 space-y-1.5">
-                        <p class="text-xs font-bold text-[#000080]">Mô tả chi tiết phần quà:</p>
+                        <p class="text-xs font-bold text-[#476038]">Mô tả chi tiết phần quà:</p>
                         <p class="text-xs sm:text-sm text-[#6F4E37] whitespace-pre-line leading-relaxed">${escapeHTML(g.desc)}</p>
                     </div>
                     ${g.note ? `
                         <div class="p-3 rounded-2xl bg-white border border-[#FFA239] text-xs text-[#6F4E37]">
-                            <strong class="text-[#000080]">📌 Ghi chú từ người đóng góp:</strong> ${escapeHTML(g.note)}
+                            <strong class="text-[#476038]">📌 Ghi chú từ người đóng góp:</strong> ${escapeHTML(g.note)}
                         </div>
                     ` : ''}
                     ${isTeamAdmin() && g.contactInfo ? `
-                        <div class="p-3 rounded-2xl bg-[#000080]/10 border border-[#000080]/30 text-xs text-[#000080]">
+                        <div class="p-3 rounded-2xl bg-[#476038]/10 border border-[#476038]/30 text-xs text-[#476038]">
                             <strong>🛡️ [Admin] Liên hệ người đóng góp:</strong> ${escapeHTML(g.contactInfo)}
                         </div>
                     ` : ''}
@@ -2576,17 +2581,17 @@ window._emailAuthMode = 'login';
                         </div>
                     ` : ''}
                     <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#000080]">👤 Tổ chức: ${escapeHTML(p.author)}</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038]">👤 Tổ chức: ${escapeHTML(p.author)}</span>
                         <span class="px-3 py-1 rounded-full bg-white border border-[#808080]/30 text-[#6F4E37]">🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</span>
                         <span class="px-3 py-1 rounded-full ${p.completed ? 'bg-[#808000] text-white' : 'bg-[#FFA239] text-white'}">
                             ${p.completed ? '✅ Đã hoàn thành' : '🔥 Đang diễn ra'}
                         </span>
                     </div>
-                    <h4 class="text-lg font-extrabold text-[#000080]">${escapeHTML(p.title)}</h4>
+                    <h4 class="text-lg font-extrabold text-[#476038]">${escapeHTML(p.title)}</h4>
                     ${p.showProgress ? `
                         <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239]/60 space-y-1.5">
                             <div class="flex items-center justify-between text-xs font-bold">
-                                <span class="text-[#000080]">Tiến độ thực hiện:</span>
+                                <span class="text-[#476038]">Tiến độ thực hiện:</span>
                                 <span class="text-[#FFA239]">${p.progressCurrent} / ${p.progressTarget} ${escapeHTML(p.progressUnit || '')} (${pct}%)</span>
                             </div>
                             <div class="w-full h-3 rounded-full bg-white overflow-hidden border border-[#FFA239]/40">
@@ -2595,7 +2600,7 @@ window._emailAuthMode = 'login';
                         </div>
                     ` : ''}
                     <div class="p-3.5 rounded-2xl bg-white border border-[#808080]/30 space-y-1.5">
-                        <p class="text-xs font-bold text-[#000080]">Nội dung chi tiết & Thể lệ:</p>
+                        <p class="text-xs font-bold text-[#476038]">Nội dung chi tiết & Thể lệ:</p>
                         <p class="text-xs sm:text-sm text-[#6F4E37] whitespace-pre-line leading-relaxed">${escapeHTML(p.desc)}</p>
                     </div>
                     ${p.link ? `
@@ -2637,7 +2642,7 @@ window._emailAuthMode = 'login';
                         <p><strong>Quy đổi nhận được:</strong> <span class="text-[#FFA239] font-extrabold">+${carrotsVal} 🥕</span></p>
                     </div>
                     <div class="space-y-1.5">
-                        <p class="text-xs font-bold text-[#000080]">Ảnh chụp màn hình bình chọn:</p>
+                        <p class="text-xs font-bold text-[#476038]">Ảnh chụp màn hình bình chọn:</p>
                         ${buildProofImageViewerHTML(p.proofImage, 'Minh chứng vote')}
                     </div>
                     <div class="flex items-center justify-end gap-2 pt-2">
@@ -2654,12 +2659,12 @@ window._emailAuthMode = 'login';
                 bodyEl.innerHTML = `
                     <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
                         <p><strong>Tên hiển thị công khai:</strong> ${escapeHTML(d.name)}</p>
-                        <p><strong>Số tiền ủng hộ (Bảo mật):</strong> <span class="text-[#000080] font-bold">${escapeHTML(audit.amount || 'Không có dữ liệu')}</span></p>
+                        <p><strong>Số tiền ủng hộ (Bảo mật):</strong> <span class="text-[#476038] font-bold">${escapeHTML(audit.amount || 'Không có dữ liệu')}</span></p>
                         <p><strong>Email liên hệ (Bảo mật):</strong> ${escapeHTML(audit.email || 'Không có dữ liệu')}</p>
                         <p><strong>Lời chúc gửi Jun Phạm:</strong> “${escapeHTML(d.note)}”</p>
                     </div>
                     <div class="space-y-1.5">
-                        <p class="text-xs font-bold text-[#000080]">Ảnh sao kê / minh chứng chuyển khoản:</p>
+                        <p class="text-xs font-bold text-[#476038]">Ảnh sao kê / minh chứng chuyển khoản:</p>
                         ${buildProofImageViewerHTML(audit.proof || '', 'Minh chứng chuyển khoản')}
                     </div>
                     <div class="flex items-center justify-end gap-2 pt-2">
@@ -2676,19 +2681,19 @@ window._emailAuthMode = 'login';
                     <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
                         <p><strong>Tên phần quà:</strong> ${escapeHTML(g.title)}</p>
                         <p><strong>Người đóng góp:</strong> ${escapeHTML(g.donorName || 'Carrot')}</p>
-                        <p><strong>Liên hệ người đóng góp (Bảo mật):</strong> <span class="text-[#000080] font-bold">${escapeHTML(g.contactInfo || 'Chưa cung cấp')}</span></p>
+                        <p><strong>Liên hệ người đóng góp (Bảo mật):</strong> <span class="text-[#476038] font-bold">${escapeHTML(g.contactInfo || 'Chưa cung cấp')}</span></p>
                         <p><strong>Mức đổi & Số lượng:</strong> ${g.cost} 🥕 • ${g.stock} suất</p>
                         <p><strong>Vận chuyển:</strong> ${escapeHTML(g.shipping || 'Người nhận trả ship')}</p>
                         <p><strong>Mô tả:</strong> ${escapeHTML(g.desc)}</p>
                         ${g.note ? `<p><strong>Ghi chú:</strong> ${escapeHTML(g.note)}</p>` : ''}
                     </div>
                     <div class="space-y-1.5">
-                        <p class="text-xs font-bold text-[#000080]">Ảnh quà tặng đính kèm:</p>
+                        <p class="text-xs font-bold text-[#476038]">Ảnh quà tặng đính kèm:</p>
                         ${buildProofImageViewerHTML(g.image || '', 'Ảnh quà tặng')}
                     </div>
                     <div class="flex items-center justify-end gap-2 pt-2">
                         <button onclick="deleteGiftItem('${g.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                        <button onclick="closeAdminReviewModal(); openEditGiftModal('${g.id}')" class="px-4 py-2.5 rounded-xl bg-[#000080] text-white font-bold text-xs cursor-pointer">Chỉnh sửa</button>
+                        <button onclick="closeAdminReviewModal(); openEditGiftModal('${g.id}')" class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">Chỉnh sửa</button>
                         <button onclick="approveGiftItem('${g.id}'); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">Duyệt Lên Gian Hàng</button>
                     </div>
                 `;
@@ -2704,17 +2709,17 @@ window._emailAuthMode = 'login';
                         <p><strong>Thời gian:</strong> ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
                         ${p.showProgress ? `<p><strong>Tiến độ:</strong> ${p.progressCurrent} / ${p.progressTarget} ${escapeHTML(p.progressUnit || '')}</p>` : ''}
                         <p><strong>Nội dung chi tiết:</strong> ${escapeHTML(p.desc)}</p>
-                        ${p.link ? `<p><strong>Link bài gốc:</strong> <a href="${escapeHTML(p.link)}" target="_blank" class="text-[#000080] underline">${escapeHTML(p.link)}</a></p>` : ''}
+                        ${p.link ? `<p><strong>Link bài gốc:</strong> <a href="${escapeHTML(p.link)}" target="_blank" class="text-[#476038] underline">${escapeHTML(p.link)}</a></p>` : ''}
                     </div>
                     ${p.image ? `
                         <div class="space-y-1.5">
-                            <p class="text-xs font-bold text-[#000080]">Ảnh poster đính kèm:</p>
+                            <p class="text-xs font-bold text-[#476038]">Ảnh poster đính kèm:</p>
                             ${buildProofImageViewerHTML(p.image, 'Poster hoạt động')}
                         </div>
                     ` : ''}
                     <div class="flex items-center justify-end gap-2 pt-2">
                         <button onclick="deleteCommunityPost('${p.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                        <button onclick="closeAdminReviewModal(); openEditPostModal('${p.id}')" class="px-4 py-2.5 rounded-xl bg-[#000080] text-white font-bold text-xs cursor-pointer">Chỉnh sửa</button>
+                        <button onclick="closeAdminReviewModal(); openEditPostModal('${p.id}')" class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">Chỉnh sửa</button>
                         <button onclick="approveCommunityPost('${p.id}'); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">Duyệt Đăng Công Khai</button>
                     </div>
                 `;
