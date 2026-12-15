@@ -641,6 +641,31 @@
                 </span>
                 <span>Tiếp Tục Với Tài Khoản Google</span>
             </button>
+            
+            <div class="relative flex items-center py-1">
+                <div class="flex-grow border-t border-[#808080]/30"></div>
+                <span class="shrink mx-3 text-[11px] font-bold text-[#6F4E37]">HOẶC DÙNG EMAIL & MẬT KHẨU RIÊNG</span>
+                <div class="flex-grow border-t border-[#808080]/30"></div>
+            </div>
+
+            <form onsubmit="handleEmailPasswordAuth(event)" class="space-y-2.5 text-xs">
+                <input type="text" id="auth-display-name" maxlength="35" placeholder="Tên hiển thị (chỉ cần nhập khi Đăng ký mới)"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                <input type="email" id="auth-email-input" required placeholder="Nhập địa chỉ Email của bạn..."
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                <input type="password" id="auth-password-input" required minlength="6" placeholder="Mật khẩu riêng cho web (tối thiểu 6 ký tự)..."
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#000080] font-medium">
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="submit" data-mode="login" onclick="window._emailAuthMode='login'"
+                            class="py-2.5 px-3 rounded-xl bg-[#000080] hover:bg-[#000080]/90 text-white font-bold cursor-pointer">
+                        Đăng Nhập
+                    </button>
+                    <button type="submit" data-mode="register" onclick="window._emailAuthMode='register'"
+                            class="py-2.5 px-3 rounded-xl bg-[#FFEDB9] border border-[#FFA239] text-[#000080] font-bold hover:bg-[#FFA259]/30 cursor-pointer">
+                        Đăng Ký Mới
+                    </button>
+                </div>
+            </form>
 
             <div class="p-3 rounded-2xl bg-[#FFEDB9] border border-[#FFA239]/55 text-[11px] text-[#6F4E37] leading-relaxed">
                 <strong>Lưu ý:</strong> Nếu chưa đăng nhập Google (truy cập ẩn danh), bạn vẫn có thể xem trang web, điểm danh cộng đồng, gửi ủng hộ bảng tri ân và đóng góp gian hàng / đăng tải Project & Giveaway.
@@ -926,6 +951,9 @@
             signInAnonymously,
             GoogleAuthProvider,
             signInWithPopup,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            updateProfile,
             signOut
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
@@ -1194,7 +1222,38 @@
         window.closeAuthModal = function () {
             document.getElementById('auth-modal')?.classList.add('hidden');
         };
+        
+window._emailAuthMode = 'login';
+        window.handleEmailPasswordAuth = async function (e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email-input')?.value.trim();
+            const pass = document.getElementById('auth-password-input')?.value;
+            const displayName = document.getElementById('auth-display-name')?.value.trim();
+            if (!email || !pass) return;
 
+            try {
+                if (window._emailAuthMode === 'register') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                    if (displayName) {
+                        await updateProfile(cred.user, { displayName });
+                    }
+                    closeAuthModal();
+                    showToast('Đăng ký tài khoản thành công! Ví Carrot của bạn đã sẵn sàng.', 'success');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                    closeAuthModal();
+                    showToast('Đăng nhập thành công!', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                const msg = err.code === 'auth/email-already-in-use'
+                    ? 'Email này đã đăng ký rồi! Hãy bấm nút Đăng Nhập.'
+                    : err.code === 'auth/invalid-credential'
+                    ? 'Sai Email hoặc Mật khẩu, vui lòng kiểm tra lại!'
+                    : 'Không thể xác thực Email lúc này. Hãy bật Email/Password trên Firebase!';
+                showToast(msg, 'error');
+            }
+        };
         window.signInWithGooglePopup = async function () {
             try {
                 await signInWithPopup(auth, googleProvider);
