@@ -111,12 +111,12 @@
                 <button data-nav="donate" onclick="switchSection('donate')"
                         class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA239]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="droplets" class="w-3.5 h-3.5"></i>
-                    <span>2. Thu hoạch Carrot</span>
+                    <span>2. Carrot tưới nước</span>
                 </button>
                 <button data-nav="harvest" onclick="switchSection('harvest')"
                         class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA239]/45 flex items-center gap-1.5 transition cursor-pointer">
                     <i data-lucide="sprout" class="w-3.5 h-3.5"></i>
-                    <span>3. Vườn ươm Carrot</span>
+                    <span>3. Thu hoạch Carrot</span>
                 </button>
                 <button data-nav="gift" onclick="switchSection('gift')"
                         class="nav-pill px-3.5 py-2 rounded-2xl text-xs font-bold text-[#476038] bg-[#FFFDF7] border border-[#FFA239]/45 flex items-center gap-1.5 transition cursor-pointer">
@@ -252,16 +252,16 @@
 
                     <div class="space-y-2.5 text-xs sm:text-[13px]">
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
-                            <p class="font-bold text-[#476038]">🌱 Mục 2 - Thu hoạch Carrot:</p>
+                            <p class="font-bold text-[#476038]">💧 Mục 2 - Carrot tưới nước:</p>
                             <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Xem mã QR tiếp sức quỹ vote, gửi ảnh minh chứng chuyển khoản (<strong class="text-[#FFA239]">50.000đ = 1 🥕</strong>) và theo dõi bảng tri ân.</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
-                            <p class="font-bold text-[#476038]">💧 Mục 3 - Vườn ươm Carrot:</p>
+                            <p class="font-bold text-[#476038]">🌱 Mục 3 - Thu hoạch Carrot:</p>
                             <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Vote & làm nhiệm vụ nhận <strong class="text-[#476038]">Giọt nước 💧</strong> (3 điểm = 3 giọt), tưới vườn cà rốt 4 giai đoạn (15 giọt = 1 🥕).</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
                             <p class="font-bold text-[#476038]">🎁 Mục 4 - Đổi Carrot lấy quà:</p>
-                            <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Dùng Carrot đã thu hoạch để đổi các món quà, fibi hoặc đóng góp quà mới vào gian hàng.</p>
+                            <p class="text-xs text-[#6F4E37] mt-0.5 leading-relaxed">Dùng Carrot đã thu hoạch để đổi card bo góc, quà fanmade hoặc đóng góp quà mới vào gian hàng.</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA259]/40">
                             <p class="font-bold text-[#476038]">📢 Mục 5 - Bảng tin Carrot:</p>
@@ -321,7 +321,7 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- MỤC 2: THU HOẠCH CARROT (DONATE & BẢNG TRI ÂN)                         -->
+        <!-- MỤC 2: CARROT TƯỚI NƯỚC (DONATE & BẢNG TRI ÂN)                         -->
         <!-- ===================================================================== -->
         <section id="section-donate" class="app-section hidden space-y-6">
             <!-- Khung VietQR & Thông Tin Tài Khoản Tiếp Nhận Quỹ -->
@@ -450,7 +450,7 @@
                                     <span>+ Chọn tệp ảnh sao kê (Không giới hạn số lượng)</span>
                                 </button>
                                 <div id="donor-multi-images-preview" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[#FFEDB9]/55 border border-[#FFA239]/50"></div>
-                                <input type="text" id="donor-drive" placeholder="Hoặc dán link Google Drive (nếu không chọn tệp)..."
+                                <input type="text" id="donor-drive" placeholder="Hoặc dán link thư mục / ảnh Google Drive (nếu không chọn tệp)..."
                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
                             </div>
                             <p id="donor-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
@@ -496,7 +496,7 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- MỤC 3: VƯỜN ƯƠM CARROT (VƯỜN TRỒNG CÀ RỐT, NHIỆM VỤ & ĐỔI VOTE)      -->
+        <!-- MỤC 3: THU HOẠCH CARROT (VƯỜN TRỒNG CÀ RỐT, NHIỆM VỤ & ĐỔI VOTE)      -->
         <!-- ===================================================================== -->
         <section id="section-harvest" class="app-section hidden space-y-6">
             <!-- Thanh tổng quan 2 Ví: Giọt Nước & Carrot -->
@@ -1270,6 +1270,7 @@
             getFirestore,
             collection,
             doc,
+            getDoc,
             addDoc,
             setDoc,
             updateDoc,
@@ -1279,13 +1280,8 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // 1. CẤU HÌNH ADMIN TEAM & FIREBASE
+        // 1. CẤU HÌNH FIREBASE (QUYỀN ADMIN XÁC THỰC BẢO MẬT QUA FIRESTORE UID)
         // =========================================================================
-        const TEAM_ADMIN_EMAILS = [
-            "phuongdunggg1011@gmail.com",
-            "junrise.2407@gmail.com"
-        ];
-
         const fallbackFirebaseConfig = {
             apiKey: "AIzaSyBAZBruJBKOMDuYk8ZCXZZN4aomqtRWeiQ",
             authDomain: "carrotvoteforjunpham-7df37.firebaseapp.com",
@@ -1314,6 +1310,7 @@
         // =========================================================================
         let firebaseUser = null;
         let currentUser = null;
+        let isCurrentUserAdmin = false;
         let userCarrotBalance = 0;
         let unsubUserWallet = null;
         let listenersInitialized = false;
@@ -1419,7 +1416,7 @@
             try {
                 await addDoc(publicCol('activity_logs'), {
                     userEmail: email.trim().toLowerCase(),
-                    currencyType, // 'WATER' hoặc 'CARROT'
+                    currencyType,
                     amount: Number(amount),
                     sourceLabel,
                     detailText,
@@ -1843,9 +1840,18 @@
         }
 
         function isTeamAdmin() {
-            if (!isGoogleAccountLoggedIn()) return false;
-            const userEmail = currentUser.email.trim().toLowerCase();
-            return TEAM_ADMIN_EMAILS.some(e => e.trim().toLowerCase() === userEmail);
+            return Boolean(isGoogleAccountLoggedIn() && isCurrentUserAdmin);
+        }
+
+        async function verifyAdminRoleByUid(uid) {
+            if (!uid) return false;
+            try {
+                const adminSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'admins', uid));
+                return adminSnap.exists() && adminSnap.data()?.role === 'admin';
+            } catch (err) {
+                console.warn('Admin check notice:', err?.message || err);
+                return false;
+            }
         }
 
         function publicCol(colName) {
@@ -2282,6 +2288,7 @@
 
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
+                isCurrentUserAdmin = false;
                 renderAllSections();
                 try {
                     await signInAnonymously(auth);
@@ -2300,9 +2307,11 @@
                     name: user.displayName || user.email.split('@')[0],
                     photoURL: user.photoURL || ''
                 };
+                isCurrentUserAdmin = await verifyAdminRoleByUid(user.uid);
                 listenUserWallet(user.email);
             } else {
                 currentUser = null;
+                isCurrentUserAdmin = false;
                 listenUserWallet(null);
             }
             updateAuthUI();
@@ -2455,7 +2464,7 @@
         }
 
         // =========================================================================
-        // 6. MỤC 2: THU HOẠCH CARROT (DONATE 50.000đ = 1 CARROT & NHIỀU ẢNH)
+        // 6. MỤC 2: CARROT TƯỚI NƯỚC (DONATE 50.000đ = 1 CARROT & NHIỀU ẢNH)
         // =========================================================================
         window.submitDonationConfirm = async function (e) {
             e.preventDefault();
@@ -2628,7 +2637,7 @@
         }
 
         // =========================================================================
-        // 7. MỤC 3: VƯỜN ƯƠM CARROT (1 VOTE = 3 ĐIỂM = 3 GIỌT NƯỚC & TOP 20)
+        // 7. MỤC 3: THU HOẠCH CARROT (1 VOTE = 3 ĐIỂM = 3 GIỌT NƯỚC & TOP 20)
         // =========================================================================
         window.updateConvertedCarrotPreview = function () {
             const rawPoints = parseInt(document.getElementById('proof-points')?.value || '0', 10);
