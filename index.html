@@ -2977,6 +2977,37 @@
             showToast('Đã xóa phiếu minh chứng.', 'info');
         };
 
+        window.removeUserFromTop20 = async function (email, displayName) {
+            if (!isTeamAdmin()) return;
+            const safeEmail = (email || '').trim().toLowerCase();
+            if (!safeEmail) return;
+
+            const ok = confirm(`Bạn có chắc muốn xóa "${displayName}" (${safeEmail}) khỏi Bảng Vàng Top 20 và đặt lại số Carrot về 0 không?`);
+            if (!ok) return;
+
+            try {
+                // 1. Xóa các bản ghi lịch sử cộng Carrot của email này
+                const userCarrotLogs = activityLogs.filter(
+                    log => (log.userEmail || '').trim().toLowerCase() === safeEmail && log.currencyType === 'CARROT'
+                );
+                for (const log of userCarrotLogs) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'activity_logs', log.id));
+                }
+
+                // 2. Đặt số dư carrotBalance trong ví về 0
+                await setDoc(walletDocRefByEmail(safeEmail), {
+                    email: safeEmail,
+                    carrotBalance: 0,
+                    updatedAtMs: Date.now()
+                }, { merge: true });
+
+                showToast(`🗑️ Đã xóa "${displayName}" khỏi Bảng Vàng Top 20!`, 'info');
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi xóa kết quả khỏi Bảng Vàng Top 20!', 'error');
+            }
+        };
+        
         function renderVoteProofs() {
             const listEl = document.getElementById('vote-proofs-list');
             const pendingSec = document.getElementById('pending-proofs-section');
@@ -3091,13 +3122,21 @@
                             </span>
                             <p class="text-xs sm:text-sm font-extrabold text-[#476038] truncate">${escapeHTML(entry.displayName)}</p>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-white border border-[#FFA239] text-xs font-extrabold text-[#FFA239] shrink-0">
-                            ${entry.totalCarrots.toLocaleString('vi-VN')} 🥕
-                        </span>
+                                                <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-3 py-1 rounded-full bg-white border border-[#FFA239] text-xs font-extrabold text-[#FFA239]">
+                                ${entry.totalCarrots.toLocaleString('vi-VN')} 🥕
+                            </span>
+                            ${admin ? `
+                                <button type="button"
+                                        onclick="removeUserFromTop20('${escapeHTML(entry.email)}', '${escapeHTML(entry.displayName)}')"
+                                        title="Xóa người này khỏi Top 20"
+                                        class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold cursor-pointer transition">
+                                    Xóa
+                                </button>
+                            ` : ''}
+                        </div>
                     </div>
-                `;
-            }).join('');
-        }
+
 
         // =========================================================================
         // 8. MỤC 4: ĐỔI CARROT LẤY QUÀ (ĐÓNG GÓP + CHỈNH SỬA + LIÊN HỆ BẢO MẬT)
