@@ -75,6 +75,13 @@
 
             <!-- Ví Carrot & Tài khoản -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="switchSection('harvest')" title="Xem ví Giọt nước của bạn"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#38BDF8] text-[#476038] text-xs font-extrabold shadow-sm hover:bg-[#E0F2FE] transition cursor-pointer">
+                   <span>💧</span>
+                   <span id="header-water-balance">0</span>
+                   <span class="hidden md:inline font-semibold text-[#6F4E37]">Giọt</span>
+                </button>
+
                 <button onclick="switchSection('harvest')" title="Xem ví Carrot của bạn"
                         class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-extrabold shadow-sm hover:bg-[#FFA259]/30 transition cursor-pointer">
                     <span>🥕</span>
@@ -269,7 +276,7 @@
                     </div>
                     <button onclick="handleCarrotCheckin()"
                             class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-bold text-xs sm:text-[13px] shadow-md inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
-                        <span>🥕 Điểm Danh Hôm Nay (+1 Carrot)</span>
+                        <span>💧 Điểm Danh Hôm Nay (+1 Giọt nước)</span>
                     </button>
                 </div>
 
@@ -381,46 +388,49 @@
                         <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">Gửi Xác Nhận Tưới Nước</h3>
                         <p class="text-xs text-[#6F4E37] mt-0.5">Tên & lời chúc sẽ hiển thị lên bảng tri ân sau khi team duyệt.</p>
                     </div>
-                    <form onsubmit="submitDonationConfirm(event)" class="space-y-3 text-sm">
-                        <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
-                            <input type="text" id="donor-name" required maxlength="40" placeholder="VD: Carrot Nhà Cam"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Số tiền đã tưới nước (Bảo mật) *</label>
-                            <input type="text" id="donor-amount" required maxlength="30" placeholder="VD: 100.000đ"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Email / Liên hệ đối soát (Bảo mật) *</label>
-                            <input type="text" id="donor-email" required maxlength="80" placeholder="Email hoặc tài khoản mạng xã hội của bạn..."
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai) *</label>
-                            <input type="text" id="donor-note" required maxlength="120" placeholder="Chúc anh Jun rinh cúp Mai Vàng rực rỡ!"
-                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh sao kê / minh chứng chuyển khoản (Bảo mật) *</label>
-                            <div class="flex flex-col sm:flex-row gap-2">
-                                <button type="button" onclick="openFileAttachmentPicker('donor-drive', 'donor-drive-badge')"
-                                        class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                                    <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
-                                    <span>Chèn tệp ảnh</span>
-                                </button>
-                                <input type="text" id="donor-drive" required placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link ảnh..."
-                                       class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
-                            </div>
-                            <p id="donor-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
-                        </div>
+                   <form onsubmit="submitDonationConfirm(event)" class="space-y-3 text-sm">
+    <div>
+        <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
+        <input type="text" id="donor-name" required maxlength="40" placeholder="VD: Carrot Nhà Cam"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
+    </div>
+    <div>
+        <label class="block text-xs font-bold text-[#476038] mb-1">Số tiền đã tưới nước (VNĐ - Bảo mật) *</label>
+        <input type="number" id="donor-amount" required min="1000" step="1000" placeholder="VD: 50000 hoặc 100000" oninput="updateDonorCarrotPreview()"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-extrabold">
+        <p id="donor-carrot-preview" class="text-[11px] font-bold text-[#808000] mt-1">
+            Quy đổi: 50.000đ = 1 🥕 (Nhập tối thiểu 50.000đ để nhận Carrot)
+        </p>
+    </div>
+    <div>
+        <label class="block text-xs font-bold text-[#476038] mb-1">Email nhận Carrot (Không bắt buộc - Bảo mật)</label>
+        <input type="email" id="donor-email" maxlength="80" placeholder="Nhập Email tài khoản web để nhận Carrot (bỏ trống nếu ủng hộ ẩn danh)..."
+               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
+    </div>
+    <div>
+        <label class="block text-xs font-bold text-[#476038] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai) *</label>
+        <input type="text" id="donor-note" required maxlength="120" placeholder="Chúc anh Jun rinh cúp Mai Vàng rực rỡ!"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
+    </div>
+    <div>
+        <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh sao kê / minh chứng chuyển khoản (Bảo mật) *</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="openFileAttachmentPicker('donor-drive', 'donor-drive-badge')"
+                    class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
+                <span>Chèn tệp ảnh</span>
+            </button>
+            <input type="text" id="donor-drive" required placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link ảnh..."
+                   class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
+        </div>
+        <p id="donor-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
+    </div>
 
-                        <button type="submit"
-                                class="w-full py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md cursor-pointer">
-                            Gửi Xác Nhận Tưới Nước
-                        </button>
-                    </form>
+    <button type="submit"
+            class="w-full py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md cursor-pointer">
+        Gửi Xác Nhận Tưới Nước
+    </button>
+</form>
                 </div>
 
                 <!-- Cột Bảng Tri Ân -->
@@ -448,36 +458,170 @@
         <!-- ===================================================================== -->
         <!-- MỤC 3: THU HOẠCH CARROT (QUY ĐỔI 3 ĐIỂM VOTE = 1 CARROT & TOP 20)     -->
         <!-- ===================================================================== -->
+         <!-- ===================================================================== -->
+        <!-- MỤC 3: THU HOẠCH CARROT (VƯỜN TRỒNG CÀ RỐT, NHIỆM VỤ & ĐỔI VOTE)      -->
+        <!-- ===================================================================== -->
         <section id="section-harvest" class="app-section hidden space-y-6">
-            <div class="glass-card rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#FFFDF7] to-[#FFEDB9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <!-- Thanh tổng quan 2 Ví: Giọt Nước & Carrot -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#FFFDF7] to-[#FFEDB9] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="space-y-1">
-                    <span class="px-3 py-1 rounded-full bg-[#FFA239] text-white text-[11px] font-bold">🌱 VÍ CARROT</span>
-                    <h2 class="text-base sm:text-lg font-bold text-[#476038] pt-1">Thu Hoạch Carrot Khi Bình Chọn</h2>
+                    <span class="px-3 py-1 rounded-full bg-[#FFA239] text-white text-[11px] font-bold">🌱 NÔNG TRẠI & VÍ CÁ NHÂN</span>
+                    <h2 class="text-base sm:text-lg font-bold text-[#476038] pt-1">Vườn Trồng Cà Rốt & Nhiệm Vụ Tích Nước</h2>
                     <p id="harvest-user-label" class="text-xs font-semibold text-[#6F4E37]">
-                        Chế độ ẩn danh (Đăng nhập Google để tích trữ Carrot & đổi quà)
+                        Chế độ ẩn danh (Đăng nhập Google hoặc Email để tích Giọt nước 💧, trồng Cà rốt 🥕 & đổi quà)
                     </p>
                 </div>
-                <div class="flex items-center gap-3 shrink-0">
-                    <div class="px-4 py-2.5 rounded-2xl bg-white border-2 border-[#FFA239] text-center shadow-sm">
-                        <p class="text-[11px] font-bold text-[#6F4E37]">Số dư hiện tại</p>
-                        <p class="text-lg sm:text-xl font-bold text-[#476038]"><span id="harvest-carrot-balance">0</span> 🥕</p>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <div class="px-4 py-2.5 rounded-2xl bg-white border-2 border-[#38BDF8] text-center shadow-sm min-w-[115px]">
+                        <p class="text-[11px] font-bold text-[#6F4E37]">Ví Giọt Nước</p>
+                        <p class="text-lg sm:text-xl font-extrabold text-[#476038]"><span id="harvest-water-balance">0</span> 💧</p>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-2xl bg-white border-2 border-[#FFA239] text-center shadow-sm min-w-[115px]">
+                        <p class="text-[11px] font-bold text-[#6F4E37]">Ví Carrot</p>
+                        <p class="text-lg sm:text-xl font-extrabold text-[#476038]"><span id="harvest-carrot-balance">0</span> 🥕</p>
                     </div>
                     <button id="harvest-login-prompt-btn" onclick="openAuthModal()"
                             class="px-4 py-3 rounded-2xl bg-[#476038] text-white font-bold text-xs shadow shrink-0 cursor-pointer">
-                        Đăng nhập Google
+                        Đăng nhập / Đăng ký
                     </button>
                 </div>
             </div>
 
+            <!-- KHU VỰC TRỒNG CÀ RỐT (4 GIAI ĐOẠN TƯỚI NƯỚC + KHUNG ẢNH 5 TRẠNG THÁI) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Khung Ảnh Minh Họa 5 Trạng Thái (Ảnh 1 -> Ảnh 5) -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-[#FFA239] bg-[#FFEDB9]/50 aspect-[4/3] shadow-md flex items-center justify-center">
+                            <img id="garden-stage-image"
+                                 src="carrot-stage-1.png"
+                                 onerror="this.src='https://placehold.co/600x450/FFEDB9/476038?text=ANH+1%3A+NAM+DAT'"
+                                 alt="Trạng thái vườn cà rốt"
+                                 class="w-full h-full object-cover transition-all duration-300">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#476038]/90 text-white text-[11px] font-extrabold shadow">
+                                <span id="garden-stage-badge">Ảnh 1/5 • Nắm đất trống</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng Điều Khiển 4 Giai Đoạn Tưới Nước & Thu Hoạch -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">🥕 Khu Vườn Trồng Cà Rốt</h3>
+                                <p class="text-xs text-[#6F4E37]">Tích lũy đủ <strong class="text-[#476038]">15 Giọt nước 💧</strong> qua 4 giai đoạn để thu hoạch <strong class="text-[#FFA239]">+1 🥕</strong>!</p>
+                            </div>
+                            <span id="garden-water-progress-pill" class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-extrabold text-[#476038]">
+                                Đã tưới: 0 / 15 💧
+                            </span>
+                        </div>
+
+                        <!-- Thanh 4 giai đoạn sinh trưởng -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                            <div id="stage-card-1" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
+                                <p class="font-extrabold text-[#476038]">1. Gieo hạt</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 6 💧</p>
+                                <p id="stage-status-1" class="text-[10px] font-semibold text-[#6F4E37]">Chưa thực hiện</p>
+                            </div>
+                            <div id="stage-card-2" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
+                                <p class="font-extrabold text-[#476038]">2. Nảy mầm</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 3 💧</p>
+                                <p id="stage-status-2" class="text-[10px] font-semibold text-[#6F4E37]">Khóa</p>
+                            </div>
+                            <div id="stage-card-3" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
+                                <p class="font-extrabold text-[#476038]">3. Phát triển</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 3 💧</p>
+                                <p id="stage-status-3" class="text-[10px] font-semibold text-[#6F4E37]">Khóa</p>
+                            </div>
+                            <div id="stage-card-4" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
+                                <p class="font-extrabold text-[#476038]">4. Thu hoạch</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 3 💧</p>
+                                <p id="stage-status-4" class="text-[10px] font-semibold text-[#6F4E37]">Khóa</p>
+                            </div>
+                        </div>
+
+                        <!-- Mô tả bước tiếp theo & Nút Tưới Nước / Thu Hoạch -->
+                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/75 border border-[#FFA239] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                                <p id="garden-next-step-title" class="text-xs sm:text-sm font-extrabold text-[#476038]">
+                                    Bước tiếp theo: Gieo hạt (Cần 6 Giọt nước 💧)
+                                </p>
+                                <p id="garden-next-step-desc" class="text-[11px] text-[#6F4E37]">
+                                    Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
+                                </p>
+                            </div>
+                            <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
+                                    class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
+                                💧 Tưới Nước (-6 💧)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BẢNG NHIỆM VỤ HÀNG NGÀY (LÀM MỚI MỖI NGÀY) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">📋 Bảng Nhiệm Vụ Hàng Ngày</h3>
+                        <p class="text-xs text-[#6F4E37]">Tự động làm mới vào 00:00 mỗi ngày • Hoàn thành nhiệm vụ để tích thêm Giọt nước 💧</p>
+                    </div>
+                    <span id="daily-quest-date-badge" class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">
+                        Hôm nay
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Nhiệm vụ 1: Điểm danh hàng ngày (+1 giọt, tối đa 1 giọt/ngày) -->
+                    <div class="p-4 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#476038] text-[11px] font-extrabold">+1 Giọt nước 💧</span>
+                                <span id="quest-checkin-progress" class="text-xs font-extrabold text-[#FFA239]">0 / 1 giọt hôm nay</span>
+                            </div>
+                            <h4 class="text-sm font-extrabold text-[#476038] pt-1">1. Điểm danh hàng ngày</h4>
+                            <p class="text-xs text-[#6F4E37] leading-relaxed">Bấm nút Điểm danh để nhận ngay +1 💧 tự động vào ví (Tối đa 1 giọt/ngày).</p>
+                        </div>
+                        <button id="quest-checkin-btn" type="button" onclick="handleCarrotCheckin()"
+                                class="w-full py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow-sm cursor-pointer">
+                            💧 Điểm Danh Nhận +1 Giọt
+                        </button>
+                    </div>
+
+                    <!-- Nhiệm vụ 2: Đăng bài khều vote/donate (+1 giọt/lần, tối đa 2 giọt/ngày) -->
+                    <div class="p-4 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#476038] text-[11px] font-extrabold">+1 Giọt / bài duyệt</span>
+                                <span id="quest-share-progress" class="text-xs font-extrabold text-[#FFA239]">0 / 2 giọt hôm nay</span>
+                            </div>
+                            <h4 class="text-sm font-extrabold text-[#476038] pt-1">2. Đăng bài khều vote / donate Mai Vàng cho Jun</h4>
+                            <p class="text-xs text-[#6F4E37] leading-relaxed">Chia sẻ bài kêu gọi trên MXH (Threads, FB, X, TikTok...) & gửi ảnh minh chứng để Admin duyệt (+1 💧/bài, tối đa 2 giọt/ngày).</p>
+                        </div>
+                        <button id="quest-share-btn" type="button" onclick="openSocialQuestModal()"
+                                class="w-full py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shadow-sm cursor-pointer">
+                            📸 Gửi Ảnh Minh Chứng Đăng Bài
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin chờ duyệt minh chứng nhiệm vụ đăng bài -->
+                <div id="pending-social-quests-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2">
+                    <p class="text-xs font-extrabold text-[#476038]">🛡️ [Admin Team] Minh Chứng Nhiệm Vụ Đăng Bài Chờ Duyệt:</p>
+                    <div id="pending-social-quests-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- 2 Cột: Gửi Minh Chứng Vote Đổi Giọt Nước & Top 20 Thu Hoạch Carrot -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Form gửi minh chứng vote -->
+                <!-- Form gửi minh chứng vote nhận Giọt nước -->
                 <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">Gửi Minh Chứng Bình Chọn</h3>
-                        <p class="text-xs font-bold text-[#6F4E37] mt-0.5">Quy đổi: <span class="text-[#FFA239]">3 điểm bình chọn = 1 lượt bình chọn = 1 🥕</span></p>
+                        <p class="text-xs font-bold text-[#6F4E37] mt-0.5">Quy đổi: <span class="text-[#476038]">1 vote = 3 điểm = 3 Giọt nước 💧</span> (15 💧 = 1 🥕)</p>
                     </div>
                     <p id="proof-account-note" class="text-xs font-bold text-[#FFA239]">
-                        Bắt buộc đăng nhập tài khoản Google để quy đổi vote thành Carrot
+                        Bắt buộc đăng nhập tài khoản Google hoặc Email để tích lũy Giọt nước
                     </p>
 
                     <form onsubmit="submitVoteProof(event)" class="space-y-3 text-sm">
@@ -487,11 +631,11 @@
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Số điểm bình chọn trên phiếu (3 điểm = 1 🥕) *</label>
-                            <input type="number" id="proof-points" required min="3" step="1" value="3" oninput="updateConvertedCarrotPreview()"
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Số điểm bình chọn trên phiếu (1 điểm = 1 💧) *</label>
+                            <input type="number" id="proof-points" required min="3" step="3" value="3" oninput="updateConvertedCarrotPreview()"
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-extrabold">
                             <p id="proof-converted-preview" class="text-[11px] font-bold text-[#808000] mt-1">
-                                Quy đổi tương đương: 1 lượt bình chọn = +1 🥕
+                                Quy đổi tương đương: 1 lượt vote (3 điểm) = +3 Giọt nước 💧
                             </p>
                         </div>
                         <div>
@@ -510,7 +654,7 @@
 
                         <button type="submit"
                                 class="w-full py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md cursor-pointer">
-                            Gửi Minh Chứng Quy Đổi Carrot
+                            Gửi Minh Chứng Nhận Giọt Nước
                         </button>
                     </form>
                 </div>
@@ -519,10 +663,10 @@
                 <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">🏆  Bảng Vàng Nông Dân</h3>
-                            <p class="text-xs text-[#6F4E37]">Vinh danh Top 20 Nông dân tích cực nhất</p>
+                            <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">🏆 Thu Hoạch Carrot (Top 20 Bảng Vàng)</h3>
+                            <p class="text-xs text-[#6F4E37]">Vinh danh Top 20 Carrot tích cực nhất (Bảo mật số điểm cá nhân)</p>
                         </div>
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">3 điểm = 1 🥕</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">15 💧 = 1 🥕</span>
                     </div>
 
                     <!-- Admin chờ duyệt phiếu minh chứng -->
@@ -921,6 +1065,51 @@
     </div>
 
     <!-- Modal Xem Chi Tiết Gian Hàng / Project / Giveaway (Dành cho mọi người dùng) -->
+        <!-- Modal Gửi Minh Chứng Nhiệm Vụ Đăng Bài Hàng Ngày -->
+    <div id="social-quest-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeSocialQuestModal()">
+        <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
+                <h3 class="text-lg font-extrabold text-[#476038]">Gửi Minh Chứng Đăng Bài MXH</h3>
+                <button onclick="closeSocialQuestModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-[#6F4E37] leading-relaxed">
+                Đăng bài khều vote / donate Giải Mai Vàng cho Jun Phạm trên Threads, Facebook, X hoặc TikTok. Mỗi bài hợp lệ được duyệt sẽ nhận <strong class="text-[#476038]">+1 Giọt nước 💧</strong> (Tối đa 2 giọt/ngày).
+            </p>
+            <form onsubmit="submitSocialQuestProof(event)" class="space-y-3 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Link bài viết hoặc ghi chú nền tảng *</label>
+                    <input type="text" id="social-quest-link" required maxlength="150" placeholder="VD: https://threads.net/... hoặc Bài đăng Facebook"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh chụp màn hình bài đã đăng *</label>
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="openFileAttachmentPicker('social-quest-image', 'social-quest-badge')"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
+                            <span>Chèn tệp ảnh chụp bài đăng</span>
+                        </button>
+                        <input type="text" id="social-quest-image" required placeholder="Hoặc dán link Google Drive ảnh chụp bài đăng..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
+                    </div>
+                    <p id="social-quest-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeSocialQuestModal()"
+                            class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                            class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">
+                        Gửi Chờ Admin Duyệt (+1 💧)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="item-detail-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeItemDetailModal()">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
