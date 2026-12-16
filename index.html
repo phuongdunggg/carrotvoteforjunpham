@@ -48,14 +48,13 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-                @keyframes rainPulse {
+        @keyframes rainPulse {
             0%, 100% { transform: scale(1.02); }
             50% { transform: scale(1.06); }
         }
         .garden-rain-anim {
             animation: rainPulse 0.9s ease-in-out infinite;
         }
-
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1732,7 +1731,6 @@
             const fastBtnEl = document.getElementById('garden-fast-forward-btn');
 
             try {
-                // 1. Bật trạng thái mưa chuyển động
                 isGardenRaining = true;
                 if (btnEl) btnEl.disabled = true;
                 if (fastBtnEl) fastBtnEl.disabled = true;
@@ -1748,7 +1746,6 @@
                     badgeEl.textContent = '🌧️ Cơn mưa tưới mát 15 💧...';
                 }
 
-                // 2. Trừ 15 giọt nước trên Firebase đồng thời giữ ảnh mưa trong 1.8 giây
                 await Promise.all([
                     setDoc(walletRef, {
                         email: currentUser.email.trim().toLowerCase(),
@@ -1760,7 +1757,6 @@
                     new Promise(resolve => setTimeout(resolve, 1800))
                 ]);
 
-                // 3. Kết thúc mưa -> tự động chuyển sang Ảnh 5/5 (Cà rốt chín)
                 if (imgEl) imgEl.classList.remove('garden-rain-anim');
                 isGardenRaining = false;
                 if (btnEl) btnEl.disabled = false;
@@ -1776,7 +1772,7 @@
                 showToast('Không thể tưới nhanh 15 giọt lúc này. Vui lòng thử lại!', 'error');
             }
         };
-        
+
         window.openSocialQuestModal = function () {
             if (!isGoogleAccountLoggedIn()) {
                 openAuthModal();
@@ -2982,11 +2978,7 @@
             const safeEmail = (email || '').trim().toLowerCase();
             if (!safeEmail) return;
 
-            const ok = confirm(`Bạn có chắc muốn xóa "${displayName}" (${safeEmail}) khỏi Bảng Vàng Top 20 và đặt lại số Carrot về 0 không?`);
-            if (!ok) return;
-
             try {
-                // 1. Xóa các bản ghi lịch sử cộng Carrot của email này
                 const userCarrotLogs = activityLogs.filter(
                     log => (log.userEmail || '').trim().toLowerCase() === safeEmail && log.currencyType === 'CARROT'
                 );
@@ -2994,7 +2986,6 @@
                     await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'activity_logs', log.id));
                 }
 
-                // 2. Đặt số dư carrotBalance trong ví về 0
                 await setDoc(walletDocRefByEmail(safeEmail), {
                     email: safeEmail,
                     carrotBalance: 0,
@@ -3007,7 +2998,7 @@
                 showToast('Lỗi khi xóa kết quả khỏi Bảng Vàng Top 20!', 'error');
             }
         };
-        
+
         function renderVoteProofs() {
             const listEl = document.getElementById('vote-proofs-list');
             const pendingSec = document.getElementById('pending-proofs-section');
@@ -3076,14 +3067,13 @@
                 return leaderboardMap.get(em);
             };
 
-             activityLogs.forEach(log => {
+            activityLogs.forEach(log => {
                 if (log.currencyType === 'CARROT' && Number(log.amount || 0) > 0) {
                     const entry = ensureEntry(log.userEmail);
                     if (entry) entry.totalCarrots += Number(log.amount || 0);
                 }
             });
 
-            // Đồng bộ thêm số dư Carrot hiện có trong ví (trường hợp Carrot được cộng trực tiếp hoặc có sẵn từ trước)
             allWallets.forEach(w => {
                 const walletCarrots = Number(w.carrotBalance || 0);
                 if (walletCarrots > 0 && w.email) {
@@ -3093,7 +3083,7 @@
                     }
                 }
             });
-            
+
             const top20 = Array.from(leaderboardMap.values())
                 .filter(entry => entry.totalCarrots > 0)
                 .sort((a, b) => b.totalCarrots - a.totalCarrots)
@@ -3122,7 +3112,7 @@
                             </span>
                             <p class="text-xs sm:text-sm font-extrabold text-[#476038] truncate">${escapeHTML(entry.displayName)}</p>
                         </div>
-                                                <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center gap-2 shrink-0">
                             <span class="px-3 py-1 rounded-full bg-white border border-[#FFA239] text-xs font-extrabold text-[#FFA239]">
                                 ${entry.totalCarrots.toLocaleString('vi-VN')} 🥕
                             </span>
@@ -3136,7 +3126,9 @@
                             ` : ''}
                         </div>
                     </div>
-
+                `;
+            }).join('');
+        }
 
         // =========================================================================
         // 8. MỤC 4: ĐỔI CARROT LẤY QUÀ (ĐÓNG GÓP + CHỈNH SỬA + LIÊN HỆ BẢO MẬT)
