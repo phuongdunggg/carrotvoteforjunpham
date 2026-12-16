@@ -726,7 +726,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">🏆 Bảng Vàng Top 20 Thu Hoạch Carrot</h3>
-                            <p class="text-xs text-[#6F4E37]">Xếp hạng theo tổng Carrot tích lũy từ trồng cây & donate (không trừ Carrot đã đổi quà)</p>
+                            <p class="text-xs text-[#6F4E37]">Xếp hạng theo tổng Carrot tích lũy từ trồng cây & donate (không trừ quà đã đổi)</p>
                         </div>
                         <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">15 💧 = 1 🥕 • 50k = 1 🥕</span>
                     </div>
@@ -1428,6 +1428,133 @@
             }
         }
 
+        async function applyWaterRewardAndLog(email, waterAmount, sourceLabel, detailText = '', extraWalletFields = {}) {
+            const safeEmail = (email || '').trim().toLowerCase();
+            const safeWater = Number(waterAmount || 0);
+            if (!safeEmail || safeWater <= 0) return;
+
+            const ref = walletDocRefByEmail(safeEmail);
+            await setDoc(ref, {
+                email: safeEmail,
+                waterBalance: increment(safeWater),
+                updatedAtMs: Date.now(),
+                ...extraWalletFields
+            }, { merge: true });
+
+            await recordUserActivityLog(safeEmail, 'WATER', safeWater, sourceLabel, detailText);
+        }
+
+        async function applyCarrotRewardAndLog(email, carrotAmount, sourceLabel, detailText = '', displayName = '') {
+            const safeEmail = (email || '').trim().toLowerCase();
+            const safeCarrots = Number(carrotAmount || 0);
+            if (!safeEmail || safeCarrots <= 0) return;
+
+            const ref = walletDocRefByEmail(safeEmail);
+            await setDoc(ref, {
+                email: safeEmail,
+                ...(displayName ? { name: displayName } : {}),
+                carrotBalance: increment(safeCarrots),
+                updatedAtMs: Date.now()
+            }, { merge: true });
+
+            await recordUserActivityLog(safeEmail, 'CARROT', safeCarrots, sourceLabel, detailText);
+        }
+
+        window.updateApprovedVoteProofWater = async function (proofId, newWaterValue) {
+            if (!isTeamAdmin()) return;
+            const item = voteProofs.find(p => p.id === proofId);
+            if (!item) return;
+
+            const oldWater = Number(item.waterEarned || item.rawPoints || (Number(item.points || 0) * 3) || 0);
+            const nextWater = Math.max(0, parseInt(newWaterValue, 10) || 0);
+            const deltaWater = nextWater - oldWater;
+
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vote_proofs', proofId), {
+                    waterEarned: nextWater,
+                    editedBy: currentUser.email,
+                    editedAtMs: Date.now()
+                });
+
+                if (item.userEmail && deltaWater !== 0) {
+                    const safeEmail = item.userEmail.trim().toLowerCase();
+                    await setDoc(walletDocRefByEmail(safeEmail), {
+                        email: safeEmail,
+                        waterBalance: increment(deltaWater),
+                        updatedAtMs: Date.now()
+                    }, { merge: true });
+
+                    await recordUserActivityLog(
+                        safeEmail,
+                        'WATER',
+                        deltaWater,
+                        'Admin điều chỉnh Giọt nước (Vote)',
+                        `Cập nhật từ ${oldWater} 💧 → ${nextWater} 💧`
+                    );
+                }
+
+                showToast(
+                    deltaWater === 0
+                        ? `Đã lưu mức ${nextWater} 💧 (không có thay đổi số dư).`
+                        : `Đã cập nhật phiếu thành ${nextWater} 💧 (${deltaWater > 0 ? `+${deltaWater}` : deltaWater} 💧 vào ví)!`,
+                    'success'
+                );
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi cập nhật lại số Giọt nước đã duyệt!', 'error');
+            }
+        };
+
+        window.updateApprovedDonorCarrots = async function (donorId, newCarrotValue) {
+            if (!isTeamAdmin()) return;
+            const d = donors.find(item => item.id === donorId);
+            if (!d) return;
+
+            const audit = donationAuditLogs.find(a => a.donorDocId === donorId);
+            const oldCarrots = audit
+                ? Number(audit.approvedCarrots ?? Math.floor(Math.max(0, Number(audit.amount || 0)) / 50000) ?? 0)
+                : 0;
+            const nextCarrots = Math.max(0, parseInt(newCarrotValue, 10) || 0);
+            const deltaCarrots = nextCarrots - oldCarrots;
+
+            try {
+                if (audit) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donation_audit_logs', audit.id), {
+                        approvedCarrots: nextCarrots,
+                        editedBy: currentUser.email,
+                        editedAtMs: Date.now()
+                    });
+                }
+
+                if (audit && audit.email && deltaCarrots !== 0) {
+                    const safeEmail = audit.email.trim().toLowerCase();
+                    await setDoc(walletDocRefByEmail(safeEmail), {
+                        email: safeEmail,
+                        carrotBalance: increment(deltaCarrots),
+                        updatedAtMs: Date.now()
+                    }, { merge: true });
+
+                    await recordUserActivityLog(
+                        safeEmail,
+                        'CARROT',
+                        deltaCarrots,
+                        'Admin điều chỉnh Carrot (Donate)',
+                        `Cập nhật từ ${oldCarrots} 🥕 → ${nextCarrots} 🥕`
+                    );
+                }
+
+                showToast(
+                    deltaCarrots === 0
+                        ? `Đã lưu mức ${nextCarrots} 🥕 (không có thay đổi số dư).`
+                        : `Đã cập nhật thành ${nextCarrots} 🥕 (${deltaCarrots > 0 ? `+${deltaCarrots}` : deltaCarrots} 🥕 vào ví)!`,
+                    'success'
+                );
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi cập nhật lại số Carrot đã duyệt!', 'error');
+            }
+        };
+
         function renderGardenUI() {
             const stageIdx = Math.min(Math.max(Number(userGardenStage) || 0, 0), 4);
             const cfg = GARDEN_STAGES_CONFIG[stageIdx];
@@ -1538,21 +1665,17 @@
                     const stageLabels = ['', 'Gieo hạt', 'Nảy mầm', 'Phát triển', 'Cà rốt chín'];
                     showToast(`Đã tưới -${cfg.cost} 💧! Vườn chuyển sang giai đoạn: ${stageLabels[nextStage]}.`, 'success');
                 } else {
+                    await applyCarrotRewardAndLog(
+                        currentUser.email,
+                        1,
+                        'Thu hoạch Cà rốt từ vườn',
+                        'Hoàn thành đủ 15 Giọt nước tưới 4 giai đoạn',
+                        currentUser.name || currentUser.email.split('@')[0]
+                    );
                     await setDoc(ref, {
-                        email: currentUser.email.trim().toLowerCase(),
-                        name: currentUser.name || currentUser.email.split('@')[0],
-                        carrotBalance: increment(1),
                         gardenStage: 0,
                         updatedAtMs: Date.now()
                     }, { merge: true });
-
-                    await recordUserActivityLog(
-                        currentUser.email,
-                        'CARROT',
-                        1,
-                        'Thu hoạch Cà rốt từ vườn',
-                        'Hoàn thành đủ 15 Giọt nước tưới 4 giai đoạn'
-                    );
                     showToast('🎉 Thu hoạch thành công +1 🥕 vào Ví Carrot! Nắm đất đã sẵn sàng cho vụ mới.', 'success');
                 }
             } catch (err) {
@@ -1624,22 +1747,16 @@
                     approvedAtMs: Date.now()
                 });
                 if (q.email && waterToAdd > 0) {
-                    const ref = walletDocRefByEmail(q.email);
-                    await setDoc(ref, {
-                        email: q.email.trim().toLowerCase(),
-                        name: q.displayName || q.email.split('@')[0],
-                        waterBalance: increment(waterToAdd),
-                        lastShareDate: q.questDate || getTodayStr(),
-                        dailyShareCount: increment(1),
-                        updatedAtMs: Date.now()
-                    }, { merge: true });
-
-                    await recordUserActivityLog(
+                    await applyWaterRewardAndLog(
                         q.email,
-                        'WATER',
                         waterToAdd,
                         'Đăng bài khều vote / donate',
-                        q.linkOrNote || 'Minh chứng đăng bài MXH hợp lệ'
+                        q.linkOrNote || 'Minh chứng đăng bài MXH hợp lệ',
+                        {
+                            name: q.displayName || q.email.split('@')[0],
+                            lastShareDate: q.questDate || getTodayStr(),
+                            dailyShareCount: increment(1)
+                        }
                     );
                 }
                 showToast(`Đã duyệt nhiệm vụ & cộng +${waterToAdd} 💧 cho ${q.displayName}!`, 'success');
@@ -2517,13 +2634,12 @@
                 });
 
                 if (autoApprove && email && bonusCarrots > 0) {
-                    await adjustUserWalletBalanceByEmail(email, bonusCarrots, name);
-                    await recordUserActivityLog(
+                    await applyCarrotRewardAndLog(
                         email,
-                        'CARROT',
                         bonusCarrots,
                         'Đổi minh chứng Donate',
-                        `Ủng hộ ${Number(amount).toLocaleString('vi-VN')}đ`
+                        `Ủng hộ ${Number(amount).toLocaleString('vi-VN')}đ`,
+                        name
                     );
                 }
 
@@ -2568,13 +2684,12 @@
             }
 
             if (audit && audit.email && finalCarrots > 0) {
-                await adjustUserWalletBalanceByEmail(audit.email, finalCarrots, d.name);
-                await recordUserActivityLog(
+                await applyCarrotRewardAndLog(
                     audit.email,
-                    'CARROT',
                     finalCarrots,
                     'Đổi minh chứng Donate',
-                    `Ủng hộ ${Number(audit.amount || 0).toLocaleString('vi-VN')}đ`
+                    `Ủng hộ ${Number(audit.amount || 0).toLocaleString('vi-VN')}đ`,
+                    d.name
                 );
                 showToast(`Đã duyệt lên Bảng Tri Ân & cộng +${finalCarrots} 🥕 cho ${audit.email}!`, 'success');
             } else {
@@ -2705,20 +2820,12 @@
                 });
 
                 if (autoApprove) {
-                    const ref = walletDocRefByEmail(currentUser.email);
-                    await setDoc(ref, {
-                        email: currentUser.email.trim().toLowerCase(),
-                        name: username,
-                        waterBalance: increment(rawPoints),
-                        updatedAtMs: Date.now()
-                    }, { merge: true });
-
-                    await recordUserActivityLog(
+                    await applyWaterRewardAndLog(
                         currentUser.email,
-                        'WATER',
                         rawPoints,
                         'Đổi minh chứng Vote',
-                        `${rawPoints} điểm bình chọn`
+                        `${rawPoints} điểm bình chọn`,
+                        { name: username }
                     );
                 }
 
@@ -2756,20 +2863,12 @@
                     approvedAtMs: Date.now()
                 });
                 if (item.userEmail && waterToAdd > 0) {
-                    const ref = walletDocRefByEmail(item.userEmail);
-                    await setDoc(ref, {
-                        email: item.userEmail.trim().toLowerCase(),
-                        name: item.username || item.userEmail.split('@')[0],
-                        waterBalance: increment(waterToAdd),
-                        updatedAtMs: Date.now()
-                    }, { merge: true });
-
-                    await recordUserActivityLog(
+                    await applyWaterRewardAndLog(
                         item.userEmail,
-                        'WATER',
                         waterToAdd,
                         'Đổi minh chứng Vote',
-                        `Duyệt ${waterToAdd} điểm bình chọn`
+                        `Duyệt ${waterToAdd} điểm bình chọn`,
+                        { name: item.username || item.userEmail.split('@')[0] }
                     );
                 }
                 showToast(`Đã duyệt phiếu & cộng +${waterToAdd} Giọt nước 💧 cho ${item.username}!`, 'success');
@@ -2837,42 +2936,6 @@
             });
 
             const leaderboardMap = new Map();
-
-            // 1. Cộng toàn bộ Carrot dương tích lũy từ lịch sử hoạt động (thu hoạch vườn + donate đã duyệt)
-            activityLogs.forEach(log => {
-                if (log.currencyType !== 'CARROT') return;
-                const amt = Number(log.amount || 0);
-                if (amt <= 0) return;
-                const emailKey = (log.userEmail || '').trim().toLowerCase();
-                if (!emailKey) return;
-
-                const resolvedName = walletNameMap.get(emailKey) || emailKey.split('@')[0];
-                const existing = leaderboardMap.get(emailKey);
-                if (existing) {
-                    existing.totalCarrots += amt;
-                } else {
-                    leaderboardMap.set(emailKey, {
-                        displayName: resolvedName,
-                        totalCarrots: amt
-                    });
-                }
-            });
-
-            // 2. Fallback nếu có người dùng chỉ có số dư carrotBalance trong ví mà chưa có log cũ
-            allWallets.forEach(w => {
-                const emailKey = (w.email || '').trim().toLowerCase();
-                const bal = Number(w.carrotBalance || 0);
-                if (!emailKey || bal <= 0) return;
-                const existing = leaderboardMap.get(emailKey);
-                if (!existing) {
-                    leaderboardMap.set(emailKey, {
-                        displayName: w.name || emailKey.split('@')[0],
-                        totalCarrots: bal
-                    });
-                } else if (existing.totalCarrots < bal) {
-                    existing.totalCarrots = bal;
-                }
-            });
 
             const top20 = Array.from(leaderboardMap.values())
                 .filter(entry => entry.totalCarrots > 0)
@@ -3900,7 +3963,18 @@
                         <p><strong>Số điểm kê khai ban đầu:</strong> ${escapeHTML(p.rawPoints || waterVal)} điểm (${Math.floor((p.rawPoints || waterVal) / 3)} lượt vote)</p>
                         <p><strong>Số lượng ảnh đính kèm:</strong> ${imagesList.length} ảnh</p>
                         ${readOnlyHistory ? `
-                            <p><strong>Số Giọt nước đã cộng:</strong> <span class="text-[#476038] font-extrabold">+${waterVal} Giọt nước 💧</span></p>
+                            <div class="pt-2 border-t border-[#FFA239]/50 space-y-2">
+                                <label class="block text-xs font-extrabold text-[#476038]">✏️ Chỉnh sửa lại số Giọt nước 💧 đã duyệt (tự động bù/trừ ví):</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="admin-edit-approved-water" min="0" value="${waterVal}"
+                                           class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
+                                    <button type="button"
+                                            onclick="updateApprovedVoteProofWater('${p.id}', document.getElementById('admin-edit-approved-water').value); closeAdminReviewModal()"
+                                            class="px-4 py-2 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shrink-0 cursor-pointer">
+                                        Lưu sửa
+                                    </button>
+                                </div>
+                            </div>
                         ` : `
                             <div class="pt-2 border-t border-[#FFA239]/50">
                                 <label class="block text-xs font-extrabold text-[#476038] mb-1">✏️ Chỉnh sửa số Giọt nước 💧 cộng vào ví (nếu người dùng tính nhầm):</label>
@@ -3966,9 +4040,20 @@
                         <p><strong>Số tiền ủng hộ (Bảo mật):</strong> <span class="text-[#476038] font-bold">${Number(audit.amount || 0).toLocaleString('vi-VN')} VNĐ</span></p>
                         <p><strong>Email nhận Carrot (Bảo mật):</strong> ${escapeHTML(audit.email || 'Không nhập (ủng hộ ẩn danh)')}</p>
                         <p><strong>Lời chúc gửi Jun Phạm:</strong> “${escapeHTML(d.note)}”</p>
-                        ${readOnlyHistory ? `
-                            <p><strong>Số Carrot đã cộng:</strong> <span class="text-[#FFA239] font-extrabold">+${defaultCarrots} 🥕</span></p>
-                        ` : (audit.email ? `
+                        ${readOnlyHistory ? (audit.email ? `
+                            <div class="pt-2 border-t border-[#FFA239]/50 space-y-2">
+                                <label class="block text-xs font-extrabold text-[#476038]">✏️ Chỉnh sửa lại số Carrot 🥕 đã duyệt (tự động bù/trừ ví):</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="admin-edit-approved-carrot" min="0" value="${defaultCarrots}"
+                                           class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
+                                    <button type="button"
+                                            onclick="updateApprovedDonorCarrots('${d.id}', document.getElementById('admin-edit-approved-carrot').value); closeAdminReviewModal()"
+                                            class="px-4 py-2 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shrink-0 cursor-pointer">
+                                        Lưu sửa
+                                    </button>
+                                </div>
+                            </div>
+                        ` : `<p><strong>Số Carrot đã cộng:</strong> <span class="text-[#FFA239] font-extrabold">+${defaultCarrots} 🥕</span> (Ủng hộ ẩn danh)</p>`) : (audit.email ? `
                             <div class="pt-2 border-t border-[#FFA239]/50">
                                 <label class="block text-xs font-extrabold text-[#476038] mb-1">✏️ Chỉnh sửa số Carrot 🥕 cộng vào ví (50.000đ = 1 🥕):</label>
                                 <input type="number" id="admin-override-carrot-donor" min="0" value="${defaultCarrots}"
