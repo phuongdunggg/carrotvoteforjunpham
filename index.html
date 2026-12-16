@@ -1710,22 +1710,22 @@
         };
 
         window.handleGardenFastForward15 = async function () {
-            if (!currentUser || !currentUser.email) {
+            if (!isGoogleAccountLoggedIn()) {
                 openAuthModal();
                 showToast('Vui lòng đăng nhập tài khoản Google hoặc Email để tưới vườn cà rốt!', 'info');
                 return;
             }
-            const stageIdx = Math.min(Math.max(Number(currentGardenStage) || 0, 0), 4);
+            const stageIdx = Math.min(Math.max(Number(userGardenStage) || 0, 0), 4);
             if (stageIdx >= 4) {
                 showToast('Cà rốt đã chín rồi! Hãy bấm nút Thu Hoạch để nhận +1 🥕 nhé.', 'info');
                 return;
             }
-            if (currentWaterBalance < 15) {
-                showToast(`Bạn cần đủ 15 Giọt nước 💧 để tưới 15 giọt cùng lúc (Hiện có: ${currentWaterBalance} 💧)!`, 'error');
+            if (userWaterBalance < 15) {
+                showToast(`Bạn cần đủ 15 Giọt nước 💧 để tưới 15 giọt cùng lúc (Hiện có: ${userWaterBalance} 💧)!`, 'error');
                 return;
             }
 
-            const walletRef = doc(db, 'artifacts', appId, 'public', 'data', 'wallets', getWalletKey(currentUser.email));
+            const walletRef = walletDocRefByEmail(currentUser.email);
             const imgEl = document.getElementById('garden-stage-image');
             const badgeEl = document.getElementById('garden-stage-badge');
             const btnEl = document.getElementById('garden-action-btn');
@@ -1751,11 +1751,11 @@
                 // 2. Trừ 15 giọt nước trên Firebase đồng thời giữ ảnh mưa trong 1.8 giây
                 await Promise.all([
                     setDoc(walletRef, {
-                        email: currentUser.email.toLowerCase(),
-                        displayName: currentUser.displayName || currentUser.email.split('@')[0],
+                        email: currentUser.email.trim().toLowerCase(),
+                        name: currentUser.name || currentUser.email.split('@')[0],
                         waterBalance: increment(-15),
                         gardenStage: 4,
-                        updatedAt: serverTimestamp()
+                        updatedAtMs: Date.now()
                     }, { merge: true }),
                     new Promise(resolve => setTimeout(resolve, 1800))
                 ]);
@@ -1776,6 +1776,7 @@
                 showToast('Không thể tưới nhanh 15 giọt lúc này. Vui lòng thử lại!', 'error');
             }
         };
+        
         window.openSocialQuestModal = function () {
             if (!isGoogleAccountLoggedIn()) {
                 openAuthModal();
@@ -3044,13 +3045,24 @@
                 return leaderboardMap.get(em);
             };
 
-            activityLogs.forEach(log => {
+             activityLogs.forEach(log => {
                 if (log.currencyType === 'CARROT' && Number(log.amount || 0) > 0) {
                     const entry = ensureEntry(log.userEmail);
                     if (entry) entry.totalCarrots += Number(log.amount || 0);
                 }
             });
 
+            // Đồng bộ thêm số dư Carrot hiện có trong ví (trường hợp Carrot được cộng trực tiếp hoặc có sẵn từ trước)
+            allWallets.forEach(w => {
+                const walletCarrots = Number(w.carrotBalance || 0);
+                if (walletCarrots > 0 && w.email) {
+                    const entry = ensureEntry(w.email, w.name || '');
+                    if (entry && walletCarrots > entry.totalCarrots) {
+                        entry.totalCarrots = walletCarrots;
+                    }
+                }
+            });
+            
             const top20 = Array.from(leaderboardMap.values())
                 .filter(entry => entry.totalCarrots > 0)
                 .sort((a, b) => b.totalCarrots - a.totalCarrots)
