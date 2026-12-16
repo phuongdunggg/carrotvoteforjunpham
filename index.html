@@ -587,10 +587,15 @@
                                     Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
                                 </p>
                             </div>
-                            <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
-                                    class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
-                                💧 Tưới Nước (-6 💧)
-                            </button>
+                            <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward15()"
+                    class="px-4 py-3 rounded-2xl bg-[#476038] hover:bg-[#476038]/90 text-white font-extrabold text-xs shadow-md shrink-0 cursor-pointer transition">
+                ⚡ Tưới 15 💧 (Chín ngay)
+            </button>
+            <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
+                    class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
+                💧 Tưới Nước (-6 💧)
+            </button>
+
                         </div>
                     </div>
                 </div>
@@ -1579,6 +1584,16 @@
             const btnEl = document.getElementById('garden-action-btn');
             if (btnEl) btnEl.textContent = cfg.btnLabel;
 
+            const fastBtnEl = document.getElementById('garden-fast-forward-btn');
+            if (fastBtnEl) {
+                fastBtnEl.classList.toggle('hidden', stageIdx >= 4);
+                fastBtnEl.disabled = currentWaterBalance < 15;
+                fastBtnEl.classList.toggle('opacity-55', currentWaterBalance < 15);
+                fastBtnEl.title = currentWaterBalance < 15
+                    ? `Cần tối thiểu 15 💧 để tưới nhanh 15 giọt (Hiện có ${currentWaterBalance} 💧)`
+                    : 'Dùng 15 Giọt nước 💧 tưới thẳng tới giai đoạn chín thu hoạch';
+            }
+
             for (let i = 1; i <= 4; i++) {
                 const card = document.getElementById(`stage-card-${i}`);
                 const status = document.getElementById(`stage-status-${i}`);
@@ -1660,7 +1675,38 @@
                         gardenStage: nextStage,
                         updatedAtMs: Date.now()
                     }, { merge: true });
+window.handleGardenFastForward15 = async function () {
+            if (!currentUser || !currentUser.email) {
+                openAuthModal();
+                showToast('Vui lòng đăng nhập tài khoản Google hoặc Email để tưới vườn cà rốt!', 'info');
+                return;
+            }
+            const stageIdx = Math.min(Math.max(Number(currentGardenStage) || 0, 0), 4);
+            if (stageIdx >= 4) {
+                showToast('Cà rốt đã chín rồi! Hãy bấm nút Thu Hoạch để nhận +1 🥕 nhé.', 'info');
+                return;
+            }
+            if (currentWaterBalance < 15) {
+                showToast(`Bạn cần đủ 15 Giọt nước 💧 để tưới 15 giọt cùng lúc (Hiện có: ${currentWaterBalance} 💧)!`, 'error');
+                return;
+            }
 
+            const walletRef = doc(db, 'artifacts', appId, 'public', 'data', 'wallets', getWalletKey(currentUser.email));
+            try {
+                await setDoc(walletRef, {
+                    email: currentUser.email.toLowerCase(),
+                    displayName: currentUser.displayName || currentUser.email.split('@')[0],
+                    waterBalance: increment(-15),
+                    gardenStage: 4,
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
+
+                showToast('⚡ Đã tưới trọn vẹn 15 💧! Cà rốt đã chín (Ảnh 5/5), bấm Thu Hoạch để nhận +1 🥕 ngay nhé!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Không thể tưới nhanh 15 giọt lúc này. Vui lòng thử lại!', 'error');
+            }
+        };
                     const stageLabels = ['', 'Gieo hạt', 'Nảy mầm', 'Phát triển', 'Cà rốt chín'];
                     showToast(`Đã tưới -${cfg.cost} 💧! Vườn chuyển sang giai đoạn: ${stageLabels[nextStage]}.`, 'success');
                 } else {
