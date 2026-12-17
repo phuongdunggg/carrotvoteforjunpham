@@ -990,10 +990,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1">Hình thức vận chuyển (Hiển thị công khai) *</label>
-                    <select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
-                        <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
-                        <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
-                    </select>
+<select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
+    <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
+    <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
+    <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
+    <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
+</select>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1">Mô tả chi tiết phần quà *</label>
@@ -1054,10 +1056,20 @@
                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#476038] mb-1">Địa chỉ nhận quà (hoặc khu vực) *</label>
-                    <textarea id="redeem-receiver-address" rows="2" required maxlength="180" placeholder="Nhập địa chỉ giao quà hoặc ghi chú nhận trực tiếp..."
-                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
-                </div>
+    <label class="block text-xs font-bold text-[#476038] mb-1">Lựa chọn nhận hàng *</label>
+    <select id="redeem-delivery-method" onchange="toggleRedeemAddressField()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
+        <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
+        <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
+        <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
+        <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
+    </select>
+</div>
+<div id="redeem-address-group">
+    <label class="block text-xs font-bold text-[#476038] mb-1">Địa chỉ nhận hàng (bắt buộc nếu chọn ship) *</label>
+    <textarea id="redeem-receiver-address" rows="2" required maxlength="180" placeholder="Nhập địa chỉ giao quà chi tiết..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
+</div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeRedeemModal()"
                             class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">
@@ -1333,6 +1345,7 @@
         let donationAuditLogs = [];
         let voteProofs = [];
         let giftItems = [];
+        let redemptions = [];
         let communityPosts = [];
         let activityLogs = [];
         let allWallets = [];
@@ -2370,8 +2383,15 @@
             const proofAccountNote = document.getElementById('proof-account-note');
 
             if (isGoogleAccountLoggedIn()) {
+                const myEmailLower = (currentUser.email || '').trim().toLowerCase();
+                const isCTV = !isTeamAdmin() && giftItems.some(g =>
+                    (g.creatorEmail && g.creatorEmail === myEmailLower) ||
+                    (firebaseUser && g.creatorUid && g.creatorUid === firebaseUser.uid)
+                );
                 const adminBadge = isTeamAdmin()
                     ? `<span class="px-1.5 py-0.5 rounded bg-[#476038] text-white text-[10px] font-extrabold uppercase tracking-wider">ADMIN</span>`
+                    : isCTV
+                    ? `<span class="px-1.5 py-0.5 rounded bg-[#FFA239] text-white text-[10px] font-extrabold uppercase tracking-wider">CTV</span>`
                     : '';
 
                 slot.innerHTML = `
@@ -2469,7 +2489,15 @@
                 giftItems = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                 renderGiftGallery();
+                updateAuthUI();
             }, handleFirestorePermissionError);
+            onSnapshot(publicCol('redemptions'), (snap) => {
+    redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+        renderActivityHistoryModalContent();
+    }
+}, handleFirestorePermissionError);
 
             onSnapshot(publicCol('posts'), (snap) => {
                 communityPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -3261,6 +3289,18 @@
             showToast('Đã xóa phần quà khỏi Gian hàng.', 'info');
         };
 
+        window.toggleRedeemAddressField = function () {
+    const method = document.getElementById('redeem-delivery-method')?.value || '';
+    const addressGroup = document.getElementById('redeem-address-group');
+    const addressInput = document.getElementById('redeem-receiver-address');
+    const isDirectPickup = method.includes('Nhận trực tiếp');
+    if (addressGroup) addressGroup.classList.toggle('hidden', isDirectPickup);
+    if (addressInput) {
+        addressInput.required = !isDirectPickup;
+        if (isDirectPickup) addressInput.value = '';
+    }
+};
+
         window.openRedeemModal = function (giftId) {
             if (!isGoogleAccountLoggedIn()) {
                 openAuthModal();
@@ -3853,6 +3893,7 @@
                     { key: 'DONATE', label: `🥕 Donate (${approvedDonors.length})` },
                     { key: 'VOTE', label: `💧 Vote (${approvedProofs.length})` },
                     { key: 'GIFT', label: `🎁 Gian hàng (${approvedGifts.length})` },
+                    { key: 'REDEMPTION', label: `📦 Đơn đổi quà (${redemptions.length})` },
                     { key: 'POST', label: `📢 PJ / GA (${approvedPosts.length})` }
                 ];
 
@@ -3902,6 +3943,22 @@
                                 <span class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] text-[#476038] font-bold shrink-0">Xem bài →</span>
                             </div>
                         `).join('');
+                } else if (adminHistoryTab === 'REDEMPTION') {
+                    listHtml = redemptions.length === 0
+                        ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có đơn đổi quà nào.</p>`
+                        : redemptions.map(r => `
+                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55 space-y-1 text-xs">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#FFEDB9] text-[#FFA239] font-extrabold text-[11px]">${r.cost || 0} 🥕</span>
+                                </div>
+                                <p class="text-[#6F4E37]"><strong>Người nhận:</strong> ${escapeHTML(r.receiverName || '')}</p>
+                                <p class="text-[#6F4E37]"><strong>Liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
+                                <p class="text-[#6F4E37]"><strong>Lựa chọn nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
+                                ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
+                                <p class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</p>
+                            </div>
+                        `).join('');
                 } else if (adminHistoryTab === 'POST') {
                     listHtml = approvedPosts.length === 0
                         ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có bài đăng PJ / GA nào đã duyệt.</p>`
@@ -3934,7 +3991,14 @@
                 const myUid = firebaseUser ? firebaseUser.uid : '';
 
                 const myLogs = activityLogs.filter(l => (l.userEmail || '').toLowerCase() === myEmail);
-                const myGiftsCount = giftItems.filter(g => (g.creatorEmail && g.creatorEmail === myEmail) || (myUid && g.creatorUid === myUid)).length;
+                const myGifts = giftItems.filter(g => (g.creatorEmail && g.creatorEmail === myEmail) || (myUid && g.creatorUid === myUid));
+                const myGiftsCount = myGifts.length;
+                const myGiftIds = new Set(myGifts.map(g => g.id));
+                const myCTVRedemptions = redemptions.filter(r =>
+                    (r.giftCreatorEmail && r.giftCreatorEmail === myEmail) ||
+                    (myUid && r.giftCreatorUid === myUid) ||
+                    myGiftIds.has(r.giftId)
+                );
                 const myPostsCount = communityPosts.filter(p => (p.creatorEmail && p.creatorEmail === myEmail) || (myUid && p.creatorUid === myUid)).length;
 
                 const totalWaterEarned = myLogs.filter(l => l.currencyType === 'WATER' && l.amount > 0).reduce((s, l) => s + Number(l.amount || 0), 0);
@@ -3960,6 +4024,29 @@
                         </div>
                     </div>
 
+${myGiftsCount > 0 ? `
+                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/65 border-2 border-[#FFA239] space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-extrabold text-[#476038]">📦 Danh Sách Người Đã Đổi Quà Của Bạn (CTV)</p>
+                                <span class="px-2 py-0.5 rounded-full bg-[#476038] text-white text-[10px] font-bold">${myCTVRedemptions.length} lượt</span>
+                            </div>
+                            ${myCTVRedemptions.length === 0 ? `
+                                <p class="text-xs text-[#6F4E37]">Chưa có bạn nào đổi phần quà do bạn đóng góp.</p>
+                            ` : `
+                                <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
+                                    ${myCTVRedemptions.map(r => `
+                                        <div class="p-3 rounded-xl bg-white border border-[#FFA239]/55 space-y-1 text-xs">
+                                            <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
+                                            <p class="text-[#6F4E37]"><strong>Họ tên người nhận:</strong> ${escapeHTML(r.receiverName || '')}</p>
+                                            <p class="text-[#6F4E37]"><strong>Thông tin liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
+                                            <p class="text-[#6F4E37]"><strong>Lựa chọn nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
+                                            ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    ` : ''}
                     <div class="space-y-2">
                         <p class="text-xs font-extrabold text-[#476038]">Chi tiết lịch sử nhận Giọt nước 💧 & Carrot 🥕:</p>
                         ${myLogs.length === 0 ? `
