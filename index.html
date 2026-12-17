@@ -600,33 +600,31 @@
                         </div>
 
                         <!-- Mô tả bước tiếp theo & Nút Tưới Nước / Thu Hoạch -->
-                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/75 border border-[#FFA239] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-0.5">
-                                <p id="garden-next-step-title" class="text-xs sm:text-sm font-extrabold text-[#476038]">
-                                    Bước 1: Gieo hạt (Cần 6 💧)
-                                </p>
-                                <p id="garden-next-step-desc" class="text-[11px] text-[#6F4E37]">
-                                    Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward15()"
-                                        class="px-4 py-3 rounded-2xl bg-[#476038] hover:bg-[#476038]/90 text-white font-extrabold text-xs shadow-md shrink-0 cursor-pointer transition">
-                                    ⚡ Tưới nhanh (-15 💧)
-                                </button>
-                                <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
-                                        class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
-                                    💧 Tưới Nước (-6 💧)
-                                </button>
-                                <p class="text-[11px] text-[#6F4E37] mt-1.5">
-    💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">6 → 3 → 3 → 3 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới 15 💧 (Chín ngay)</strong> để tưới 1 lần cho cà rốt chín ngay!
-</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+<div class="p-4 rounded-2xl bg-[#FFEDB9]/75 border border-[#FFA239] space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+            <p id="garden-next-step-title" class="text-xs sm:text-sm font-extrabold text-[#476038]">
+                Bước tiếp theo: Gieo hạt (Cần 6 Giọt nước 💧)
+            </p>
+            <p id="garden-next-step-desc" class="text-[11px] text-[#6F4E37]">
+                Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
+            </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward15()"
+                    class="px-4 py-3 rounded-2xl bg-[#476038] hover:bg-[#476038]/90 text-white font-extrabold text-xs shadow-md shrink-0 cursor-pointer transition">
+                ⚡ Tưới nhanh (-15 💧)
+            </button>
+            <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
+                    class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
+                💧 Tưới Nước (-6 💧)
+            </button>
+        </div>
+    </div>
+    <p class="text-[11px] text-[#6F4E37] pt-2 border-t border-[#FFA239]/40">
+        💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">6 → 3 → 3 → 3 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới nhanh (-15 💧)</strong> để tưới 1 lần cho cà rốt chín ngay!
+    </p>
+</div>
             <!-- BẢNG NHIỆM VỤ HÀNG NGÀY (LÀM MỚI MỖI NGÀY) -->
             <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
