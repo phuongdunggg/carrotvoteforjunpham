@@ -292,6 +292,9 @@
                             class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-bold text-xs sm:text-[13px] shadow-md inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
                         <span>💧 Điểm Danh Hôm Nay (+1 Giọt nước)</span>
                     </button>
+                    <p class="text-[11px] font-semibold text-[#6F4E37] text-center mt-1.5">
+    Mỗi ngày điểm danh nhận ngay <strong class="text-[#476038]">+1 Giọt nước 💧</strong> và <strong class="text-[#476038]">1 lời chúc ngẫu nhiên từ Jun Phạm</strong>.
+</p>
                 </div>
 
                 <!-- Form gửi lời chúc -->
@@ -305,7 +308,10 @@
                         Gửi Lời Chúc
                     </button>
                 </form>
-
+<p class="text-[11px] font-semibold text-[#6F4E37] mt-1.5">
+    Lời chúc sẽ hiển thị công khai sau khi Team Admin duyệt để giữ không gian cổ vũ tích cực cho Jun.
+</p>
+                
                 <!-- Admin chờ duyệt lời chúc (Có chọn nhiều duyệt/xóa cùng lúc) -->
                 <div id="pending-cheers-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -423,7 +429,15 @@
                         <span class="text-sm shrink-0">⏰</span>
                         <p><strong class="text-[#476038]">Lưu ý thời gian:</strong> Minh chứng donate và minh chứng vote <strong class="text-[#B91C1C]">chỉ áp dụng trong ngày</strong>, hãy gửi minh chứng <strong class="text-[#476038]">trước 23h30</strong> để team duyệt.</p>
                     </div>
-
+<div class="p-3.5 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] space-y-1 text-[11px] text-[#6F4E37] leading-relaxed">
+    <p class="font-extrabold text-[#476038]">📌 LƯU Ý KHI GỬI MINH CHỨNG DONATE:</p>
+    <ul class="list-disc pl-4 space-y-1">
+        <li>Minh chứng donate <strong class="text-[#476038]">chỉ áp dụng trong ngày</strong>, vui lòng gửi <strong class="text-[#476038]">trước 23h30</strong> để team kịp đối soát.</li>
+        <li>Ảnh sao kê nên thấy rõ <strong class="text-[#476038]">số tiền</strong>, <strong class="text-[#476038]">ngày giờ chuyển khoản</strong> và <strong class="text-[#476038]">nội dung chuyển khoản</strong>.</li>
+        <li>Nếu có nhiều ảnh nặng, bạn có thể chia thành 2 lần gửi để tải lên mượt hơn.</li>
+    </ul>
+</div>
+                    
                     <form onsubmit="submitDonationConfirm(event)" class="space-y-3 text-sm">
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
@@ -441,6 +455,9 @@
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Email nhận Carrot (Không bắt buộc - Bảo mật)</label>
                             <input type="email" id="donor-email" maxlength="80" placeholder="Nhập Email tài khoản web để nhận Carrot (bỏ trống nếu ủng hộ ẩn danh)..."
+                                <p class="text-[11px] text-[#6F4E37] mt-1 leading-relaxed">
+    Nếu ủng hộ ẩn danh (không nhập Email), tên và lời nhắn vẫn được vinh danh trên <strong class="text-[#476038]">Bảng Tri Ân</strong> nhưng sẽ <strong class="text-[#B91C1C]">không cộng Carrot vào ví</strong> (hệ thống dùng Email để xác định ví).
+</p>
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
@@ -603,6 +620,9 @@
                                         class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
                                     💧 Tưới Nước (-6 💧)
                                 </button>
+                                <p class="text-[11px] text-[#6F4E37] mt-1.5">
+    💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">6 → 3 → 3 → 3 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới 15 💧 (Chín ngay)</strong> để tưới 1 lần cho cà rốt chín ngay!
+</p>
                             </div>
                         </div>
                     </div>
@@ -646,7 +666,15 @@
                                 <span id="quest-share-progress" class="text-xs font-extrabold text-[#FFA239]">0 / 2 giọt hôm nay</span>
                             </div>
                             <h4 class="text-sm font-extrabold text-[#476038] pt-1">2. Đăng bài khều vote / donate Mai Vàng cho Jun</h4>
-                            <p class="text-xs text-[#6F4E37] leading-relaxed">Chia sẻ bài kêu gọi trên MXH (Threads, FB, X, TikTok...) & gửi ảnh minh chứng để Admin duyệt (+1 💧/bài, tối đa 2 giọt/ngày).</p>
+                            <div class="p-3 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] text-xs text-[#6F4E37] leading-relaxed space-y-1">
+    <p>Bài đăng cần ở chế độ <strong class="text-[#476038]">Công khai</strong>, nội dung kêu gọi bình chọn hoặc donate <strong class="text-[#476038]">Giải Mai Vàng cho Jun Phạm</strong>:</p>
+    <ul class="list-disc pl-4 space-y-0.5">
+        <li>Đối với <strong class="text-[#476038]">Threads</strong>: Gắn chủ đề <strong class="text-[#FFA239]">Jun Phạm Mai Vàng 2026</strong>.</li>
+        <li>Đối với <strong class="text-[#476038]">Facebook hoặc Instagram</strong>: Gắn hashtag liên quan (VD: <strong>#JunPham</strong>, <strong>#MaiVang2026</strong>, <strong>#MaiVang32</strong>, <strong>#GiaiMaiVang</strong>).</li>
+    </ul>
+    <p class="text-[11px] pt-0.5">Ảnh chụp cần thấy rõ tên tài khoản, chủ đề/hashtag và nội dung bài viết. Mỗi bài duyệt nhận <strong class="text-[#476038]">+1 💧</strong> (tối đa 2 giọt/ngày).</p>
+</div>
+
                         </div>
                         <button id="quest-share-btn" type="button" onclick="openSocialQuestModal()"
                                 class="w-full py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shadow-sm cursor-pointer">
@@ -695,6 +723,7 @@
                             <li>Ảnh chụp màn hình lịch sử bầu chọn <strong class="text-[#476038]">bắt buộc phải hiển thị rõ tên tài khoản ở trên đầu ảnh</strong>.</li>
                             <li><strong class="text-[#B91C1C]">Nghiêm cấm</strong> sử dụng ảnh của người khác hoặc lấy lịch sử vote từ tài khoản do Team Vote cấp.</li>
                             <li>🔒 <strong class="text-[#476038]">Cam kết bảo mật:</strong> Toàn bộ hình ảnh và thông tin tài khoản của bạn được bảo mật tuyệt đối, chỉ hiển thị cho Team Admin đối soát.</li>
+                            <li>Vui lòng nhập <strong class="text-[#476038]">tổng số điểm</strong> của tất cả ảnh gửi trong lần này (<strong class="text-[#476038]">1 lượt vote = 3 điểm = 3 💧</strong>). Nếu gửi nhầm số điểm, Admin sẽ điều chỉnh lại theo ảnh thực tế khi duyệt.</li>
                         </ul>
                     </div>
 
@@ -991,6 +1020,9 @@
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1">Hình thức vận chuyển (Hiển thị công khai) *</label>
 <select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
+    <p class="text-[11px] text-[#6F4E37] mt-1">
+    Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp tại show/sự kiện của Jun</strong> hoặc <strong class="text-[#476038]">Nhận trực tiếp tại Traffee</strong>, vui lòng ghi rõ tên show/thời gian/địa điểm dự kiến ở ô <strong class="text-[#476038]">Ghi chú thêm</strong>.
+</p>
     <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
     <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
     <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
@@ -1059,6 +1091,9 @@
     <label class="block text-xs font-bold text-[#476038] mb-1">Lựa chọn nhận hàng *</label>
     <select id="redeem-delivery-method" onchange="toggleRedeemAddressField()"
             class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
+        <p class="text-[11px] text-[#6F4E37] mt-1">
+    Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp</strong>, bạn không cần điền địa chỉ nhà — Team/CTV sẽ liên hệ qua SĐT/Zalo/FB bạn cung cấp để hẹn trao quà.
+</p>
         <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
         <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
         <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
@@ -1093,6 +1128,10 @@
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
+
+            <p class="text-[11px] font-semibold text-[#6F4E37] bg-[#FFF0BE] border border-[#FFA239] rounded-xl px-3 py-2">
+    Bài đăng sẽ hiển thị công khai sau khi Team Admin duyệt. Người đăng có thể bấm <strong class="text-[#476038]">Chỉnh sửa</strong> trên bài của mình bất kỳ lúc nào (sau khi sửa sẽ cần Admin duyệt lại).
+</p>
 
             <form onsubmit="submitCommunityPost(event)" class="space-y-3 text-sm">
                 <input type="hidden" id="edit-post-id" value="">
@@ -2599,14 +2638,40 @@
         // =========================================================================
          // Danh sách thông điệp của Jun Phạm (bạn có thể thoải mái thêm/sửa các câu bên trong dấu "")
         const JUN_DAILY_QUOTES = [
-            "Cảm ơn các Carrot đã luôn bên cạnh và tiếp lửa cho Jun trong mọi chặng đường! 🧡",
-            "Mỗi ngày một chút cố gắng, rồi chúng ta sẽ cùng nhau chạm tới chiếc cúp Mai Vàng rực rỡ!",
-            "Đừng quên uống đủ nước, giữ gìn sức khỏe và mỉm cười thật tươi hôm nay nhé Carrot ơi!",
-            "Jun thương Carrot nhiều lắm! Hôm nay hãy làm điều gì đó khiến bạn thật vui nhé!",
-            "Thuận gió hái Mai — có Carrot đồng hành thì chẳng có thử thách nào làm khó được Jun đâu!",
-            "Chúc bạn một ngày tràn đầy năng lượng tích cực, may mắn và mọi điều suôn sẻ! ✨",
-            "Dù hôm nay có bận rộn đến đâu, cũng nhớ tự thưởng cho mình một phút nghỉ ngơi nha!",
-            "Cảm ơn vì tình yêu thương bền bỉ mà Carrot luôn dành cho Jun suốt thời gian qua! 🥕"
+            "Cứ tàn tàn thong dong làm mỗi ngày đến suốt cuộc đời là giỏi rồi.",
+            "Khoảnh khắc đẹp thường rất chớp nhoáng, chỉ khi chúng ta tận hưởng nó bằng tất cả các giác quan thì ta sẽ chẳng bao giờ hối tiếc cả.",
+            "Thanh xuân chẳng kể tuổi tác, chẳng đong đếm từng bước ngoặc. Nó là khoảnh khắc và sẽ luôn sống mãi nếu chúng ta thực sự bỏ đi những toan tính.",
+            "Cả nhà hãy làm những việc mình thích nhé. Mình không giỏi thì mình làm lâu 1 chút, cỡ nào cũng xong thôi.",
+            "Hãy tin Jun. Rồi một ngày khi các em buồn nhất, các em cũng sẽ thấy nỗi buồn của mình cũng chẳng đáng là bao.",
+            "Khi mà bạn không cho bạn khóc, yếu đuối, thì sẽ có một năng lượng khác sẽ đến, thường là tức giận và cọc cằn. Nên là cứ khóc đi, Jun thấy nó bình thường. Mình phải khóc chứ, phải can đảm để khóc, khóc giải quyết được vấn đề, nó làm cho hơi thở của mình thoải mái hơn. Nếu mình mệt, mình buồn quá, thì hãy cứ khóc đi!",
+            "Ai cũng có những ngày khó khăn, nhưng dù là khó khăn hay vui vẻ, thì có một điều mình chắc chắn với bạn đó là chuyện này nhất định sẽ qua…",
+            "Nỗi buồn dù vĩ đại đến đâu rồi cũng hóa nhẹ tênh. Sự cô đơn dù đằng đẵng bao lâu rồi cũng hóa bình an.",
+            "Mong rằng một ngày những trải nghiệm của em sẽ hóa thành chiếc áo giáp thật kiên cường để bảo vệ em giữa những khó khăn cuộc đời!",
+            "Chậm lại một chút thôi, cậu sẽ thấy mọi thứ trên đời này, dù là những nỗi đau, cũng rất tuyệt diệu đấy.",
+            "Có những mục tiêu rất lớn lao để vội vàng theo đuổi, nhưng không phải vì thế mà ta lại bỏ qua những điều khiến mình mỉm cười vu vơ.",
+            "Dũng cảm nhất của Jun là có thể đối xử với người thân tốt như đối với người ngoài.",
+            "Mong những sóng gió em gặp đều sẽ đưa con thuyền của em đến những nơi thật bình yên!",
+            "Mong những bâng khuâng của em sẽ hóa thành những niềm vui thật đẹp",
+            "Anh mong dù là lựa chọn nào thì em đều sẽ hoàn thành xuất sắc.",
+            "Sau những trải nghiệm không mong muốn chắc chắn ta mới cảm nhận được sự bình an! Mong em mỉm cười trong giông tố!",
+            "Sau nỗi buồn chắc chắn sẽ là hạnh phúc! Mong em 1 ngày nhận ra nỗi buồn và niềm vui chẳng hề khác nhau.",
+            "Mong em sẽ có niềm tin vững chắc vào trực giác của mình! Những nơi em đến - anh hy vọng sẽ tràn ngập yêu thương!",
+            "Hãy như cây Huỳnh Điệp, mạnh mẽ - chân thành và vươn lên trong giông bão! Rồi một ngày những chân thành sẽ hóa cánh bướm lung linh.",
+            "Lựa chọn nào cũng được miễn là nó giúp em mỉm cười khi nhắc đến!",
+            "Trái Đất giống như một toa tàu, mà còn rất nhiều hành tinh - những toa tàu khác, trạm khác nữa. Khi rời toa tàu này, ta chỉ đơn giản là sang toa khác. Vì chúng ta vốn chẳng cần một mục đích nào quá lớn lao. Chỉ cần biết tận hưởng, biết chill với công việc mình làm, hay thậm chí là với cả những nỗi đau đang trải qua.",
+            "Jun mong cả nhà sẽ cố gắng học cách yêu thích những việc mình làm. Cuộc sống này có những thứ không như ý. Nhưng khi mình thật sự yêu một điều gì đó rồi, những ngày khó khăn cũng chỉ là một phần của điều mình yêu, chứ không còn là lý do để mình từ bỏ nó.",
+            "Jun cám ơn vườn mình đã luôn yêu thương và bên cạnh Jun nhen.",
+            "Trưởng thành có đáng sợ không? Không đâu! Nếu ai sợ thì anh Jun đảm bảo mọi thứ rất tuyệt vời!",
+            "Áp lực cũng vui vì mình lại có một trách nhiệm để sống! Còn gì tuyệt vời hơn khi hành trình của bạn có mục đích rõ ràng.",
+            "Dù có thế nào cũng phải cố gắng sống thật ý nghĩa, bởi lẽ cuộc đời là một quyển sách đặc biệt chẳng ai biết trước mục lục cả.",
+            "Cuộc sống muôn hình vạn trạng, không ai biết điều gì đang đợi ta ở phía trước. Nhưng cho dù có ở trong hoàn cảnh như thế nào, hãy cứ sống một cuộc đời thật ý nghĩa, sống là chính mình, tận hưởng và tận hiến.",
+            "Cuộc sống rất ngắn ngủi. Hãy làm hết mình những gì mình muốn và không sợ bất cứ điều gì.",
+            "Mình vẫn sẽ đón nắng mới phía bên kia chân đồi, nhưng mình vẫn sẽ đón lấy mưa gió phía bên đây chân đồi.",
+            "Tình yêu đẹp nhất đôi khi đến từ sự dũng cảm đặt niềm tin vào điều mong manh nhất.",
+            "Bình yên phải đến từ bản thân bạn, từ bên trong, không phải đến từ bất kỳ một ai khác!",
+            "Mình chỉ cần tốt hơn ngày hôm qua một chút, một chút thôi! 1% thôi cũng được. Rồi đến ngày, mình chạm đỉnh lúc nào không hay.",
+            "Bạn có thất vọng về bản thân thế nào, thì cũng nhớ rằng dấu vân tay của bạn là duy nhất, sự hiện diện của bạn trên đời này luôn có ý nghĩa dù bạn có chấp nhận hay là không.",
+            "Hãy thử một ngày cho phép mình bé lại và làm những việc ngốc nghếch, thậm chí là hết lòng với một nỗi buồn mà chúng ta đã tự ôm ấp nó quá lâu để rồi chai sạn lúc nào không hay."
         ];
 
                 function getSavedJunQuotes() {
@@ -4121,6 +4186,16 @@ sendToGoogleSheet({
                 const totalCarrotEarned = myLogs.filter(l => l.currencyType === 'CARROT' && l.amount > 0).reduce((s, l) => s + Number(l.amount || 0), 0);
 
                 bodyEl.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE]/70 border border-[#FFA239] space-y-1 text-[11px] text-[#6F4E37] leading-relaxed">
+    <p class="font-extrabold text-[#476038]">📖 Hướng dẫn nhanh Lịch sử hoạt động:</p>
+    <ul class="list-disc pl-4 space-y-0.5">
+        <li><strong class="text-[#476038]">Tổng quan ví:</strong> Xem tổng số <strong>Giọt nước 💧</strong>, <strong>Carrot 🥕</strong>, bài <strong>PJ/GA</strong> và số quà <strong>Gian hàng</strong> bạn đã đóng góp.</li>
+        <li><strong class="text-[#476038]">Tab 🎁 Quà bạn đã đổi:</strong> Theo dõi lại toàn bộ phần quà bạn đã đổi, hình thức nhận và địa chỉ giao hàng.</li>
+        <li><strong class="text-[#476038]">Tab 💌 Thư viện lời chúc:</strong> Xem lại những lời chúc từ Jun Phạm đã nhận khi điểm danh <em>(lưu trên trình duyệt hiện tại)</em>.</li>
+        <li><strong class="text-[#476038]">Dành cho CTV:</strong> Nếu có đóng góp quà vào Gian hàng, bạn sẽ tự động được gắn huy hiệu <strong>CTV</strong> (trừ Admin) và xem được danh sách người đã đổi quà ngay tại đây.</li>
+    </ul>
+</div>
+
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
                         <div class="p-3 rounded-2xl bg-[#E0F2FE]/65 border border-[#38BDF8]">
                             <p class="text-[11px] font-bold text-[#6F4E37]">Nước đã tích</p>
