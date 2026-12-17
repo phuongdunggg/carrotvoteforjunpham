@@ -1270,6 +1270,38 @@
         </div>
     </div>
 
+        <!-- Modal Thông Điệp Ngẫu Nhiên Của Jun Phạm Khi Điểm Danh -->
+    <div id="jun-quote-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeJunQuoteModal()">
+        <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-center">
+            <div class="w-14 h-14 mx-auto rounded-full carrot-btn-gradient flex items-center justify-center text-white text-2xl shadow-md">
+                💌
+            </div>
+            <div class="space-y-1">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[11px] font-extrabold text-[#476038] uppercase tracking-wider">
+                    Thông Điệp Hôm Nay Từ Jun Phạm
+                </span>
+                <p id="jun-quote-reward-badge" class="text-xs font-bold text-[#808000] pt-1">
+                    🎉 Điểm danh thành công! +1 Giọt nước 💧 đã vào ví
+                </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FFEDB9]/75 border border-[#FFA239]/60">
+                <p id="jun-quote-text" class="text-sm sm:text-base font-bold text-[#476038] leading-relaxed italic">
+                    “Cảm ơn Carrot vì đã luôn đồng hành cùng Jun!”
+                </p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+                <button type="button" onclick="openJunQuoteModal(false)"
+                        class="px-4 py-2.5 rounded-xl bg-white border border-[#FFA239] text-[#476038] font-bold text-xs cursor-pointer hover:bg-[#FFEDB9] transition">
+                    🔄 Bốc thông điệp khác
+                </button>
+                <button type="button" onclick="closeJunQuoteModal()"
+                        class="px-6 py-2.5 rounded-xl carrot-btn-gradient text-white font-extrabold text-xs shadow cursor-pointer hover:brightness-105 transition">
+                    Nhận lời chúc 🧡
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Hộp thông báo Toast -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
@@ -2564,6 +2596,37 @@
         // =========================================================================
         // 5. MỤC 1: CHECK-IN (+1 GIỌT NƯỚC) & LỜI CHÚC (CẦN ADMIN DUYỆT)
         // =========================================================================
+         // Danh sách thông điệp của Jun Phạm (bạn có thể thoải mái thêm/sửa các câu bên trong dấu "")
+        const JUN_DAILY_QUOTES = [
+            "Cảm ơn các Carrot đã luôn bên cạnh và tiếp lửa cho Jun trong mọi chặng đường! 🧡",
+            "Mỗi ngày một chút cố gắng, rồi chúng ta sẽ cùng nhau chạm tới chiếc cúp Mai Vàng rực rỡ!",
+            "Đừng quên uống đủ nước, giữ gìn sức khỏe và mỉm cười thật tươi hôm nay nhé Carrot ơi!",
+            "Jun thương Carrot nhiều lắm! Hôm nay hãy làm điều gì đó khiến bạn thật vui nhé!",
+            "Thuận gió hái Mai — có Carrot đồng hành thì chẳng có thử thách nào làm khó được Jun đâu!",
+            "Chúc bạn một ngày tràn đầy năng lượng tích cực, may mắn và mọi điều suôn sẻ! ✨",
+            "Dù hôm nay có bận rộn đến đâu, cũng nhớ tự thưởng cho mình một phút nghỉ ngơi nha!",
+            "Cảm ơn vì tình yêu thương bền bỉ mà Carrot luôn dành cho Jun suốt thời gian qua! 🥕"
+        ];
+
+        window.openJunQuoteModal = function (showReward = true) {
+            const modal = document.getElementById('jun-quote-modal');
+            const quoteText = document.getElementById('jun-quote-text');
+            const rewardBadge = document.getElementById('jun-quote-reward-badge');
+            if (!modal || !quoteText) return;
+
+            const randomIdx = Math.floor(Math.random() * JUN_DAILY_QUOTES.length);
+            quoteText.textContent = `“${JUN_DAILY_QUOTES[randomIdx]}”`;
+
+            if (rewardBadge) {
+                rewardBadge.classList.toggle('hidden', !showReward);
+            }
+            modal.classList.remove('hidden');
+        };
+
+        window.closeJunQuoteModal = function () {
+            document.getElementById('jun-quote-modal')?.classList.add('hidden');
+        };
+
         window.handleCarrotCheckin = async function () {
             const today = getTodayStr();
             const todayKey = `carrot_checkin_${today}`;
@@ -2601,8 +2664,10 @@
                         `Ngày ${today}`
                     );
                     showToast('Điểm danh thành công! +1 Giọt nước 💧 đã cộng vào ví của bạn.', 'success');
+                    openJunQuoteModal(true);
                 } else {
                     showToast('Đã ghi nhận lượt điểm danh cộng đồng! (Đăng nhập tài khoản để nhận +1 Giọt nước 💧)', 'success');
+                    openJunQuoteModal(false);
                 }
             } catch (err) {
                 console.error(err);
@@ -2749,7 +2814,7 @@
                     proofImages: allImages,
                     createdAtMs: Date.now()
                 });
-
+sendToGoogleSheet({ type: 'DONATE', name, amount, email, note });
                 if (autoApprove && email && bonusCarrots > 0) {
                     await applyCarrotRewardAndLog(
                         email,
@@ -2935,7 +3000,13 @@
                     status: autoApprove ? 'APPROVED' : 'PENDING',
                     createdAtMs: Date.now()
                 });
-
+sendToGoogleSheet({
+                    type: 'VOTE',
+                    name: username,
+                    email: currentUser.email,
+                    points: rawPoints,
+                    proofInfo: selectedProofImages.length > 0 ? `${selectedProofImages.length} ảnh đính kèm` : driveLink
+                });
                 if (autoApprove) {
                     await applyWaterRewardAndLog(
                         currentUser.email,
@@ -3332,6 +3403,17 @@
             document.getElementById('redeem-modal')?.classList.add('hidden');
             selectedGiftForRedeem = null;
         };
+        const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwJARNDzb6QlEDrxKJCxLbmw2_VERrz-qs5RD6ILx6gfLdq5LdqbZJawD5JGr075WXw/exec';
+
+        function sendToGoogleSheet(payload) {
+            if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
+            fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            }).catch(err => console.warn('Google Sheet sync skipped:', err));
+        }
 
         window.confirmRedeemGift = async function (e) {
             e.preventDefault();
@@ -3359,7 +3441,16 @@
                     receiverAddress,
                     createdAtMs: Date.now()
                 });
-
+sendToGoogleSheet({
+                    type: 'REDEEM',
+                    userEmail: currentUser.email,
+                    giftTitle: selectedGiftForRedeem.title,
+                    cost,
+                    receiverName,
+                    receiverContact,
+                    deliveryMethod: document.getElementById('redeem-delivery-method')?.value || 'Ship',
+                    receiverAddress
+                });
                 await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gifts', selectedGiftForRedeem.id), {
                     stock: increment(-1)
                 });
@@ -4000,7 +4091,9 @@
                     myGiftIds.has(r.giftId)
                 );
                 const myPostsCount = communityPosts.filter(p => (p.creatorEmail && p.creatorEmail === myEmail) || (myUid && p.creatorUid === myUid)).length;
-
+                const myRedeemedItems = redemptions.filter(
+                 r => (r.userEmail || '').trim().toLowerCase() === myEmail
+             );
                 const totalWaterEarned = myLogs.filter(l => l.currencyType === 'WATER' && l.amount > 0).reduce((s, l) => s + Number(l.amount || 0), 0);
                 const totalCarrotEarned = myLogs.filter(l => l.currencyType === 'CARROT' && l.amount > 0).reduce((s, l) => s + Number(l.amount || 0), 0);
 
@@ -4047,6 +4140,28 @@ ${myGiftsCount > 0 ? `
                             `}
                         </div>
                     ` : ''}
+                                     ${myRedeemedItems.length > 0 ? `
+                     <div class="p-4 rounded-2xl bg-white border-2 border-[#476038]/30 space-y-2.5">
+                         <div class="flex items-center justify-between gap-2">
+                             <p class="text-xs font-extrabold text-[#476038]">🎁 Quà Bạn Đã Đổi</p>
+                             <span class="px-2 py-0.5 rounded-full bg-[#FFEDB9] text-[#476038] text-[10px] font-bold">${myRedeemedItems.length} món</span>
+                         </div>
+                         <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
+                             ${myRedeemedItems.map(r => `
+                                 <div class="p-3 rounded-xl bg-[#FFEDB9]/40 border border-[#FFA239]/50 space-y-1 text-xs">
+                                     <div class="flex items-center justify-between gap-2">
+                                         <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
+                                         <span class="px-2 py-0.5 rounded-full bg-white text-[#FFA239] font-extrabold text-[10px]">-${r.cost || 0} 🥕</span>
+                                     </div>
+                                     <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
+                                     ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
+                                     <p class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</p>
+                                 </div>
+                             `).join('')}
+                         </div>
+                     </div>
+                 ` : ''}
+
                     <div class="space-y-2">
                         <p class="text-xs font-extrabold text-[#476038]">Chi tiết lịch sử nhận Giọt nước 💧 & Carrot 🥕:</p>
                         ${myLogs.length === 0 ? `
