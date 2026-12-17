@@ -1290,10 +1290,6 @@
                 </p>
             </div>
             <div class="flex items-center justify-center gap-2 pt-1">
-                <button type="button" onclick="openJunQuoteModal(false)"
-                        class="px-4 py-2.5 rounded-xl bg-white border border-[#FFA239] text-[#476038] font-bold text-xs cursor-pointer hover:bg-[#FFEDB9] transition">
-                    🔄 Bốc thông điệp khác
-                </button>
                 <button type="button" onclick="closeJunQuoteModal()"
                         class="px-6 py-2.5 rounded-xl carrot-btn-gradient text-white font-extrabold text-xs shadow cursor-pointer hover:brightness-105 transition">
                     Nhận lời chúc 🧡
@@ -1397,6 +1393,11 @@
         let isGardenRaining = false;
         let selectedDonorImages = [];
         let adminHistoryTab = 'DONATE';
+        let userHistoryTab = 'GIFT_REDEEMED'; // 'GIFT_REDEEMED' | 'QUOTES'
+        window.switchUserHistoryTab = function (tabKey) {
+            userHistoryTab = tabKey;
+            renderActivityHistoryModalContent();
+        };
 
         const GARDEN_STAGES_CONFIG = [
             {
@@ -2608,18 +2609,37 @@
             "Cảm ơn vì tình yêu thương bền bỉ mà Carrot luôn dành cho Jun suốt thời gian qua! 🥕"
         ];
 
+                function getSavedJunQuotes() {
+            try {
+                return JSON.parse(localStorage.getItem('jun_saved_quotes') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
         window.openJunQuoteModal = function (showReward = true) {
             const modal = document.getElementById('jun-quote-modal');
             const quoteText = document.getElementById('jun-quote-text');
             const rewardBadge = document.getElementById('jun-quote-reward-badge');
             if (!modal || !quoteText) return;
 
-            const randomIdx = Math.floor(Math.random() * JUN_DAILY_QUOTES.length);
-            quoteText.textContent = `“${JUN_DAILY_QUOTES[randomIdx]}”`;
+            const today = getTodayStr();
+            const saved = getSavedJunQuotes();
+            let todayItem = saved.find(item => item.date === today);
 
-            if (rewardBadge) {
-                rewardBadge.classList.toggle('hidden', !showReward);
+            if (!todayItem) {
+                const usedTexts = new Set(saved.map(item => item.text));
+                const remaining = JUN_DAILY_QUOTES.filter(q => !usedTexts.has(q));
+                const pool = remaining.length > 0 ? remaining : JUN_DAILY_QUOTES;
+                const picked = pool[Math.floor(Math.random() * pool.length)];
+
+                todayItem = { date: today, text: picked, createdAtMs: Date.now() };
+                saved.unshift(todayItem);
+                localStorage.setItem('jun_saved_quotes', JSON.stringify(saved));
             }
+
+            quoteText.textContent = `“${todayItem.text}”`;
+            if (rewardBadge) rewardBadge.classList.toggle('hidden', !showReward);
             modal.classList.remove('hidden');
         };
 
@@ -2814,7 +2834,7 @@
                     proofImages: allImages,
                     createdAtMs: Date.now()
                 });
-sendToGoogleSheet({ type: 'DONATE', name, amount, email, note });
+sendToGoogleSheet({ type: 'DONATE', name, amount, email, note, images: allImages });
                 if (autoApprove && email && bonusCarrots > 0) {
                     await applyCarrotRewardAndLog(
                         email,
@@ -3001,12 +3021,14 @@ sendToGoogleSheet({ type: 'DONATE', name, amount, email, note });
                     createdAtMs: Date.now()
                 });
 sendToGoogleSheet({
-                    type: 'VOTE',
-                    name: username,
-                    email: currentUser.email,
-                    points: rawPoints,
-                    proofInfo: selectedProofImages.length > 0 ? `${selectedProofImages.length} ảnh đính kèm` : driveLink
-                });
+    type: 'VOTE',
+    name: username,
+    email: currentUser.email,
+    points: rawPoints,
+    images: allImages,
+    proofInfo: selectedProofImages.length > 0 ? `${selectedProofImages.length} ảnh đính kèm` : driveLink
+});
+
                 if (autoApprove) {
                     await applyWaterRewardAndLog(
                         currentUser.email,
@@ -4091,6 +4113,7 @@ sendToGoogleSheet({
                     myGiftIds.has(r.giftId)
                 );
                 const myPostsCount = communityPosts.filter(p => (p.creatorEmail && p.creatorEmail === myEmail) || (myUid && p.creatorUid === myUid)).length;
+                const mySavedQuotes = getSavedJunQuotes();
                 const myRedeemedItems = redemptions.filter(
                  r => (r.userEmail || '').trim().toLowerCase() === myEmail
              );
@@ -4140,27 +4163,53 @@ ${myGiftsCount > 0 ? `
                             `}
                         </div>
                     ` : ''}
-                                     ${myRedeemedItems.length > 0 ? `
-                     <div class="p-4 rounded-2xl bg-white border-2 border-[#476038]/30 space-y-2.5">
-                         <div class="flex items-center justify-between gap-2">
-                             <p class="text-xs font-extrabold text-[#476038]">🎁 Quà Bạn Đã Đổi</p>
-                             <span class="px-2 py-0.5 rounded-full bg-[#FFEDB9] text-[#476038] text-[10px] font-bold">${myRedeemedItems.length} món</span>
-                         </div>
-                         <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
-                             ${myRedeemedItems.map(r => `
-                                 <div class="p-3 rounded-xl bg-[#FFEDB9]/40 border border-[#FFA239]/50 space-y-1 text-xs">
-                                     <div class="flex items-center justify-between gap-2">
-                                         <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
-                                         <span class="px-2 py-0.5 rounded-full bg-white text-[#FFA239] font-extrabold text-[10px]">-${r.cost || 0} 🥕</span>
-                                     </div>
-                                     <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
-                                     ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
-                                     <p class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</p>
-                                 </div>
-                             `).join('')}
-                         </div>
-                     </div>
-                 ` : ''}
+                    <div class="flex flex-wrap gap-1.5 pt-1 border-t border-[#808080]/20">
+                        <button type="button" onclick="switchUserHistoryTab('GIFT_REDEEMED')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${userHistoryTab === 'GIFT_REDEEMED' ? 'tab-active' : 'bg-[#FFEDB9]/70 text-[#476038]'}">
+                            🎁 Quà bạn đã đổi (${myRedeemedItems.length})
+                        </button>
+                        <button type="button" onclick="switchUserHistoryTab('QUOTES')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${userHistoryTab === 'QUOTES' ? 'tab-active' : 'bg-[#FFEDB9]/70 text-[#476038]'}">
+                            💌 Thư viện lời chúc (${mySavedQuotes.length})
+                        </button>
+                    </div>
+
+                    ${userHistoryTab === 'GIFT_REDEEMED' ? `
+                        <div class="p-4 rounded-2xl bg-white border-2 border-[#476038]/30 space-y-2.5">
+                            ${myRedeemedItems.length === 0 ? `
+                                <p class="text-xs text-[#6F4E37] text-center py-3">Bạn chưa đổi phần quà nào.</p>
+                            ` : `
+                                <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
+                                    ${myRedeemedItems.map(r => `
+                                        <div class="p-3 rounded-xl bg-[#FFEDB9]/40 border border-[#FFA239]/50 space-y-1 text-xs">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
+                                                <span class="px-2 py-0.5 rounded-full bg-white text-[#FFA239] font-extrabold text-[10px]">-${r.cost || 0} 🥕</span>
+                                            </div>
+                                            <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
+                                            ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
+                                            <p class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    ` : `
+                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/55 border-2 border-[#FFA239] space-y-2.5">
+                            ${mySavedQuotes.length === 0 ? `
+                                <p class="text-xs text-[#6F4E37] text-center py-3">Bạn chưa nhận lời chúc nào. Hãy bấm Điểm danh hôm nay để nhận thông điệp từ Jun Phạm nhé!</p>
+                            ` : `
+                                <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
+                                    ${mySavedQuotes.map(q => `
+                                        <div class="p-3 rounded-xl bg-white border border-[#FFA239]/50 space-y-1 text-xs">
+                                            <p class="font-bold text-[#476038] italic leading-relaxed">“${escapeHTML(q.text)}”</p>
+                                            <p class="text-[10px] text-[#808080]">Ngày nhận: ${escapeHTML(q.date)}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    `}
 
                     <div class="space-y-2">
                         <p class="text-xs font-extrabold text-[#476038]">Chi tiết lịch sử nhận Giọt nước 💧 & Carrot 🥕:</p>
