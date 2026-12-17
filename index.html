@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Thiết lập font chữ Quicksand và dải màu cam vàng đặc trưng của Carrot x Jun Phạm */
         body {
             font-family: 'Quicksand', sans-serif;
             background-color: #FFF0BE;
@@ -288,30 +289,34 @@
                             <span id="total-checkin-count" class="px-2.5 py-0.5 rounded-full bg-[#FFA239] text-white font-bold">0</span>
                         </p>
                     </div>
-                    <button onclick="handleCarrotCheckin()"
-                            class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-bold text-xs sm:text-[13px] shadow-md inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
-                        <span>💧 Điểm Danh Hôm Nay (+1 Giọt nước)</span>
-                    </button>
-                    <p class="text-[11px] font-semibold text-[#6F4E37] text-center mt-1.5">
-    Mỗi ngày điểm danh nhận ngay <strong class="text-[#476038]">+1 Giọt nước 💧</strong> và <strong class="text-[#476038]">1 lời chúc ngẫu nhiên từ Jun Phạm</strong>.
-</p>
+                    <div class="flex flex-col items-stretch sm:items-end shrink-0">
+                        <button onclick="handleCarrotCheckin()"
+                                class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-bold text-xs sm:text-[13px] shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <span>💧 Điểm Danh Hôm Nay (+1 Giọt nước)</span>
+                        </button>
+                        <p class="text-[11px] font-semibold text-[#6F4E37] text-center sm:text-right mt-1.5">
+                            Mỗi ngày điểm danh nhận ngay <strong class="text-[#476038]">+1 Giọt nước 💧</strong> và <strong class="text-[#476038]">1 lời chúc ngẫu nhiên từ Jun Phạm</strong>.
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Form gửi lời chúc -->
-                <form onsubmit="submitCheerMessage(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <input type="text" id="cheer-name" required maxlength="35" placeholder="Tên / Biệt danh của bạn..."
-                           class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#476038] font-semibold">
-                    <input type="text" id="cheer-message" required maxlength="140" placeholder="Viết lời chúc gửi Jun Phạm & các Carrot..."
-                           class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#476038] font-medium">
-                    <button type="submit"
-                            class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
-                        Gửi Lời Chúc
-                    </button>
-                </form>
-<p class="text-[11px] font-semibold text-[#6F4E37] mt-1.5">
-    Lời chúc sẽ hiển thị công khai sau khi Team Admin duyệt để giữ không gian cổ vũ tích cực cho Jun.
-</p>
-                
+                <div class="space-y-1.5">
+                    <form onsubmit="submitCheerMessage(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <input type="text" id="cheer-name" required maxlength="35" placeholder="Tên / Biệt danh của bạn..."
+                               class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#476038] font-semibold">
+                        <input type="text" id="cheer-message" required maxlength="140" placeholder="Viết lời chúc gửi Jun Phạm & các Carrot..."
+                               class="sm:col-span-7 px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs sm:text-sm text-[#476038] font-medium">
+                        <button type="submit"
+                                class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+                            Gửi Lời Chúc
+                        </button>
+                    </form>
+                    <p class="text-[11px] font-semibold text-[#6F4E37]">
+                        Lời chúc sẽ hiển thị công khai sau khi Team Admin duyệt để giữ không gian cổ vũ tích cực cho Jun.
+                    </p>
+                </div>
+
                 <!-- Admin chờ duyệt lời chúc (Có chọn nhiều duyệt/xóa cùng lúc) -->
                 <div id="pending-cheers-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -412,7 +417,7 @@
                             <strong class="text-[#476038]">Bảo mật thông tin:</strong> Số tiền ủng hộ, email và ảnh sao kê của bạn chỉ hiển thị cho Team Vote đối soát sổ quỹ, không công khai trên trang web. Nếu nhập đúng Email tài khoản web, bạn sẽ nhận <strong class="text-[#FFA239]">50.000đ = 1 🥕</strong> sau khi duyệt!
                         </p>
                         <p class="text-xs text-[#6F4E37] leading-relaxed">
-                            <strong class="text-[#476038]">Nội dung chuyển khoản:</strong> Hãy viết đúng nội dung chuyển khoản để được cộng Carrot nhé
+                            <strong class="text-[#476038]">Nội dung chuyển khoản:</strong> Hãy viết đúng nội dung chuyển khoản để được cộng Carrot nhé.
                         </p>
                     </div>
                 </div>
@@ -427,20 +432,16 @@
                         <p class="text-xs text-[#6F4E37] mt-0.5">Quy đổi <strong class="text-[#FFA239]">50.000đ = 1 🥕</strong> (nếu nhập Email) & hiển thị lên Bảng Tri Ân.</p>
                     </div>
 
-                    <!-- Ghi chú hạn gửi trong ngày trước 23h30 -->
-                    <div class="p-3 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] text-[11px] text-[#6F4E37] leading-relaxed flex items-start gap-2">
-                        <span class="text-sm shrink-0">⏰</span>
-                        <p><strong class="text-[#476038]">Lưu ý thời gian:</strong> Minh chứng donate và minh chứng vote <strong class="text-[#B91C1C]">chỉ áp dụng trong ngày</strong>, hãy gửi minh chứng <strong class="text-[#476038]">trước 23h30</strong> để team duyệt.</p>
+                    <!-- Hộp lưu ý khi gửi minh chứng Donate -->
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] space-y-1 text-[11px] text-[#6F4E37] leading-relaxed">
+                        <p class="font-extrabold text-[#476038]">📌 LƯU Ý KHI GỬI MINH CHỨNG DONATE:</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Minh chứng donate <strong class="text-[#476038]">chỉ áp dụng trong ngày</strong>, vui lòng gửi <strong class="text-[#476038]">trước 23h30</strong> để team kịp đối soát.</li>
+                            <li>Ảnh sao kê nên thấy rõ <strong class="text-[#476038]">số tiền</strong>, <strong class="text-[#476038]">ngày giờ chuyển khoản</strong> và <strong class="text-[#476038]">nội dung chuyển khoản</strong>.</li>
+                            <li>Nếu có nhiều ảnh nặng, bạn có thể chia thành 2 lần gửi để tải lên mượt hơn.</li>
+                        </ul>
                     </div>
-<div class="p-3.5 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] space-y-1 text-[11px] text-[#6F4E37] leading-relaxed">
-    <p class="font-extrabold text-[#476038]">📌 LƯU Ý KHI GỬI MINH CHỨNG DONATE:</p>
-    <ul class="list-disc pl-4 space-y-1">
-        <li>Minh chứng donate <strong class="text-[#476038]">chỉ áp dụng trong ngày</strong>, vui lòng gửi <strong class="text-[#476038]">trước 23h30</strong> để team kịp đối soát.</li>
-        <li>Ảnh sao kê nên thấy rõ <strong class="text-[#476038]">số tiền</strong>, <strong class="text-[#476038]">ngày giờ chuyển khoản</strong> và <strong class="text-[#476038]">nội dung chuyển khoản</strong>.</li>
-        <li>Nếu có nhiều ảnh nặng, bạn có thể chia thành 2 lần gửi để tải lên mượt hơn.</li>
-    </ul>
-</div>
-                    
+
                     <form onsubmit="submitDonationConfirm(event)" class="space-y-3 text-sm">
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
@@ -458,10 +459,15 @@
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Email nhận Carrot (Không bắt buộc - Bảo mật)</label>
                             <input type="email" id="donor-email" maxlength="80" placeholder="Nhập Email tài khoản web để nhận Carrot (bỏ trống nếu ủng hộ ẩn danh)..."
-       class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
-<p class="text-[11px] text-[#6F4E37] mt-1 leading-relaxed">
-    Nếu ủng hộ ẩn danh (không nhập Email), tên và lời nhắn vẫn được vinh danh trên <strong class="text-[#476038]">Bảng Tri Ân</strong> nhưng sẽ <strong class="text-[#B91C1C]">không cộng Carrot vào ví</strong> (hệ thống dùng Email để xác định ví).
-</p>
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
+                            <p class="text-[11px] text-[#6F4E37] mt-1 leading-relaxed">
+                                Nếu ủng hộ ẩn danh (không nhập Email), tên và lời nhắn vẫn được vinh danh trên <strong class="text-[#476038]">Bảng Tri Ân</strong> nhưng sẽ <strong class="text-[#B91C1C]">không cộng Carrot vào ví</strong> (hệ thống dùng Email để xác định ví).
+                            </p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai) *</label>
+                            <input type="text" id="donor-note" required maxlength="120" placeholder="Chúc anh Jun rinh cúp Mai Vàng rực rỡ!"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh sao kê / minh chứng chuyển khoản (Không giới hạn số lượng) *</label>
@@ -600,31 +606,35 @@
                         </div>
 
                         <!-- Mô tả bước tiếp theo & Nút Tưới Nước / Thu Hoạch -->
-<div class="p-4 rounded-2xl bg-[#FFEDB9]/75 border border-[#FFA239] space-y-3">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="space-y-0.5">
-            <p id="garden-next-step-title" class="text-xs sm:text-sm font-extrabold text-[#476038]">
-                Bước tiếp theo: Gieo hạt (Cần 6 Giọt nước 💧)
-            </p>
-            <p id="garden-next-step-desc" class="text-[11px] text-[#6F4E37]">
-                Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
-            </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward15()"
-                    class="px-4 py-3 rounded-2xl bg-[#476038] hover:bg-[#476038]/90 text-white font-extrabold text-xs shadow-md shrink-0 cursor-pointer transition">
-                ⚡ Tưới nhanh (-15 💧)
-            </button>
-            <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
-                    class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
-                💧 Tưới Nước (-6 💧)
-            </button>
-        </div>
-    </div>
-    <p class="text-[11px] text-[#6F4E37] pt-2 border-t border-[#FFA239]/40">
-        💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">6 → 3 → 3 → 3 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới nhanh (-15 💧)</strong> để tưới 1 lần cho cà rốt chín ngay!
-    </p>
-</div>
+                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/75 border border-[#FFA239] space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="space-y-0.5">
+                                    <p id="garden-next-step-title" class="text-xs sm:text-sm font-extrabold text-[#476038]">
+                                        Bước tiếp theo: Gieo hạt (Cần 6 Giọt nước 💧)
+                                    </p>
+                                    <p id="garden-next-step-desc" class="text-[11px] text-[#6F4E37]">
+                                        Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                    <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward15()"
+                                            class="px-4 py-3 rounded-2xl bg-[#476038] hover:bg-[#476038]/90 text-white font-extrabold text-xs shadow-md shrink-0 cursor-pointer transition">
+                                        ⚡ Tưới nhanh (-15 💧)
+                                    </button>
+                                    <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
+                                            class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
+                                        💧 Tưới Nước (-6 💧)
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-[#6F4E37] pt-2 border-t border-[#FFA239]/40">
+                                💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">6 → 3 → 3 → 3 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới nhanh (-15 💧)</strong> để tưới 1 lần cho cà rốt chín ngay!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- BẢNG NHIỆM VỤ HÀNG NGÀY (LÀM MỚI MỖI NGÀY) -->
             <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -663,14 +673,13 @@
                             </div>
                             <h4 class="text-sm font-extrabold text-[#476038] pt-1">2. Đăng bài khều vote / donate Mai Vàng cho Jun</h4>
                             <div class="p-3 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] text-xs text-[#6F4E37] leading-relaxed space-y-1">
-    <p>Bài đăng cần ở chế độ <strong class="text-[#476038]">Công khai</strong>, nội dung kêu gọi bình chọn hoặc donate <strong class="text-[#476038]">Giải Mai Vàng cho Jun Phạm</strong>:</p>
-    <ul class="list-disc pl-4 space-y-0.5">
-        <li>Đối với <strong class="text-[#476038]">Threads</strong>: Gắn chủ đề <strong class="text-[#FFA239]">Jun Phạm Mai Vàng 2026</strong>.</li>
-        <li>Đối với <strong class="text-[#476038]">Facebook hoặc Instagram</strong>: Gắn hashtag liên quan (VD: <strong>#JunPham</strong>, <strong>#MaiVang2026</strong>, <strong>#MaiVang32</strong>, <strong>#GiaiMaiVang</strong>).</li>
-    </ul>
-    <p class="text-[11px] pt-0.5">Ảnh chụp cần thấy rõ tên tài khoản, chủ đề/hashtag và nội dung bài viết. Mỗi bài duyệt nhận <strong class="text-[#476038]">+1 💧</strong> (tối đa 2 giọt/ngày).</p>
-</div>
-
+                                <p>Bài đăng cần ở chế độ <strong class="text-[#476038]">Công khai</strong>, nội dung kêu gọi bình chọn hoặc donate <strong class="text-[#476038]">Giải Mai Vàng cho Jun Phạm</strong>:</p>
+                                <ul class="list-disc pl-4 space-y-0.5">
+                                    <li>Đối với <strong class="text-[#476038]">Threads</strong>: Gắn chủ đề <strong class="text-[#FFA239]">Jun Phạm Mai Vàng 2026</strong>.</li>
+                                    <li>Đối với <strong class="text-[#476038]">Facebook hoặc Instagram</strong>: Gắn hashtag liên quan (VD: <strong>#JunPham</strong>, <strong>#MaiVang2026</strong>, <strong>#MaiVang32</strong>, <strong>#GiaiMaiVang</strong>).</li>
+                                </ul>
+                                <p class="text-[11px] pt-0.5">Ảnh chụp cần thấy rõ tên tài khoản, chủ đề/hashtag và nội dung bài viết. Mỗi bài duyệt nhận <strong class="text-[#476038]">+1 💧</strong> (tối đa 2 giọt/ngày).</p>
+                            </div>
                         </div>
                         <button id="quest-share-btn" type="button" onclick="openSocialQuestModal()"
                                 class="w-full py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shadow-sm cursor-pointer">
@@ -938,7 +947,7 @@
                 </span>
                 <span>Tiếp Tục Với Tài Khoản Google</span>
             </button>
-            
+
             <div class="relative flex items-center py-1">
                 <div class="flex-grow border-t border-[#808080]/30"></div>
                 <span class="shrink mx-3 text-[11px] font-bold text-[#6F4E37]">HOẶC DÙNG EMAIL & MẬT KHẨU RIÊNG</span>
@@ -1015,15 +1024,15 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1">Hình thức vận chuyển (Hiển thị công khai) *</label>
-<select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
-    <p class="text-[11px] text-[#6F4E37] mt-1">
-    Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp tại show/sự kiện của Jun</strong> hoặc <strong class="text-[#476038]">Nhận trực tiếp tại Traffee</strong>, vui lòng ghi rõ tên show/thời gian/địa điểm dự kiến ở ô <strong class="text-[#476038]">Ghi chú thêm</strong>.
-</p>
-    <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
-    <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
-    <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
-    <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
-</select>
+                    <select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
+                        <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
+                        <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
+                        <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
+                        <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
+                    </select>
+                    <p class="text-[11px] text-[#6F4E37] mt-1">
+                        Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp tại show/sự kiện của Jun</strong> hoặc <strong class="text-[#476038]">Nhận trực tiếp tại Traffee</strong>, vui lòng ghi rõ tên show/thời gian/địa điểm dự kiến ở ô <strong class="text-[#476038]">Ghi chú thêm</strong>.
+                    </p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1">Mô tả chi tiết phần quà *</label>
@@ -1084,23 +1093,23 @@
                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-    <label class="block text-xs font-bold text-[#476038] mb-1">Lựa chọn nhận hàng *</label>
-    <select id="redeem-delivery-method" onchange="toggleRedeemAddressField()"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
-        <p class="text-[11px] text-[#6F4E37] mt-1">
-    Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp</strong>, bạn không cần điền địa chỉ nhà — Team/CTV sẽ liên hệ qua SĐT/Zalo/FB bạn cung cấp để hẹn trao quà.
-</p>
-        <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
-        <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
-        <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
-        <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
-    </select>
-</div>
-<div id="redeem-address-group">
-    <label class="block text-xs font-bold text-[#476038] mb-1">Địa chỉ nhận hàng (bắt buộc nếu chọn ship) *</label>
-    <textarea id="redeem-receiver-address" rows="2" required maxlength="180" placeholder="Nhập địa chỉ giao quà chi tiết..."
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
-</div>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Lựa chọn nhận hàng *</label>
+                    <select id="redeem-delivery-method" onchange="toggleRedeemAddressField()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
+                        <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
+                        <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
+                        <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
+                        <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
+                    </select>
+                    <p class="text-[11px] text-[#6F4E37] mt-1">
+                        Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp</strong>, bạn không cần điền địa chỉ nhà — Team/CTV sẽ liên hệ qua SĐT/Zalo/FB bạn cung cấp để hẹn trao quà.
+                    </p>
+                </div>
+                <div id="redeem-address-group">
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Địa chỉ nhận hàng (bắt buộc nếu chọn ship) *</label>
+                    <textarea id="redeem-receiver-address" rows="2" required maxlength="180" placeholder="Nhập địa chỉ giao quà chi tiết..."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium"></textarea>
+                </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeRedeemModal()"
                             class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">
@@ -1126,8 +1135,8 @@
             </div>
 
             <p class="text-[11px] font-semibold text-[#6F4E37] bg-[#FFF0BE] border border-[#FFA239] rounded-xl px-3 py-2">
-    Bài đăng sẽ hiển thị công khai sau khi Team Admin duyệt. Người đăng có thể bấm <strong class="text-[#476038]">Chỉnh sửa</strong> trên bài của mình bất kỳ lúc nào (sau khi sửa sẽ cần Admin duyệt lại).
-</p>
+                Bài đăng sẽ hiển thị công khai sau khi Team Admin duyệt. Người đăng có thể bấm <strong class="text-[#476038]">Chỉnh sửa</strong> trên bài của mình bất kỳ lúc nào (sau khi sửa sẽ cần Admin duyệt lại).
+            </p>
 
             <form onsubmit="submitCommunityPost(event)" class="space-y-3 text-sm">
                 <input type="hidden" id="edit-post-id" value="">
@@ -1275,7 +1284,7 @@
             </form>
         </div>
     </div>
-    
+
     <!-- Modal Xem Chi Tiết Gian Hàng / Project / Giveaway (Dành cho mọi người dùng) -->
     <div id="item-detail-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeItemDetailModal()">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
@@ -1305,7 +1314,7 @@
         </div>
     </div>
 
-        <!-- Modal Thông Điệp Ngẫu Nhiên Của Jun Phạm Khi Điểm Danh -->
+    <!-- Modal Thông Điệp Ngẫu Nhiên Của Jun Phạm Khi Điểm Danh -->
     <div id="jun-quote-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeJunQuoteModal()">
         <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl text-center">
             <div class="w-14 h-14 mx-auto rounded-full carrot-btn-gradient flex items-center justify-center text-white text-2xl shadow-md">
@@ -1429,6 +1438,7 @@
         let selectedDonorImages = [];
         let adminHistoryTab = 'DONATE';
         let userHistoryTab = 'GIFT_REDEEMED'; // 'GIFT_REDEEMED' | 'QUOTES'
+
         window.switchUserHistoryTab = function (tabKey) {
             userHistoryTab = tabKey;
             renderActivityHistoryModalContent();
@@ -2328,7 +2338,7 @@
         window.closeAuthModal = function () {
             document.getElementById('auth-modal')?.classList.add('hidden');
         };
-        
+
         window._emailAuthMode = 'login';
         window.handleEmailPasswordAuth = async function (e) {
             e.preventDefault();
@@ -2559,13 +2569,14 @@
                 renderGiftGallery();
                 updateAuthUI();
             }, handleFirestorePermissionError);
+
             onSnapshot(publicCol('redemptions'), (snap) => {
-    redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-    if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-        renderActivityHistoryModalContent();
-    }
-}, handleFirestorePermissionError);
+                redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+                    renderActivityHistoryModalContent();
+                }
+            }, handleFirestorePermissionError);
 
             onSnapshot(publicCol('posts'), (snap) => {
                 communityPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -2632,7 +2643,6 @@
         // =========================================================================
         // 5. MỤC 1: CHECK-IN (+1 GIỌT NƯỚC) & LỜI CHÚC (CẦN ADMIN DUYỆT)
         // =========================================================================
-         // Danh sách thông điệp của Jun Phạm (bạn có thể thoải mái thêm/sửa các câu bên trong dấu "")
         const JUN_DAILY_QUOTES = [
             "Cứ tàn tàn thong dong làm mỗi ngày đến suốt cuộc đời là giỏi rồi.",
             "Khoảnh khắc đẹp thường rất chớp nhoáng, chỉ khi chúng ta tận hưởng nó bằng tất cả các giác quan thì ta sẽ chẳng bao giờ hối tiếc cả.",
@@ -2670,7 +2680,7 @@
             "Hãy thử một ngày cho phép mình bé lại và làm những việc ngốc nghếch, thậm chí là hết lòng với một nỗi buồn mà chúng ta đã tự ôm ấp nó quá lâu để rồi chai sạn lúc nào không hay."
         ];
 
-                function getSavedJunQuotes() {
+        function getSavedJunQuotes() {
             try {
                 return JSON.parse(localStorage.getItem('jun_saved_quotes') || '[]');
             } catch (e) {
@@ -2855,6 +2865,18 @@
         // =========================================================================
         // 6. MỤC 2: THU HOẠCH CARROT (DONATE 50.000đ = 1 CARROT & NHIỀU ẢNH)
         // =========================================================================
+        const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwJARNDzb6QlEDrxKJCxLbmw2_VERrz-qs5RD6ILx6gfLdq5LdqbZJawD5JGr075WXw/exec';
+
+        function sendToGoogleSheet(payload) {
+            if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
+            fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            }).catch(err => console.warn('Google Sheet sync skipped:', err));
+        }
+
         window.submitDonationConfirm = async function (e) {
             e.preventDefault();
             const name = document.getElementById('donor-name').value.trim();
@@ -2895,7 +2917,9 @@
                     proofImages: allImages,
                     createdAtMs: Date.now()
                 });
-sendToGoogleSheet({ type: 'DONATE', name, amount, email, note, images: allImages });
+
+                sendToGoogleSheet({ type: 'DONATE', name, amount, email, note, images: allImages });
+
                 if (autoApprove && email && bonusCarrots > 0) {
                     await applyCarrotRewardAndLog(
                         email,
@@ -3081,14 +3105,15 @@ sendToGoogleSheet({ type: 'DONATE', name, amount, email, note, images: allImages
                     status: autoApprove ? 'APPROVED' : 'PENDING',
                     createdAtMs: Date.now()
                 });
-sendToGoogleSheet({
-    type: 'VOTE',
-    name: username,
-    email: currentUser.email,
-    points: rawPoints,
-    images: allImages,
-    proofInfo: selectedProofImages.length > 0 ? `${selectedProofImages.length} ảnh đính kèm` : driveLink
-});
+
+                sendToGoogleSheet({
+                    type: 'VOTE',
+                    name: username,
+                    email: currentUser.email,
+                    points: rawPoints,
+                    images: allImages,
+                    proofInfo: selectedProofImages.length > 0 ? `${selectedProofImages.length} ảnh đính kèm` : driveLink
+                });
 
                 if (autoApprove) {
                     await applyWaterRewardAndLog(
@@ -3444,16 +3469,16 @@ sendToGoogleSheet({
         };
 
         window.toggleRedeemAddressField = function () {
-    const method = document.getElementById('redeem-delivery-method')?.value || '';
-    const addressGroup = document.getElementById('redeem-address-group');
-    const addressInput = document.getElementById('redeem-receiver-address');
-    const isDirectPickup = method.includes('Nhận trực tiếp');
-    if (addressGroup) addressGroup.classList.toggle('hidden', isDirectPickup);
-    if (addressInput) {
-        addressInput.required = !isDirectPickup;
-        if (isDirectPickup) addressInput.value = '';
-    }
-};
+            const method = document.getElementById('redeem-delivery-method')?.value || '';
+            const addressGroup = document.getElementById('redeem-address-group');
+            const addressInput = document.getElementById('redeem-receiver-address');
+            const isDirectPickup = method.includes('Nhận trực tiếp');
+            if (addressGroup) addressGroup.classList.toggle('hidden', isDirectPickup);
+            if (addressInput) {
+                addressInput.required = !isDirectPickup;
+                if (isDirectPickup) addressInput.value = '';
+            }
+        };
 
         window.openRedeemModal = function (giftId) {
             if (!isGoogleAccountLoggedIn()) {
@@ -3480,23 +3505,13 @@ sendToGoogleSheet({
                 `;
             }
             document.getElementById('redeem-modal')?.classList.remove('hidden');
+            toggleRedeemAddressField();
         };
 
         window.closeRedeemModal = function () {
             document.getElementById('redeem-modal')?.classList.add('hidden');
             selectedGiftForRedeem = null;
         };
-        const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwJARNDzb6QlEDrxKJCxLbmw2_VERrz-qs5RD6ILx6gfLdq5LdqbZJawD5JGr075WXw/exec';
-
-        function sendToGoogleSheet(payload) {
-            if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
-            fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            }).catch(err => console.warn('Google Sheet sync skipped:', err));
-        }
 
         window.confirmRedeemGift = async function (e) {
             e.preventDefault();
@@ -3504,8 +3519,11 @@ sendToGoogleSheet({
 
             const receiverName = document.getElementById('redeem-receiver-name').value.trim();
             const receiverContact = document.getElementById('redeem-receiver-contact').value.trim();
-            const receiverAddress = document.getElementById('redeem-receiver-address').value.trim();
-            if (!receiverName || !receiverContact || !receiverAddress) return;
+            const deliveryMethod = document.getElementById('redeem-delivery-method')?.value || 'Người nhận trả ship';
+            const isDirectPickup = deliveryMethod.includes('Nhận trực tiếp');
+            const receiverAddress = isDirectPickup ? '' : document.getElementById('redeem-receiver-address').value.trim();
+
+            if (!receiverName || !receiverContact || (!isDirectPickup && !receiverAddress)) return;
 
             const cost = Number(selectedGiftForRedeem.cost || 0);
             if (userCarrotBalance < cost) {
@@ -3517,23 +3535,28 @@ sendToGoogleSheet({
                 await addDoc(publicCol('redemptions'), {
                     giftId: selectedGiftForRedeem.id,
                     giftTitle: selectedGiftForRedeem.title,
+                    giftCreatorEmail: (selectedGiftForRedeem.creatorEmail || '').trim().toLowerCase(),
+                    giftCreatorUid: selectedGiftForRedeem.creatorUid || '',
                     cost,
-                    userEmail: currentUser.email,
+                    userEmail: currentUser.email.trim().toLowerCase(),
                     receiverName,
                     receiverContact,
+                    deliveryMethod,
                     receiverAddress,
                     createdAtMs: Date.now()
                 });
-sendToGoogleSheet({
+
+                sendToGoogleSheet({
                     type: 'REDEEM',
                     userEmail: currentUser.email,
                     giftTitle: selectedGiftForRedeem.title,
                     cost,
                     receiverName,
                     receiverContact,
-                    deliveryMethod: document.getElementById('redeem-delivery-method')?.value || 'Ship',
+                    deliveryMethod,
                     receiverAddress
                 });
+
                 await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gifts', selectedGiftForRedeem.id), {
                     stock: increment(-1)
                 });
@@ -3841,7 +3864,7 @@ sendToGoogleSheet({
             if (!grid) return;
 
             const admin = isTeamAdmin();
-            let approved = communityPosts.filter(p => p.status === 'APPROVED');
+            const approved = communityPosts.filter(p => p.status === 'APPROVED');
             const pending = communityPosts.filter(p => p.status !== 'APPROVED');
             const myPending = !admin && firebaseUser
                 ? pending.filter(p => p.creatorUid && p.creatorUid === firebaseUser.uid)
@@ -4060,180 +4083,241 @@ sendToGoogleSheet({
                 titleEl.textContent = '🛡️ Lịch Sử Hoạt Động Đã Duyệt (Admin)';
                 const approvedDonors = donors.filter(d => d.status === 'APPROVED');
                 const approvedProofs = voteProofs.filter(p => p.status === 'APPROVED');
+                const approvedQuests = socialQuests.filter(q => q.status === 'APPROVED');
                 const approvedGifts = giftItems.filter(g => g.status === 'APPROVED');
                 const approvedPosts = communityPosts.filter(p => p.status === 'APPROVED');
+                const approvedCheers = cheers.filter(c => c.status === 'APPROVED');
 
                 const tabs = [
-                    { key: 'DONATE', label: `🥕 Donate (${approvedDonors.length})` },
-                    { key: 'VOTE', label: `💧 Vote (${approvedProofs.length})` },
-                    { key: 'GIFT', label: `🎁 Gian hàng (${approvedGifts.length})` },
-                    { key: 'REDEMPTION', label: `📦 Đơn đổi quà (${redemptions.length})` },
-                    { key: 'POST', label: `📢 PJ / GA (${approvedPosts.length})` }
+                    { key: 'DONATE', label: '🥕 Donate (' + approvedDonors.length + ')' },
+                    { key: 'PROOF', label: '💧 Vote (' + approvedProofs.length + ')' },
+                    { key: 'QUEST', label: '📢 Nhiệm vụ (' + approvedQuests.length + ')' },
+                    { key: 'REDEMPTION', label: '📦 Đơn đổi quà (' + redemptions.length + ')' },
+                    { key: 'GIFT', label: '🎁 Gian hàng (' + approvedGifts.length + ')' },
+                    { key: 'POST', label: '✨ Bảng tin (' + approvedPosts.length + ')' },
+                    { key: 'CHEER', label: '🧡 Lời chúc (' + approvedCheers.length + ')' }
                 ];
 
-                let listHtml = '';
+                let listHTML = '';
                 if (adminHistoryTab === 'DONATE') {
-                    listHtml = approvedDonors.length === 0
-                        ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có minh chứng donate nào đã duyệt.</p>`
+                    listHTML = approvedDonors.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có lượt Donate nào được duyệt.</p>`
                         : approvedDonors.map(d => {
                             const audit = donationAuditLogs.find(a => a.donorDocId === d.id) || {};
-                            const addedCarrots = audit.approvedCarrots ?? Math.floor(Math.max(0, Number(audit.amount || 0)) / 50000);
+                            const currentCarrots = audit.approvedCarrots !== undefined
+                                ? Number(audit.approvedCarrots)
+                                : Math.floor(Math.max(0, Number(audit.amount || 0)) / 50000);
                             return `
-                                <div onclick="openAdminReviewModal('DONOR', '${d.id}', true)" class="p-3 rounded-2xl bg-white hover:bg-[#FFEDB9]/70 border border-[#FFA239]/55 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                                    <div>
-                                        <p class="font-extrabold text-[#476038]">🥕 ${escapeHTML(d.name)} <span class="text-[#FFA239] ml-1">(${Number(audit.amount || 0).toLocaleString('vi-VN')}đ)</span></p>
-                                        <p class="text-[11px] text-[#6F4E37]">Email: ${escapeHTML(audit.email || 'Ẩn danh')} • Cộng: <strong>+${addedCarrots} 🥕</strong></p>
-                                        <p class="text-[10px] text-[#808080]">${formatDateTimeVN(d.approvedAtMs || d.createdAtMs)}</p>
+                                <div class="p-3.5 rounded-2xl bg-white border border-[#FFA239]/50 space-y-2 text-xs">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <p class="font-extrabold text-[#476038]">🥕 ${escapeHTML(d.name)}</p>
+                                            <p class="text-[11px] text-[#6F4E37]">“${escapeHTML(d.note)}”</p>
+                                        </div>
+                                        <span class="text-[10px] text-[#808080]">${formatDateTimeVN(d.createdAtMs)}</span>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] text-[#476038] font-bold shrink-0">Xem chi tiết →</span>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#808080]/15">
+                                        <span class="text-[11px] text-[#6F4E37]">Email: <strong>${escapeHTML(audit.email || 'Ẩn danh')}</strong> • Số tiền: <strong>${Number(audit.amount || 0).toLocaleString('vi-VN')}đ</strong></span>
+                                        <div class="flex items-center gap-1.5">
+                                            <label class="text-[11px] font-bold text-[#476038]">Carrot cộng:</label>
+                                            <input type="number" id="edit-approved-carrot-${d.id}" min="0" value="${currentCarrots}"
+                                                   class="w-16 px-2 py-1 rounded-lg bg-[#FFEDB9] border border-[#FFA239] text-xs font-extrabold text-[#476038] text-center">
+                                            <button type="button" onclick="updateApprovedDonorCarrots('${d.id}', document.getElementById('edit-approved-carrot-${d.id}').value)"
+                                                    class="px-2.5 py-1 rounded-lg bg-[#476038] hover:bg-[#476038]/90 text-white text-[11px] font-bold cursor-pointer">
+                                                Lưu
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             `;
                         }).join('');
-                } else if (adminHistoryTab === 'VOTE') {
-                    listHtml = approvedProofs.length === 0
-                        ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có minh chứng vote nào đã duyệt.</p>`
+                } else if (adminHistoryTab === 'PROOF') {
+                    listHTML = approvedProofs.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có phiếu Vote nào được duyệt.</p>`
                         : approvedProofs.map(p => {
-                            const waterVal = Number(p.waterEarned || p.rawPoints || 0);
+                            const waterVal = Number(p.waterEarned || p.rawPoints || (Number(p.points || 0) * 3) || 0);
                             return `
-                                <div onclick="openAdminReviewModal('PROOF', '${p.id}', true)" class="p-3 rounded-2xl bg-white hover:bg-[#FFEDB9]/70 border border-[#FFA239]/55 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                                    <div>
-                                        <p class="font-extrabold text-[#476038]">💧 ${escapeHTML(p.username)} <span class="text-[#38BDF8] ml-1">(+${waterVal} 💧)</span></p>
-                                        <p class="text-[11px] text-[#6F4E37]">Email: ${escapeHTML(p.userEmail || 'Không có')}</p>
-                                        <p class="text-[10px] text-[#808080]">${formatDateTimeVN(p.approvedAtMs || p.createdAtMs)}</p>
+                                <div class="p-3.5 rounded-2xl bg-white border border-[#FFA239]/50 space-y-2 text-xs">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <p class="font-extrabold text-[#476038]">💧 ${escapeHTML(p.username)} <span class="text-[11px] font-normal text-[#6F4E37]">(${escapeHTML(p.userEmail || '')})</span></p>
+                                            <p class="text-[11px] text-[#6F4E37]">Điểm khai báo: <strong>${p.rawPoints || (Number(p.points || 0) * 3) || 0}</strong></p>
+                                        </div>
+                                        <span class="text-[10px] text-[#808080]">${formatDateTimeVN(p.createdAtMs)}</span>
                                     </div>
-                                    <span class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] text-[#476038] font-bold shrink-0">Xem chi tiết →</span>
+                                    <div class="flex flex-wrap items-center justify-end gap-1.5 pt-1.5 border-t border-[#808080]/15">
+                                        <label class="text-[11px] font-bold text-[#476038]">Giọt nước đã duyệt:</label>
+                                        <input type="number" id="edit-approved-water-${p.id}" min="0" value="${waterVal}"
+                                               class="w-20 px-2 py-1 rounded-lg bg-[#E0F2FE] border border-[#38BDF8] text-xs font-extrabold text-[#476038] text-center">
+                                        <button type="button" onclick="updateApprovedVoteProofWater('${p.id}', document.getElementById('edit-approved-water-${p.id}').value)"
+                                                class="px-2.5 py-1 rounded-lg bg-[#476038] hover:bg-[#476038]/90 text-white text-[11px] font-bold cursor-pointer">
+                                            Lưu
+                                        </button>
+                                    </div>
                                 </div>
                             `;
                         }).join('');
-                } else if (adminHistoryTab === 'GIFT') {
-                    listHtml = approvedGifts.length === 0
-                        ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có bài đóng góp gian hàng nào đã duyệt.</p>`
-                        : approvedGifts.map(g => `
-                            <div onclick="openItemDetailModal('GIFT', '${g.id}')" class="p-3 rounded-2xl bg-white hover:bg-[#FFEDB9]/70 border border-[#FFA239]/55 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                } else if (adminHistoryTab === 'QUEST') {
+                    listHTML = approvedQuests.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có nhiệm vụ đăng bài nào được duyệt.</p>`
+                        : approvedQuests.map(q => `
+                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 flex items-center justify-between gap-2 text-xs">
                                 <div>
-                                    <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(g.title)} <span class="text-[#FFA239]">(${g.cost} 🥕 • ${g.stock} suất)</span></p>
-                                    <p class="text-[11px] text-[#6F4E37]">Đóng góp bởi: ${escapeHTML(g.donorName || 'Carrot')}</p>
+                                    <p class="font-extrabold text-[#476038]">📢 ${escapeHTML(q.displayName)} <span class="text-[#38BDF8]">(+${q.approvedWater || 1} 💧)</span></p>
+                                    <p class="text-[11px] text-[#6F4E37]">${escapeHTML(q.linkOrNote || '')} • ${escapeHTML(q.email || '')}</p>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] text-[#476038] font-bold shrink-0">Xem bài →</span>
+                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(q.createdAtMs)}</span>
                             </div>
                         `).join('');
                 } else if (adminHistoryTab === 'REDEMPTION') {
-                    listHtml = redemptions.length === 0
-                        ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có đơn đổi quà nào.</p>`
+                    listHTML = redemptions.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có đơn đổi quà nào.</p>`
                         : redemptions.map(r => `
-                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55 space-y-1 text-xs">
-                                <div class="flex items-center justify-between gap-2">
-                                    <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
-                                    <span class="px-2 py-0.5 rounded-full bg-[#FFEDB9] text-[#FFA239] font-extrabold text-[11px]">${r.cost || 0} 🥕</span>
+                            <div class="p-3.5 rounded-2xl bg-white border border-[#FFA239]/50 space-y-1 text-xs">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')} <span class="text-[#FFA239]">(-${r.cost || 0} 🥕)</span></p>
+                                    <span class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</span>
                                 </div>
-                                <p class="text-[#6F4E37]"><strong>Người nhận:</strong> ${escapeHTML(r.receiverName || '')}</p>
-                                <p class="text-[#6F4E37]"><strong>Liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
-                                <p class="text-[#6F4E37]"><strong>Lựa chọn nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
-                                ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
-                                <p class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</p>
+                                <p class="text-[#6F4E37]"><strong>Người đổi:</strong> ${escapeHTML(r.userEmail || '')}</p>
+                                <p class="text-[#6F4E37]"><strong>Người nhận:</strong> ${escapeHTML(r.receiverName || '')} • <strong>Liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
+                                <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> <span class="font-bold text-[#476038]">${escapeHTML(r.deliveryMethod || 'Ship')}</span>${r.receiverAddress ? ` • <strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}` : ''}</p>
+                            </div>
+                        `).join('');
+                } else if (adminHistoryTab === 'GIFT') {
+                    listHTML = approvedGifts.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có phần quà nào được duyệt.</p>`
+                        : approvedGifts.map(g => `
+                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 flex items-center justify-between gap-2 text-xs">
+                                <div>
+                                    <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(g.title)} (${g.cost} 🥕 • Còn ${g.stock} suất)</p>
+                                    <p class="text-[11px] text-[#6F4E37]">${escapeHTML(g.shipping || '')} • Đóng góp: ${escapeHTML(g.donorName || '')}</p>
+                                </div>
+                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(g.createdAtMs)}</span>
                             </div>
                         `).join('');
                 } else if (adminHistoryTab === 'POST') {
-                    listHtml = approvedPosts.length === 0
-                        ? `<p class="text-center py-6 text-xs text-[#808080]">Chưa có bài đăng PJ / GA nào đã duyệt.</p>`
+                    listHTML = approvedPosts.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có bài đăng nào được duyệt.</p>`
                         : approvedPosts.map(p => `
-                            <div onclick="openItemDetailModal('POST', '${p.id}')" class="p-3 rounded-2xl bg-white hover:bg-[#FFEDB9]/70 border border-[#FFA239]/55 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 flex items-center justify-between gap-2 text-xs">
                                 <div>
-                                    <p class="font-extrabold text-[#476038]">📢 ${escapeHTML(p.title)}</p>
+                                    <p class="font-extrabold text-[#476038]">✨ ${escapeHTML(p.title)}</p>
                                     <p class="text-[11px] text-[#6F4E37]">Tổ chức: ${escapeHTML(p.author)} • ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] text-[#476038] font-bold shrink-0">Xem bài →</span>
+                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(p.createdAtMs)}</span>
+                            </div>
+                        `).join('');
+                } else {
+                    listHTML = approvedCheers.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có lời chúc nào được duyệt.</p>`
+                        : approvedCheers.map(c => `
+                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 flex items-center justify-between gap-2 text-xs">
+                                <div>
+                                    <p class="font-extrabold text-[#476038]">🧡 ${escapeHTML(c.name)}</p>
+                                    <p class="text-[11px] text-[#6F4E37]">“${escapeHTML(c.message)}”</p>
+                                </div>
+                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(c.createdAtMs)}</span>
                             </div>
                         `).join('');
                 }
 
                 bodyEl.innerHTML = `
-                    <div class="flex flex-wrap gap-1.5 pb-2 border-b border-[#808080]/20">
+                    <div class="flex flex-wrap gap-1.5">
                         ${tabs.map(t => `
                             <button type="button" onclick="switchAdminHistoryTab('${t.key}')"
-                                    class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${adminHistoryTab === t.key ? 'tab-active' : 'bg-[#FFEDB9]/70 text-[#476038]'}">
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${adminHistoryTab === t.key ? 'tab-active' : 'bg-[#FFEDB9] text-[#476038]'}">
                                 ${t.label}
                             </button>
                         `).join('')}
                     </div>
-                    <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">${listHtml}</div>
+                    <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">${listHTML}</div>
                 `;
             } else {
-                // Lịch sử hoạt động dành cho Người dùng
-                titleEl.textContent = `📜 Lịch Sử Hoạt Động Của ${currentUser.name}`;
-                const myEmail = currentUser.email.trim().toLowerCase();
-                const myUid = firebaseUser ? firebaseUser.uid : '';
+                titleEl.textContent = '📜 Lịch Sử Hoạt Động Của Bạn';
+                const myEmail = (currentUser.email || '').trim().toLowerCase();
+                const myLogs = activityLogs.filter(l => (l.userEmail || '').trim().toLowerCase() === myEmail);
 
-                const myLogs = activityLogs.filter(l => (l.userEmail || '').toLowerCase() === myEmail);
-                const myGifts = giftItems.filter(g => (g.creatorEmail && g.creatorEmail === myEmail) || (myUid && g.creatorUid === myUid));
-                const myGiftsCount = myGifts.length;
-                const myGiftIds = new Set(myGifts.map(g => g.id));
-                const myCTVRedemptions = redemptions.filter(r =>
-                    (r.giftCreatorEmail && r.giftCreatorEmail === myEmail) ||
-                    (myUid && r.giftCreatorUid === myUid) ||
-                    myGiftIds.has(r.giftId)
+                const totalWaterEarned = myLogs
+                    .filter(l => l.currencyType === 'WATER' && Number(l.amount || 0) > 0)
+                    .reduce((sum, l) => sum + Number(l.amount || 0), 0);
+
+                const totalCarrotsEarned = myLogs
+                    .filter(l => l.currencyType === 'CARROT' && Number(l.amount || 0) > 0)
+                    .reduce((sum, l) => sum + Number(l.amount || 0), 0);
+
+                const myPostsCount = communityPosts.filter(
+                    p => (p.creatorEmail && p.creatorEmail === myEmail) || (firebaseUser && p.creatorUid && p.creatorUid === firebaseUser.uid)
+                ).length;
+
+                const myGifts = giftItems.filter(
+                    g => (g.creatorEmail && g.creatorEmail === myEmail) || (firebaseUser && g.creatorUid && g.creatorUid === firebaseUser.uid)
                 );
-                const myPostsCount = communityPosts.filter(p => (p.creatorEmail && p.creatorEmail === myEmail) || (myUid && p.creatorUid === myUid)).length;
-                const mySavedQuotes = getSavedJunQuotes();
+
                 const myRedeemedItems = redemptions.filter(
-                 r => (r.userEmail || '').trim().toLowerCase() === myEmail
-             );
-                const totalWaterEarned = myLogs.filter(l => l.currencyType === 'WATER' && l.amount > 0).reduce((s, l) => s + Number(l.amount || 0), 0);
-                const totalCarrotEarned = myLogs.filter(l => l.currencyType === 'CARROT' && l.amount > 0).reduce((s, l) => s + Number(l.amount || 0), 0);
+                    r => (r.userEmail || '').trim().toLowerCase() === myEmail
+                );
+
+                const mySavedQuotes = getSavedJunQuotes();
+
+                const myGiftIds = new Set(myGifts.map(g => g.id));
+                const myGiftRedemptions = redemptions.filter(r =>
+                    myGiftIds.has(r.giftId) ||
+                    (r.giftCreatorEmail && r.giftCreatorEmail === myEmail) ||
+                    (firebaseUser && r.giftCreatorUid && r.giftCreatorUid === firebaseUser.uid)
+                );
 
                 bodyEl.innerHTML = `
                     <div class="p-3.5 rounded-2xl bg-[#FFF0BE]/70 border border-[#FFA239] space-y-1 text-[11px] text-[#6F4E37] leading-relaxed">
-    <p class="font-extrabold text-[#476038]">📖 Hướng dẫn nhanh Lịch sử hoạt động:</p>
-    <ul class="list-disc pl-4 space-y-0.5">
-        <li><strong class="text-[#476038]">Tổng quan ví:</strong> Xem tổng số <strong>Giọt nước 💧</strong>, <strong>Carrot 🥕</strong>, bài <strong>PJ/GA</strong> và số quà <strong>Gian hàng</strong> bạn đã đóng góp.</li>
-        <li><strong class="text-[#476038]">Tab 🎁 Quà bạn đã đổi:</strong> Theo dõi lại toàn bộ phần quà bạn đã đổi, hình thức nhận và địa chỉ giao hàng.</li>
-        <li><strong class="text-[#476038]">Tab 💌 Thư viện lời chúc:</strong> Xem lại những lời chúc từ Jun Phạm đã nhận khi điểm danh <em>(lưu trên trình duyệt hiện tại)</em>.</li>
-        <li><strong class="text-[#476038]">Dành cho CTV:</strong> Nếu có đóng góp quà vào Gian hàng, bạn sẽ tự động được gắn huy hiệu <strong>CTV</strong> (trừ Admin) và xem được danh sách người đã đổi quà ngay tại đây.</li>
-    </ul>
-</div>
+                        <p class="font-extrabold text-[#476038]">📖 Hướng dẫn nhanh Lịch sử hoạt động:</p>
+                        <ul class="list-disc pl-4 space-y-0.5">
+                            <li><strong class="text-[#476038]">Tổng quan ví:</strong> Xem tổng số <strong>Giọt nước 💧</strong>, <strong>Carrot 🥕</strong>, bài <strong>PJ/GA</strong> và số quà <strong>Gian hàng</strong> bạn đã đóng góp.</li>
+                            <li><strong class="text-[#476038]">Tab 🎁 Quà bạn đã đổi:</strong> Theo dõi lại toàn bộ phần quà bạn đã đổi, hình thức nhận và địa chỉ giao hàng.</li>
+                            <li><strong class="text-[#476038]">Tab 💌 Thư viện lời chúc:</strong> Xem lại những lời chúc từ Jun Phạm đã nhận khi điểm danh <em>(lưu trên trình duyệt hiện tại)</em>.</li>
+                            <li><strong class="text-[#476038]">Dành cho CTV:</strong> Nếu có đóng góp quà vào Gian hàng, bạn sẽ tự động được gắn huy hiệu <strong>CTV</strong> (trừ Admin) và xem được danh sách người đã đổi quà ngay tại đây.</li>
+                        </ul>
+                    </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-                        <div class="p-3 rounded-2xl bg-[#E0F2FE]/65 border border-[#38BDF8]">
-                            <p class="text-[11px] font-bold text-[#6F4E37]">Nước đã tích</p>
-                            <p class="text-base font-extrabold text-[#476038] mt-0.5">+${totalWaterEarned} 💧</p>
+                        <div class="p-3 rounded-2xl bg-[#E0F2FE] border border-[#38BDF8]">
+                            <p class="text-[10px] font-bold text-[#6F4E37]">💧 Giọt nước đã tích</p>
+                            <p class="text-base font-extrabold text-[#476038]">${totalWaterEarned} 💧</p>
                         </div>
                         <div class="p-3 rounded-2xl bg-[#FFEDB9] border border-[#FFA239]">
-                            <p class="text-[11px] font-bold text-[#6F4E37]">Carrot đã tích lũy</p>
-                            <p class="text-base font-extrabold text-[#476038] mt-0.5">+${totalCarrotEarned} 🥕</p>
+                            <p class="text-[10px] font-bold text-[#6F4E37]">🥕 Carrot đã tích lũy</p>
+                            <p class="text-base font-extrabold text-[#FFA239]">${totalCarrotsEarned} 🥕</p>
                         </div>
-                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55">
-                            <p class="text-[11px] font-bold text-[#6F4E37]">Đóng góp PJ / GA</p>
-                            <p class="text-base font-extrabold text-[#476038] mt-0.5">${myPostsCount} bài</p>
+                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50">
+                            <p class="text-[10px] font-bold text-[#6F4E37]">📢 Bài PJ / GA đã đăng</p>
+                            <p class="text-base font-extrabold text-[#476038]">${myPostsCount}</p>
                         </div>
-                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55">
-                            <p class="text-[11px] font-bold text-[#6F4E37]">Đóng góp Gian hàng</p>
-                            <p class="text-base font-extrabold text-[#476038] mt-0.5">${myGiftsCount} quà</p>
+                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50">
+                            <p class="text-[10px] font-bold text-[#6F4E37]">🎁 Quà đã đóng góp</p>
+                            <p class="text-base font-extrabold text-[#476038]">${myGifts.length}</p>
                         </div>
                     </div>
 
-${myGiftsCount > 0 ? `
-                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/65 border-2 border-[#FFA239] space-y-2.5">
+                    ${myGifts.length > 0 ? `
+                        <div class="p-4 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA239] space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
                                 <p class="text-xs font-extrabold text-[#476038]">📦 Danh Sách Người Đã Đổi Quà Của Bạn (CTV)</p>
-                                <span class="px-2 py-0.5 rounded-full bg-[#476038] text-white text-[10px] font-bold">${myCTVRedemptions.length} lượt</span>
+                                <span class="px-2 py-0.5 rounded-full bg-[#476038] text-white text-[10px] font-bold">${myGiftRedemptions.length} lượt đổi</span>
                             </div>
-                            ${myCTVRedemptions.length === 0 ? `
-                                <p class="text-xs text-[#6F4E37]">Chưa có bạn nào đổi phần quà do bạn đóng góp.</p>
+                            ${myGiftRedemptions.length === 0 ? `
+                                <p class="text-xs text-[#6F4E37]">Chưa có người dùng nào đổi quà do bạn đóng góp.</p>
                             ` : `
-                                <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
-                                    ${myCTVRedemptions.map(r => `
-                                        <div class="p-3 rounded-xl bg-white border border-[#FFA239]/55 space-y-1 text-xs">
+                                <div class="space-y-2 max-h-[30vh] overflow-y-auto pr-1">
+                                    ${myGiftRedemptions.map(r => `
+                                        <div class="p-3 rounded-xl bg-white border border-[#FFA239]/45 space-y-1 text-xs">
                                             <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
-                                            <p class="text-[#6F4E37]"><strong>Họ tên người nhận:</strong> ${escapeHTML(r.receiverName || '')}</p>
-                                            <p class="text-[#6F4E37]"><strong>Thông tin liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
-                                            <p class="text-[#6F4E37]"><strong>Lựa chọn nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
-                                            ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
+                                            <p class="text-[#6F4E37]"><strong>Người nhận:</strong> ${escapeHTML(r.receiverName || '')} • <strong>Liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
+                                            <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> <span class="font-bold text-[#476038]">${escapeHTML(r.deliveryMethod || 'Ship')}</span>${r.receiverAddress ? ` • <strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}` : ''}</p>
                                         </div>
                                     `).join('')}
                                 </div>
                             `}
                         </div>
                     ` : ''}
+
                     <div class="flex flex-wrap gap-1.5 pt-1 border-t border-[#808080]/20">
                         <button type="button" onclick="switchUserHistoryTab('GIFT_REDEEMED')"
                                 class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${userHistoryTab === 'GIFT_REDEEMED' ? 'tab-active' : 'bg-[#FFEDB9]/70 text-[#476038]'}">
@@ -4285,24 +4369,22 @@ ${myGiftsCount > 0 ? `
                     <div class="space-y-2">
                         <p class="text-xs font-extrabold text-[#476038]">Chi tiết lịch sử nhận Giọt nước 💧 & Carrot 🥕:</p>
                         ${myLogs.length === 0 ? `
-                            <div class="text-center py-6 text-xs text-[#808080] bg-white rounded-2xl border border-dashed border-[#FFA239]/50">
-                                Chưa có giao dịch tích nước / thu hoạch Carrot nào được ghi nhận. Hãy điểm danh, vote hoặc donate để bắt đầu tích lũy nhé!
-                            </div>
+                            <p class="text-xs text-[#808080] text-center py-4 bg-white rounded-2xl border border-[#808080]/20">Chưa có lịch sử nhận Giọt nước hoặc Carrot nào.</p>
                         ` : `
-                            <div class="space-y-2 max-h-[45vh] overflow-y-auto pr-1">
-                                ${myLogs.map(log => {
-                                    const isWater = log.currencyType === 'WATER';
-                                    const badgeClass = isWater ? 'bg-[#38BDF8] text-white' : 'carrot-btn-gradient text-white';
-                                    const icon = isWater ? '💧' : '🥕';
+                            <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
+                                ${myLogs.map(l => {
+                                    const isWater = l.currencyType === 'WATER';
+                                    const amt = Number(l.amount || 0);
+                                    const sign = amt > 0 ? '+' : '';
                                     return `
-                                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/45 flex items-center justify-between gap-2 text-xs">
+                                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/40 flex items-center justify-between gap-2 text-xs">
                                             <div>
-                                                <p class="font-extrabold text-[#476038]">${escapeHTML(log.sourceLabel)}</p>
-                                                ${log.detailText ? `<p class="text-[11px] text-[#6F4E37]">${escapeHTML(log.detailText)}</p>` : ''}
-                                                <p class="text-[10px] text-[#808080]">${formatDateTimeVN(log.createdAtMs)}</p>
+                                                <p class="font-bold text-[#476038]">${isWater ? '💧' : '🥕'} ${escapeHTML(l.sourceLabel || '')}</p>
+                                                ${l.detailText ? `<p class="text-[11px] text-[#6F4E37]">${escapeHTML(l.detailText)}</p>` : ''}
+                                                <p class="text-[10px] text-[#808080] mt-0.5">${formatDateTimeVN(l.createdAtMs)}</p>
                                             </div>
-                                            <span class="px-3 py-1 rounded-full ${badgeClass} text-xs font-extrabold shrink-0">
-                                                +${log.amount} ${icon}
+                                            <span class="px-2.5 py-1 rounded-full font-extrabold text-xs shrink-0 ${isWater ? 'bg-[#E0F2FE] text-[#476038]' : 'bg-[#FFEDB9] text-[#FFA239]'}">
+                                                ${sign}${amt} ${isWater ? '💧' : '🥕'}
                                             </span>
                                         </div>
                                     `;
@@ -4312,11 +4394,10 @@ ${myGiftsCount > 0 ? `
                     </div>
                 `;
             }
-            lucide.createIcons();
         }
 
         // =========================================================================
-        // 12. MODAL XEM CHI TIẾT GIAN HÀNG / PJ-GA & MODAL ADMIN DUYỆT / XEM LỊCH SỬ
+        // 12. XEM CHI TIẾT CHO MỌI NGƯỜI DÙNG & ADMIN DUYỆT
         // =========================================================================
         window.openItemDetailModal = function (kind, id) {
             const modal = document.getElementById('item-detail-modal');
@@ -4327,297 +4408,273 @@ ${myGiftsCount > 0 ? `
             if (kind === 'GIFT') {
                 const g = giftItems.find(item => item.id === id);
                 if (!g) return;
+                header.textContent = 'Chi Tiết Phần Quà Gian Hàng';
                 const imgSrc = formatImageOrLink(g.image) || 'https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Carrot';
                 const outOfStock = Number(g.stock || 0) <= 0;
-                const isPending = g.status !== 'APPROVED';
+                const shippingLabel = g.shipping || 'Người nhận trả ship';
 
-                header.textContent = '🎁 Chi Tiết Quà Tặng Carrot';
                 body.innerHTML = `
-                    <div class="rounded-2xl overflow-hidden bg-[#FFEDB9] border border-[#FFA239]/60">
-                        <img src="${escapeHTML(imgSrc)}" onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang'" alt="${escapeHTML(g.title)}" class="w-full max-h-[340px] object-contain mx-auto">
+                    <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-[#FFEDB9]">
+                        <img src="${escapeHTML(imgSrc)}" onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang+Jun+Pham'" alt="${escapeHTML(g.title)}" class="w-full max-h-[300px] object-contain mx-auto bg-white">
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-3 py-1 rounded-full bg-[#476038] text-white text-xs font-bold">Mức đổi: ${g.cost} 🥕</span>
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-bold">Số lượng còn lại: ${g.stock} suất</span>
-                        <span class="px-3 py-1 rounded-full bg-[#808000] text-white text-xs font-bold">🚚 ${escapeHTML(g.shipping || 'Người nhận trả ship')}</span>
+                        <span class="px-3 py-1 rounded-full bg-[#476038] text-white text-xs font-bold">${g.cost} 🥕</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-bold">Còn ${g.stock} suất</span>
+                        <span class="px-3 py-1 rounded-full bg-[#808000] text-white text-xs font-bold">🚚 ${escapeHTML(shippingLabel)}</span>
                     </div>
                     <h4 class="text-lg font-extrabold text-[#476038]">${escapeHTML(g.title)}</h4>
-                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9]/70 border border-[#FFA239]/50 space-y-1.5">
-                        <p class="text-xs font-bold text-[#476038]">Mô tả chi tiết phần quà:</p>
-                        <p class="text-xs sm:text-sm text-[#6F4E37] whitespace-pre-line leading-relaxed">${escapeHTML(g.desc)}</p>
-                    </div>
+                    <p class="text-xs sm:text-sm text-[#6F4E37] leading-relaxed whitespace-pre-line">${escapeHTML(g.desc)}</p>
                     ${g.note ? `
-                        <div class="p-3 rounded-2xl bg-white border border-[#FFA239] text-xs text-[#6F4E37]">
-                            <strong class="text-[#476038]">📌 Ghi chú từ người đóng góp:</strong> ${escapeHTML(g.note)}
+                        <div class="p-3 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] text-xs text-[#6F4E37]">
+                            <strong class="text-[#476038]">📌 Ghi chú thêm:</strong> ${escapeHTML(g.note)}
                         </div>
                     ` : ''}
-                    ${isTeamAdmin() && g.contactInfo ? `
-                        <div class="p-3 rounded-2xl bg-[#476038]/10 border border-[#476038]/30 text-xs text-[#476038]">
-                            <strong>🛡️ [Admin] Liên hệ người đóng góp:</strong> ${escapeHTML(g.contactInfo)}
-                        </div>
-                    ` : ''}
-                    ${!isPending ? `
-                        <button onclick="closeItemDetailModal(); openRedeemModal('${g.id}')" ${outOfStock ? 'disabled' : ''}
-                                class="w-full py-3 rounded-2xl font-bold text-sm shadow cursor-pointer ${outOfStock ? 'bg-[#808080]/30 text-[#808080]' : 'carrot-btn-gradient text-white'}">
-                            ${outOfStock ? 'Đã Hết Quà' : `Đổi Ngay Với ${g.cost} 🥕`}
-                        </button>
-                    ` : ''}
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button onclick="closeItemDetailModal()" class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">Đóng</button>
+                        ${g.status === 'APPROVED' ? `
+                            <button onclick="closeItemDetailModal(); openRedeemModal('${g.id}');" ${outOfStock ? 'disabled' : ''}
+                                    class="px-5 py-2.5 rounded-xl font-bold text-xs shadow cursor-pointer ${outOfStock ? 'bg-[#808080]/30 text-[#808080]' : 'carrot-btn-gradient text-white'}">
+                                ${outOfStock ? 'Đã Hết Quà' : `Đổi Ngay (${g.cost} 🥕)`}
+                            </button>
+                        ` : ''}
+                    </div>
                 `;
             } else if (kind === 'POST') {
                 const p = communityPosts.find(item => item.id === id);
                 if (!p) return;
+                header.textContent = 'Chi Tiết Project / Giveaway';
                 const imgSrc = formatImageOrLink(p.image);
                 const pct = p.showProgress
                     ? Math.min(100, Math.round((Number(p.progressCurrent || 0) / Math.max(1, Number(p.progressTarget || 1))) * 100))
                     : 0;
 
-                header.textContent = '📢 Chi Tiết Project / Giveaway';
                 body.innerHTML = `
                     ${imgSrc ? `
-                        <div class="rounded-2xl overflow-hidden bg-[#FFEDB9] border border-[#FFA239]/60">
-                            <img src="${escapeHTML(imgSrc)}" onerror="this.style.display='none'" alt="${escapeHTML(p.title)}" class="w-full max-h-[340px] object-contain mx-auto">
+                        <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-[#FFEDB9]">
+                            <img src="${escapeHTML(imgSrc)}" onerror="this.style.display='none'" alt="${escapeHTML(p.title)}" class="w-full max-h-[300px] object-contain mx-auto bg-white">
                         </div>
                     ` : ''}
-                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038]">👤 Tổ chức: ${escapeHTML(p.author)}</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-[#808080]/30 text-[#6F4E37]">🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</span>
-                        <span class="px-3 py-1 rounded-full ${p.completed ? 'bg-[#808000] text-white' : 'bg-[#FFA239] text-white'}">
-                            ${p.completed ? '✅ Đã hoàn thành' : '🔥 Đang diễn ra'}
-                        </span>
+                    <h4 class="text-lg font-extrabold text-[#476038] leading-snug">${escapeHTML(p.title)}</h4>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-[#6F4E37]">
+                        <span>👤 Tổ chức: <strong class="text-[#476038]">${escapeHTML(p.author)}</strong></span>
+                        ${(p.startTime || p.endTime) ? `<span>🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</span>` : ''}
                     </div>
-                    <h4 class="text-lg font-extrabold text-[#476038]">${escapeHTML(p.title)}</h4>
                     ${p.showProgress ? `
-                        <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239]/60 space-y-1.5">
+                        <div class="p-3 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5">
                             <div class="flex items-center justify-between text-xs font-bold">
-                                <span class="text-[#476038]">Tiến độ thực hiện:</span>
+                                <span class="text-[#476038]">Tiến độ mục tiêu:</span>
                                 <span class="text-[#FFA239]">${p.progressCurrent} / ${p.progressTarget} ${escapeHTML(p.progressUnit || '')} (${pct}%)</span>
                             </div>
-                            <div class="w-full h-3 rounded-full bg-white overflow-hidden border border-[#FFA239]/40">
+                            <div class="w-full h-2.5 rounded-full bg-white overflow-hidden">
                                 <div class="h-full carrot-btn-gradient" style="width: ${pct}%"></div>
                             </div>
                         </div>
                     ` : ''}
-                    <div class="p-3.5 rounded-2xl bg-white border border-[#808080]/30 space-y-1.5">
-                        <p class="text-xs font-bold text-[#476038]">Nội dung chi tiết & Thể lệ:</p>
-                        <p class="text-xs sm:text-sm text-[#6F4E37] whitespace-pre-line leading-relaxed">${escapeHTML(p.desc)}</p>
+                    <div class="p-4 rounded-2xl bg-white border border-[#808080]/25 text-xs sm:text-sm text-[#6F4E37] leading-relaxed whitespace-pre-line">${escapeHTML(p.desc)}</div>
+                    <div class="pt-2 flex flex-wrap items-center justify-end gap-2">
+                        ${p.link ? `
+                            <a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer"
+                               class="px-4 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow">
+                                Mở Bài Viết Gốc ↗
+                            </a>
+                        ` : ''}
+                        <button onclick="closeItemDetailModal()" class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">Đóng</button>
                     </div>
-                    ${p.link ? `
-                        <a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer"
-                           class="w-full py-3 rounded-2xl carrot-btn-gradient text-white font-bold text-sm shadow flex items-center justify-center gap-2">
-                            <span>Mở Link Bài Viết Gốc</span>
-                            <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                    ` : ''}
                 `;
             }
 
             modal.classList.remove('hidden');
-            lucide.createIcons();
         };
 
         window.closeItemDetailModal = function () {
             document.getElementById('item-detail-modal')?.classList.add('hidden');
         };
 
-        window.openAdminReviewModal = function (kind, id, readOnlyHistory = false) {
+        window.openAdminReviewModal = function (type, id) {
             if (!isTeamAdmin()) return;
             const modal = document.getElementById('admin-review-modal');
             const titleEl = document.getElementById('admin-review-title');
             const bodyEl = document.getElementById('admin-review-body');
             if (!modal || !titleEl || !bodyEl) return;
 
-            if (kind === 'PROOF') {
+            if (type === 'PROOF') {
                 const p = voteProofs.find(item => item.id === id);
                 if (!p) return;
-                const waterVal = Number(p.waterEarned || p.rawPoints || (Number(p.points || 0) * 3) || 0);
-                const imagesList = Array.isArray(p.proofImages) && p.proofImages.length > 0
+                const defaultWater = Number(p.waterEarned || p.rawPoints || (Number(p.points || 0) * 3) || 0);
+                const imagesArr = Array.isArray(p.proofImages) && p.proofImages.length > 0
                     ? p.proofImages
-                    : (p.proofImage ? [p.proofImage] : []);
+                    : [p.proofImage || p.driveLink || ''].filter(Boolean);
 
-                titleEl.textContent = readOnlyHistory ? '💧 Chi Tiết Minh Chứng Vote Đã Duyệt' : '💧 Xét Duyệt Minh Chứng Vote';
+                titleEl.textContent = `Duyệt Minh Chứng Vote (${imagesArr.length} ảnh) • ${p.username}`;
                 bodyEl.innerHTML = `
-                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1 text-xs">
                         <p><strong>Người gửi:</strong> ${escapeHTML(p.username)}</p>
-                        <p><strong>Email tài khoản:</strong> ${escapeHTML(p.userEmail || 'Không có')}</p>
-                        <p><strong>Số điểm kê khai ban đầu:</strong> ${escapeHTML(p.rawPoints || waterVal)} điểm (${Math.floor((p.rawPoints || waterVal) / 3)} lượt vote)</p>
-                        <p><strong>Số lượng ảnh đính kèm:</strong> ${imagesList.length} ảnh</p>
-                        ${readOnlyHistory ? `
-                            <div class="pt-2 border-t border-[#FFA239]/50 space-y-2">
-                                <label class="block text-xs font-extrabold text-[#476038]">✏️ Chỉnh sửa lại số Giọt nước 💧 đã duyệt (tự động bù/trừ ví):</label>
-                                <div class="flex items-center gap-2">
-                                    <input type="number" id="admin-edit-approved-water" min="0" value="${waterVal}"
-                                           class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
-                                    <button type="button"
-                                            onclick="updateApprovedVoteProofWater('${p.id}', document.getElementById('admin-edit-approved-water').value); closeAdminReviewModal()"
-                                            class="px-4 py-2 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shrink-0 cursor-pointer">
-                                        Lưu sửa
-                                    </button>
-                                </div>
-                            </div>
-                        ` : `
-                            <div class="pt-2 border-t border-[#FFA239]/50">
-                                <label class="block text-xs font-extrabold text-[#476038] mb-1">✏️ Chỉnh sửa số Giọt nước 💧 cộng vào ví (nếu người dùng tính nhầm):</label>
-                                <input type="number" id="admin-override-water-proof" min="0" value="${waterVal}"
-                                       class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
-                            </div>
-                        `}
+                        <p><strong>Email ví:</strong> ${escapeHTML(p.userEmail || 'Không có')}</p>
+                        <p><strong>Số điểm khai báo:</strong> ${p.rawPoints || (Number(p.points || 0) * 3) || 0} điểm</p>
                     </div>
-                    <div class="space-y-3">
-                        <p class="text-xs font-bold text-[#476038]">Danh sách ảnh chụp màn hình bình chọn:</p>
-                        ${imagesList.map((imgSrc, i) => `
+                    <div class="p-3.5 rounded-2xl bg-[#E0F2FE] border border-[#38BDF8] space-y-1.5">
+                        <label class="block text-xs font-extrabold text-[#476038]">
+                            💧 Số Giọt nước sẽ cộng khi duyệt (Admin có thể sửa trực tiếp):
+                        </label>
+                        <input type="number" id="admin-custom-water-input" min="0" value="${defaultWater}"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#38BDF8] text-sm font-extrabold text-[#476038]">
+                        <p class="text-[11px] text-[#6F4E37]">Gợi ý: 1 lượt vote = 3 điểm = 3 Giọt nước 💧.</p>
+                    </div>
+                    <div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
+                        ${imagesArr.map((imgItem, idx) => `
                             <div class="space-y-1">
-                                <p class="text-[11px] font-bold text-[#6F4E37]">Ảnh #${i + 1}:</p>
-                                ${buildProofImageViewerHTML(imgSrc, `Minh chứng vote #${i + 1}`)}
+                                <p class="text-xs font-bold text-[#476038]">Ảnh minh chứng #${idx + 1}:</p>
+                                ${buildProofImageViewerHTML(imgItem, `Minh chứng vote ${p.username} #${idx + 1}`)}
                             </div>
                         `).join('')}
                     </div>
-                    ${!readOnlyHistory ? `
-                        <div class="flex items-center justify-end gap-2 pt-2">
-                            <button onclick="deleteVoteProof('${p.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                            <button onclick="approveVoteProof('${p.id}', document.getElementById('admin-override-water-proof').value); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">✅ Duyệt & Cộng Giọt Nước</button>
-                        </div>
-                    ` : ''}
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button onclick="deleteVoteProof('${p.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
+                            Xóa phiếu
+                        </button>
+                        <button onclick="approveVoteProof('${p.id}', document.getElementById('admin-custom-water-input').value); closeAdminReviewModal();"
+                                class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
+                            ✅ Xác Nhận Duyệt & Cộng Giọt Nước
+                        </button>
+                    </div>
                 `;
-            } else if (kind === 'QUEST') {
+            } else if (type === 'QUEST') {
                 const q = socialQuests.find(item => item.id === id);
                 if (!q) return;
-
-                titleEl.textContent = '📢 Xét Duyệt Nhiệm Vụ Đăng Bài MXH';
+                const defaultWater = Number(q.approvedWater || 1);
+                titleEl.textContent = `Duyệt Nhiệm Vụ Đăng Bài • ${q.displayName}`;
                 bodyEl.innerHTML = `
-                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
-                        <p><strong>Người gửi:</strong> ${escapeHTML(q.displayName)}</p>
-                        <p><strong>Email tài khoản:</strong> ${escapeHTML(q.email || 'Không có')}</p>
-                        <p><strong>Link / Ghi chú bài viết:</strong> ${escapeHTML(q.linkOrNote || '')}</p>
-                        <div class="pt-2 border-t border-[#FFA239]/50">
-                            <label class="block text-xs font-extrabold text-[#476038] mb-1">✏️ Số Giọt nước 💧 cộng vào ví:</label>
-                            <input type="number" id="admin-override-water-quest" min="0" value="1"
-                                   class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
-                        </div>
+                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1 text-xs">
+                        <p><strong>Người gửi:</strong> ${escapeHTML(q.displayName)} (${escapeHTML(q.email || '')})</p>
+                        <p><strong>Link / Ghi chú:</strong> ${escapeHTML(q.linkOrNote || '')}</p>
                     </div>
-                    <div class="space-y-1.5">
-                        <p class="text-xs font-bold text-[#476038]">Ảnh chụp bài đăng:</p>
-                        ${buildProofImageViewerHTML(q.proofImage || '', 'Minh chứng đăng bài')}
+                    <div class="p-3.5 rounded-2xl bg-[#E0F2FE] border border-[#38BDF8] space-y-1">
+                        <label class="block text-xs font-extrabold text-[#476038]">💧 Số Giọt nước cộng khi duyệt:</label>
+                        <input type="number" id="admin-custom-quest-water" min="0" max="5" value="${defaultWater}"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#38BDF8] text-sm font-extrabold text-[#476038]">
                     </div>
-                    <div class="flex items-center justify-end gap-2 pt-2">
-                        <button onclick="deleteSocialQuest('${q.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                        <button onclick="approveSocialQuest('${q.id}', document.getElementById('admin-override-water-quest').value); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">✅ Duyệt & Cộng Giọt Nước</button>
+                    ${buildProofImageViewerHTML(q.proofImage, `Minh chứng đăng bài ${q.displayName}`)}
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button onclick="deleteSocialQuest('${q.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
+                            Xóa
+                        </button>
+                        <button onclick="approveSocialQuest('${q.id}', document.getElementById('admin-custom-quest-water').value); closeAdminReviewModal();"
+                                class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
+                            ✅ Xác Nhận Duyệt (+Giọt)
+                        </button>
                     </div>
                 `;
-            } else if (kind === 'DONOR') {
+            } else if (type === 'DONOR') {
                 const d = donors.find(item => item.id === id);
                 if (!d) return;
                 const audit = donationAuditLogs.find(a => a.donorDocId === id) || {};
-                const defaultCarrots = audit.approvedCarrots ?? Math.floor(Math.max(0, Number(audit.amount || 0)) / 50000);
-                const donorImages = Array.isArray(audit.proofImages) && audit.proofImages.length > 0
+                const defaultCarrots = Math.floor(Math.max(0, Number(audit.amount || 0)) / 50000);
+                const imagesArr = Array.isArray(audit.proofImages) && audit.proofImages.length > 0
                     ? audit.proofImages
-                    : (audit.proof ? [audit.proof] : []);
+                    : [audit.proof || ''].filter(Boolean);
 
-                titleEl.textContent = readOnlyHistory ? '🥕 Chi Tiết Minh Chứng Donate Đã Duyệt' : '🥕 Xét Duyệt Thu Hoạch Carrot';
+                titleEl.textContent = `Đối Soát Sao Kê (${imagesArr.length} ảnh) • ${d.name}`;
                 bodyEl.innerHTML = `
-                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
-                        <p><strong>Tên hiển thị công khai:</strong> ${escapeHTML(d.name)}</p>
-                        <p><strong>Số tiền ủng hộ (Bảo mật):</strong> <span class="text-[#476038] font-bold">${Number(audit.amount || 0).toLocaleString('vi-VN')} VNĐ</span></p>
-                        <p><strong>Email nhận Carrot (Bảo mật):</strong> ${escapeHTML(audit.email || 'Không nhập (ủng hộ ẩn danh)')}</p>
-                        <p><strong>Lời chúc gửi Jun Phạm:</strong> “${escapeHTML(d.note)}”</p>
-                        ${readOnlyHistory ? (audit.email ? `
-                            <div class="pt-2 border-t border-[#FFA239]/50 space-y-2">
-                                <label class="block text-xs font-extrabold text-[#476038]">✏️ Chỉnh sửa lại số Carrot 🥕 đã duyệt (tự động bù/trừ ví):</label>
-                                <div class="flex items-center gap-2">
-                                    <input type="number" id="admin-edit-approved-carrot" min="0" value="${defaultCarrots}"
-                                           class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
-                                    <button type="button"
-                                            onclick="updateApprovedDonorCarrots('${d.id}', document.getElementById('admin-edit-approved-carrot').value); closeAdminReviewModal()"
-                                            class="px-4 py-2 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shrink-0 cursor-pointer">
-                                        Lưu sửa
-                                    </button>
-                                </div>
-                            </div>
-                        ` : `<p><strong>Số Carrot đã cộng:</strong> <span class="text-[#FFA239] font-extrabold">+${defaultCarrots} 🥕</span> (Ủng hộ ẩn danh)</p>`) : (audit.email ? `
-                            <div class="pt-2 border-t border-[#FFA239]/50">
-                                <label class="block text-xs font-extrabold text-[#476038] mb-1">✏️ Chỉnh sửa số Carrot 🥕 cộng vào ví (50.000đ = 1 🥕):</label>
-                                <input type="number" id="admin-override-carrot-donor" min="0" value="${defaultCarrots}"
-                                       class="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#476038] text-sm font-extrabold text-[#476038]">
-                            </div>
-                        ` : '')}
+                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1 text-xs">
+                        <p><strong>Tên Bảng Tri Ân:</strong> ${escapeHTML(d.name)}</p>
+                        <p><strong>Lời nhắn:</strong> “${escapeHTML(d.note)}”</p>
+                        <p><strong>Số tiền (bảo mật):</strong> <span class="text-sm font-extrabold text-[#476038]">${Number(audit.amount || 0).toLocaleString('vi-VN')} VNĐ</span></p>
+                        <p><strong>Email nhận Carrot (bảo mật):</strong> ${escapeHTML(audit.email || 'Không nhập (chỉ vinh danh)')}</p>
                     </div>
-                    <div class="space-y-3">
-                        <p class="text-xs font-bold text-[#476038]">Danh sách ảnh sao kê / minh chứng chuyển khoản (${donorImages.length} ảnh):</p>
-                        ${donorImages.length === 0 ? `<p class="text-xs text-[#808080]">Không tìm thấy ảnh đính kèm.</p>` : donorImages.map((imgSrc, i) => `
+                    <div class="p-3.5 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] space-y-1">
+                        <label class="block text-xs font-extrabold text-[#476038]">🥕 Số Carrot sẽ cộng khi duyệt (Admin có thể sửa trực tiếp):</label>
+                        <input type="number" id="admin-custom-donor-carrots" min="0" value="${defaultCarrots}"
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#FFA239] text-sm font-extrabold text-[#476038]">
+                        <p class="text-[11px] text-[#6F4E37]">Gợi ý mặc định: 50.000đ = 1 🥕 (chỉ cộng nếu người gửi có nhập Email).</p>
+                    </div>
+                    <div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
+                        ${imagesArr.map((imgItem, idx) => `
                             <div class="space-y-1">
-                                <p class="text-[11px] font-bold text-[#6F4E37]">Ảnh #${i + 1}:</p>
-                                ${buildProofImageViewerHTML(imgSrc, `Minh chứng chuyển khoản #${i + 1}`)}
+                                <p class="text-xs font-bold text-[#476038]">Ảnh sao kê #${idx + 1}:</p>
+                                ${buildProofImageViewerHTML(imgItem, `Sao kê ${d.name} #${idx + 1}`)}
                             </div>
                         `).join('')}
                     </div>
-                    ${!readOnlyHistory ? `
-                        <div class="flex items-center justify-end gap-2 pt-2">
-                            <button onclick="deleteDonor('${d.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                            <button onclick="approveDonor('${d.id}', document.getElementById('admin-override-carrot-donor') ? document.getElementById('admin-override-carrot-donor').value : null); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">✅ Duyệt Hiển Thị Công Khai</button>
-                        </div>
-                    ` : ''}
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button onclick="deleteDonor('${d.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
+                            Xóa
+                        </button>
+                        <button onclick="approveDonor('${d.id}', document.getElementById('admin-custom-donor-carrots').value); closeAdminReviewModal();"
+                                class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
+                            ✅ Duyệt Lên Bảng Tri Ân & Cộng Carrot
+                        </button>
+                    </div>
                 `;
-            } else if (kind === 'GIFT') {
+            } else if (type === 'GIFT') {
                 const g = giftItems.find(item => item.id === id);
                 if (!g) return;
-
-                titleEl.textContent = '🎁 Xét Duyệt Quà Đóng Góp Gian Hàng';
+                titleEl.textContent = `Duyệt Quà Đóng Góp • ${g.title}`;
                 bodyEl.innerHTML = `
-                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
-                        <p><strong>Tên phần quà:</strong> ${escapeHTML(g.title)}</p>
-                        <p><strong>Người đóng góp:</strong> ${escapeHTML(g.donorName || 'Carrot')}</p>
-                        <p><strong>Liên hệ người đóng góp (Bảo mật):</strong> <span class="text-[#476038] font-bold">${escapeHTML(g.contactInfo || 'Chưa cung cấp')}</span></p>
+                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1 text-xs">
+                        <p><strong>Tên quà:</strong> ${escapeHTML(g.title)}</p>
                         <p><strong>Mức đổi & Số lượng:</strong> ${g.cost} 🥕 • ${g.stock} suất</p>
-                        <p><strong>Vận chuyển:</strong> ${escapeHTML(g.shipping || 'Người nhận trả ship')}</p>
+                        <p><strong>Hình thức ship:</strong> ${escapeHTML(g.shipping || '')}</p>
+                        <p><strong>Liên hệ người đóng góp (bảo mật):</strong> <strong class="text-[#476038]">${escapeHTML(g.contactInfo || 'Chưa nhập')}</strong></p>
                         <p><strong>Mô tả:</strong> ${escapeHTML(g.desc)}</p>
-                        ${g.note ? `<p><strong>Ghi chú:</strong> ${escapeHTML(g.note)}</p>` : ''}
+                        ${g.note ? `<p><strong>Ghi chú thêm:</strong> ${escapeHTML(g.note)}</p>` : ''}
                     </div>
-                    <div class="space-y-1.5">
-                        <p class="text-xs font-bold text-[#476038]">Ảnh quà tặng đính kèm:</p>
-                        ${buildProofImageViewerHTML(g.image || '', 'Ảnh quà tặng')}
-                    </div>
-                    <div class="flex items-center justify-end gap-2 pt-2">
-                        <button onclick="deleteGiftItem('${g.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                        <button onclick="closeAdminReviewModal(); openEditGiftModal('${g.id}')" class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">Chỉnh sửa</button>
-                        <button onclick="approveGiftItem('${g.id}'); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">Duyệt Lên Gian Hàng</button>
+                    ${buildProofImageViewerHTML(g.image, g.title)}
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button onclick="openEditGiftModal('${g.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">
+                            Sửa
+                        </button>
+                        <button onclick="deleteGiftItem('${g.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
+                            Xóa
+                        </button>
+                        <button onclick="approveGiftItem('${g.id}'); closeAdminReviewModal();"
+                                class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
+                            ✅ Duyệt Lên Gian Hàng
+                        </button>
                     </div>
                 `;
-            } else if (kind === 'POST') {
+            } else if (type === 'POST') {
                 const p = communityPosts.find(item => item.id === id);
                 if (!p) return;
-
-                titleEl.textContent = '📢 Xét Duyệt Bài Đăng Bảng Tin';
+                titleEl.textContent = `Duyệt Bài Bảng Tin • ${p.title}`;
                 bodyEl.innerHTML = `
-                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1 text-xs">
                         <p><strong>Tiêu đề:</strong> ${escapeHTML(p.title)}</p>
-                        <p><strong>Phân loại:</strong> ${escapeHTML(p.type)} • <strong>Tổ chức:</strong> ${escapeHTML(p.author)}</p>
-                        <p><strong>Thời gian:</strong> ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
-                        ${p.showProgress ? `<p><strong>Tiến độ:</strong> ${p.progressCurrent} / ${p.progressTarget} ${escapeHTML(p.progressUnit || '')}</p>` : ''}
-                        <p><strong>Nội dung chi tiết:</strong> ${escapeHTML(p.desc)}</p>
-                        ${p.link ? `<p><strong>Link bài gốc:</strong> <a href="${escapeHTML(p.link)}" target="_blank" class="text-[#476038] underline">${escapeHTML(p.link)}</a></p>` : ''}
+                        <p><strong>Tổ chức:</strong> ${escapeHTML(p.author)} • <strong>Thời gian:</strong> ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
+                        <p><strong>Nội dung:</strong> ${escapeHTML(p.desc)}</p>
                     </div>
-                    ${p.image ? `
-                        <div class="space-y-1.5">
-                            <p class="text-xs font-bold text-[#476038]">Ảnh poster đính kèm:</p>
-                            ${buildProofImageViewerHTML(p.image, 'Poster hoạt động')}
-                        </div>
-                    ` : ''}
-                    <div class="flex items-center justify-end gap-2 pt-2">
-                        <button onclick="deleteCommunityPost('${p.id}'); closeAdminReviewModal()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">Từ chối & Xóa</button>
-                        <button onclick="closeAdminReviewModal(); openEditPostModal('${p.id}')" class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">Chỉnh sửa</button>
-                        <button onclick="approveCommunityPost('${p.id}'); closeAdminReviewModal()" class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">Duyệt Đăng Công Khai</button>
+                    ${p.image ? buildProofImageViewerHTML(p.image, p.title) : ''}
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button onclick="openEditPostModal('${p.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">
+                            Sửa
+                        </button>
+                        <button onclick="deleteCommunityPost('${p.id}'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
+                            Xóa
+                        </button>
+                        <button onclick="approveCommunityPost('${p.id}'); closeAdminReviewModal();"
+                                class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
+                            ✅ Duyệt Đăng Công Khai
+                        </button>
                     </div>
                 `;
             }
 
             modal.classList.remove('hidden');
-            lucide.createIcons();
         };
 
         window.closeAdminReviewModal = function () {
             document.getElementById('admin-review-modal')?.classList.add('hidden');
         };
 
-        // Khởi tạo biểu tượng ban đầu
+        updateAuthUI();
+        updateWaterAndGardenDisplay();
+        updateConvertedCarrotPreview();
         lucide.createIcons();
     </script>
 </body>
