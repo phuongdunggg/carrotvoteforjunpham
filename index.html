@@ -1091,12 +1091,24 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1">Hình thức vận chuyển (Hiển thị công khai) *</label>
-                    <select id="new-gift-shipping" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
-                        <option value="Người nhận trả ship">📦 Người nhận trả ship</option>
-                        <option value="Người gửi trả ship">🚚 Người gửi trả ship (Freeship)</option>
-                        <option value="Nhận trực tiếp tại show/sự kiện của Jun">🎤 Nhận trực tiếp tại show/sự kiện của Jun</option>
-                        <option value="Nhận trực tiếp tại Traffee">☕ Nhận trực tiếp tại Traffee</option>
-                    </select>
+<div id="new-gift-shipping-group" class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 rounded-2xl bg-white border border-[#808080]/40 text-xs font-bold text-[#476038]">
+    <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="new-gift-shipping-opt" value="Người nhận trả ship" checked class="w-4 h-4 accent-[#FFA239]">
+        <span>📦 Người nhận trả ship</span>
+    </label>
+    <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="new-gift-shipping-opt" value="Người gửi trả ship" class="w-4 h-4 accent-[#FFA239]">
+        <span>🚚 Người gửi trả ship (Freeship)</span>
+    </label>
+    <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="new-gift-shipping-opt" value="Nhận trực tiếp tại show/sự kiện của Jun" class="w-4 h-4 accent-[#FFA239]">
+        <span>🎤 Nhận trực tiếp tại show/sự kiện của Jun</span>
+    </label>
+    <label class="inline-flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="new-gift-shipping-opt" value="Nhận trực tiếp tại Traffee" class="w-4 h-4 accent-[#FFA239]">
+        <span>☕ Nhận trực tiếp tại Traffee</span>
+    </label>
+</div>
                     <p class="text-[11px] text-[#6F4E37] mt-1">
                         Nếu chọn <strong class="text-[#476038]">Nhận trực tiếp tại show/sự kiện của Jun</strong> hoặc <strong class="text-[#476038]">Nhận trực tiếp tại Traffee</strong>, vui lòng ghi rõ tên show/thời gian/địa điểm dự kiến ở ô <strong class="text-[#476038]">Ghi chú thêm</strong>.
                     </p>
@@ -3673,7 +3685,10 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 document.getElementById('new-gift-cost').value = '5';
                 document.getElementById('new-gift-stock').value = '10';
                 document.getElementById('new-gift-contact').value = '';
-                document.getElementById('new-gift-shipping').value = 'Người nhận trả ship';
+                document.querySelectorAll('input[name="new-gift-shipping-opt"]').forEach(cb => {
+                     cb.checked = cb.value === 'Người nhận trả ship';
+                });
+
                 document.getElementById('new-gift-desc').value = '';
                 document.getElementById('new-gift-note').value = '';
                 document.getElementById('new-gift-drive').value = '';
@@ -3705,7 +3720,12 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             document.getElementById('new-gift-cost').value = g.cost || 1;
             document.getElementById('new-gift-stock').value = g.stock || 1;
             document.getElementById('new-gift-contact').value = g.contactInfo || '';
-            document.getElementById('new-gift-shipping').value = g.shipping || 'Người nhận trả ship';
+            const savedMethods = Array.isArray(g.shippingMethods) && g.shippingMethods.length > 0
+    ? g.shippingMethods
+    : String(g.shipping || 'Người nhận trả ship').split(' • ').map(s => s.trim()).filter(Boolean);
+document.querySelectorAll('input[name="new-gift-shipping-opt"]').forEach(cb => {
+    cb.checked = savedMethods.includes(cb.value);
+});
             document.getElementById('new-gift-desc').value = g.desc || '';
             document.getElementById('new-gift-note').value = g.note || '';
             document.getElementById('new-gift-drive').value = g.image || '';
@@ -3722,7 +3742,13 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             const cost = parseInt(document.getElementById('new-gift-cost').value, 10);
             const stock = parseInt(document.getElementById('new-gift-stock').value, 10);
             const contactInfo = document.getElementById('new-gift-contact').value.trim();
-            const shipping = document.getElementById('new-gift-shipping').value;
+            const shippingMethods = Array.from(document.querySelectorAll('input[name="new-gift-shipping-opt"]:checked'))
+    .map(cb => cb.value);
+if (shippingMethods.length === 0) {
+    showToast('Vui lòng chọn ít nhất 1 hình thức vận chuyển / nhận quà!', 'error');
+    return;
+}
+const shipping = shippingMethods.join(' • ');
             const desc = document.getElementById('new-gift-desc').value.trim();
             const note = document.getElementById('new-gift-note').value.trim();
             const donorMode = document.querySelector('input[name="new-gift-donor-mode"]:checked')?.value || 'SHOW';
@@ -3749,6 +3775,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         stock,
                         contactInfo,
                         shipping,
+                        shippingMethods,
                         desc,
                         note,
                         image,
@@ -3772,6 +3799,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         stock,
                         contactInfo,
                         shipping,
+                        shippingMethods,
                         desc,
                         note,
                         image,
@@ -3853,6 +3881,25 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     <p class="text-[#6F4E37]">Chi phí quy đổi: <strong class="text-[#FFA239]">${g.cost} 🥕</strong> • Hình thức ship: <strong>${escapeHTML(g.shipping || 'Người nhận trả ship')}</strong></p>
                 `;
             }
+                        const methodSelect = document.getElementById('redeem-delivery-method');
+            if (methodSelect) {
+                const iconMap = {
+                    'Người nhận trả ship': '📦',
+                    'Người gửi trả ship': '🚚',
+                    'Nhận trực tiếp tại show/sự kiện của Jun': '🎤',
+                    'Nhận trực tiếp tại Traffee': '☕'
+                };
+                const availableMethods = Array.isArray(g.shippingMethods) && g.shippingMethods.length > 0
+                    ? g.shippingMethods
+                    : String(g.shipping || 'Người nhận trả ship').split(' • ').map(s => s.trim()).filter(Boolean);
+
+                methodSelect.innerHTML = availableMethods.map(m => {
+                    const icon = iconMap[m] || '📦';
+                    const label = m === 'Người gửi trả ship' ? 'Người gửi trả ship (Freeship)' : m;
+                    return `<option value="${escapeHTML(m)}">${icon} ${escapeHTML(label)}</option>`;
+                }).join('');
+            }
+
             document.getElementById('redeem-modal')?.classList.remove('hidden');
             toggleRedeemAddressField();
         };
@@ -3969,6 +4016,14 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     const isPendingItem = g.status !== 'APPROVED';
                     const canEdit = admin || (firebaseUser && g.creatorUid && g.creatorUid === firebaseUser.uid);
                     const shippingLabel = g.shipping || 'Người nhận trả ship';
+                    ${(Array.isArray(g.shippingMethods) && g.shippingMethods.length > 0
+    ? g.shippingMethods
+    : String(shippingLabel).split(' • ')
+).map(m => `
+    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.includes('gửi') ? 'bg-[#808000] text-white' : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]'}">
+        🚚 ${escapeHTML(m.trim())}
+    </span>
+`).join('')}
                     const shippingColor = shippingLabel.includes('gửi')
                         ? 'bg-[#808000] text-white'
                         : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]';
