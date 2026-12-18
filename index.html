@@ -2050,7 +2050,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             const pendingList = document.getElementById('pending-social-quests-list');
             if (!pendingSec || !pendingList) return;
 
-            const pending = socialQuests.filter(q => q.status !== 'APPROVED');
+            const pending = socialQuests.filter(q => q.status !== 'APPROVED' && q.status !== 'REJECTED');
             if (isTeamAdmin() && pending.length > 0) {
                 pendingSec.classList.remove('hidden');
                 pendingList.innerHTML = pending.map(q => `
@@ -3146,7 +3146,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             if (!listEl) return;
 
             const approved = donors.filter(d => d.status === 'APPROVED');
-            const pending = donors.filter(d => d.status !== 'APPROVED');
+            const pending = donors.filter(d => d.status !== 'APPROVED' && d.status !== 'REJECTED');
 
             if (countBadge) {
                 countBadge.textContent = `${approved.length} lượt đóng góp`;
@@ -3361,7 +3361,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             if (!listEl) return;
 
             const admin = isTeamAdmin();
-            const pendingProofs = voteProofs.filter(p => p.status !== 'APPROVED');
+            const pendingProofs = voteProofs.filter(p => p.status !== 'APPROVED' && p.status !== 'REJECTED');
 
             if (admin && pendingProofs.length > 0 && pendingSec && pendingList) {
                 pendingSec.classList.remove('hidden');
@@ -3740,7 +3740,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             if (!grid) return;
 
             const approved = giftItems.filter(g => g.status === 'APPROVED');
-            const pending = giftItems.filter(g => g.status !== 'APPROVED');
+            const pending = giftItems.filter(g => g.status !== 'APPROVED' && g.status !== 'REJECTED');
             const admin = isTeamAdmin();
             const myPending = !admin && firebaseUser
                 ? pending.filter(g => g.creatorUid && g.creatorUid === firebaseUser.uid)
@@ -4026,7 +4026,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
 
             const admin = isTeamAdmin();
             const approved = communityPosts.filter(p => p.status === 'APPROVED');
-            const pending = communityPosts.filter(p => p.status !== 'APPROVED');
+            const pending = communityPosts.filter(p => p.status !== 'APPROVED' && p.status !== 'REJECTED');
             const myPending = !admin && firebaseUser
                 ? pending.filter(p => p.creatorUid && p.creatorUid === firebaseUser.uid)
                 : [];
@@ -4191,6 +4191,25 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             showToast(`✅ Đã duyệt thành công ${checkedBoxes.length} mục!`, 'success');
         };
 
+        window.rejectSubmission = async function (colName, docId, label = 'mục này') {
+            if (!isTeamAdmin()) return;
+            const reason = prompt(`Nhập lý do từ chối duyệt ${label} (có thể bỏ trống):`, '');
+            if (reason === null) return; // Admin bấm Hủy (Cancel)
+
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', colName, docId), {
+                    status: 'REJECTED',
+                    rejectReason: reason.trim(),
+                    rejectedBy: currentUser.email,
+                    rejectedAtMs: Date.now()
+                });
+                showToast(`❌ Đã từ chối duyệt ${label}!`, 'info');
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi từ chối duyệt. Vui lòng thử lại!', 'error');
+            }
+        };
+        
         window.batchDeleteItems = async function (batchType) {
             if (!isTeamAdmin()) return;
             const checkedBoxes = Array.from(document.querySelectorAll(`input[type="checkbox"][data-batch-type="${batchType}"]:checked`));
@@ -4238,13 +4257,38 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             if (!titleEl || !bodyEl || !isGoogleAccountLoggedIn()) return;
 
             if (isTeamAdmin()) {
-                titleEl.textContent = '🛡️ Lịch Sử Hoạt Động Đã Duyệt (Admin)';
+                titleEl.textContent = 'Lịch Sử Hoạt Động Đã Duyệt (Admin)';
                 const approvedDonors = donors.filter(d => d.status === 'APPROVED');
                 const approvedProofs = voteProofs.filter(p => p.status === 'APPROVED');
                 const approvedQuests = socialQuests.filter(q => q.status === 'APPROVED');
                 const approvedGifts = giftItems.filter(g => g.status === 'APPROVED');
                 const approvedPosts = communityPosts.filter(p => p.status === 'APPROVED');
                 const approvedCheers = cheers.filter(c => c.status === 'APPROVED');
+                                const rejectedItems = [
+                    ...voteProofs.filter(p => p.status === 'REJECTED').map(p => ({
+                        kind: '💧 Minh chứng Vote', title: `${p.username} (${p.rawPoints || 0} điểm)`,
+                        owner: p.userEmail || '', reason: p.rejectReason || '', time: p.rejectedAtMs || p.createdAtMs
+                    })),
+                    ...socialQuests.filter(q => q.status === 'REJECTED').map(q => ({
+                        kind: '📢 Bài truyền thông', title: `${q.displayName} • ${q.platform || 'MXH'}`,
+                        owner: q.email || '', reason: q.rejectReason || '', time: q.rejectedAtMs || q.createdAtMs
+                    })),
+                    ...donors.filter(d => d.status === 'REJECTED').map(d => {
+                        const audit = donationAuditLogs.find(a => a.donorDocId === d.id) || {};
+                        return {
+                            kind: '🥕 Minh chứng Donate', title: `${d.name} (${Number(audit.amount || 0).toLocaleString('vi-VN')}đ)`,
+                            owner: audit.email || 'Ẩn danh', reason: d.rejectReason || '', time: d.rejectedAtMs || d.createdAtMs
+                        };
+                    }),
+                    ...giftItems.filter(g => g.status === 'REJECTED').map(g => ({
+                        kind: '🎁 Quà đóng góp', title: `${g.title} (${g.cost} 🥕)`,
+                        owner: g.creatorEmail || g.donorName || '', reason: g.rejectReason || '', time: g.rejectedAtMs || g.createdAtMs
+                    })),
+                    ...communityPosts.filter(p => p.status === 'REJECTED').map(p => ({
+                        kind: '✨ Bài Bảng tin', title: p.title,
+                        owner: p.creatorEmail || p.author || '', reason: p.rejectReason || '', time: p.rejectedAtMs || p.createdAtMs
+                    }))
+                ].sort((a, b) => (b.time || 0) - (a.time || 0));
 
                 const tabs = [
                     { key: 'DONATE', label: '🥕 Donate (' + approvedDonors.length + ')' },
@@ -4254,6 +4298,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     { key: 'GIFT', label: '🎁 Gian hàng (' + approvedGifts.length + ')' },
                     { key: 'POST', label: '✨ Bảng tin (' + approvedPosts.length + ')' },
                     { key: 'CHEER', label: '🧡 Lời chúc (' + approvedCheers.length + ')' }
+                    { key: 'REJECTED', label: '❌ Từ chối duyệt (' + rejectedItems.length + ')' }
                 ];
 
                 let listHTML = '';
@@ -4365,6 +4410,21 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                 <span class="text-[10px] text-[#808080]">${formatDateTimeVN(p.createdAtMs)}</span>
                             </div>
                         `).join('');
+                                    } else if (adminHistoryTab === 'REJECTED') {
+                    listHTML = rejectedItems.length === 0
+                        ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có mục nào bị từ chối duyệt.</p>`
+                        : rejectedItems.map(item => `
+                            <div class="p-3.5 rounded-2xl bg-red-50 border border-red-200 space-y-1 text-xs">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <p class="font-extrabold text-red-700">${escapeHTML(item.kind)} • ${escapeHTML(item.title)}</p>
+                                    <span class="text-[10px] text-[#808080]">${formatDateTimeVN(item.time)}</span>
+                                </div>
+                                ${item.owner ? `<p class="text-[11px] text-[#6F4E37]"><strong>Người gửi:</strong> ${escapeHTML(item.owner)}</p>` : ''}
+                                <p class="text-[11px] text-red-700 bg-white/80 rounded-xl px-2.5 py-1.5 border border-red-200">
+                                    <strong>Lý do từ chối:</strong> ${item.reason ? escapeHTML(item.reason) : '<em>Không ghi lý do</em>'}
+                                </p>
+                            </div>
+                        `).join('');
                 } else {
                     listHTML = approvedCheers.length === 0
                         ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có lời chúc nào được duyệt.</p>`
@@ -4391,7 +4451,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">${listHTML}</div>
                 `;
             } else {
-                titleEl.textContent = '📜 Lịch Sử Hoạt Động Của Bạn';
+                titleEl.textContent = 'Lịch Sử Hoạt Động Của Bạn';
                 const myEmail = (currentUser.email || '').trim().toLowerCase();
                 const myLogs = activityLogs.filter(l => (l.userEmail || '').trim().toLowerCase() === myEmail);
 
@@ -4416,6 +4476,32 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 );
 
                 const mySavedQuotes = getSavedJunQuotes();
+                const myRejectedItems = [
+                    ...voteProofs.filter(p => p.status === 'REJECTED' && (p.userEmail || '').trim().toLowerCase() === myEmail).map(p => ({
+                        kind: '💧 Minh chứng Vote', title: `${p.rawPoints || 0} điểm bình chọn`,
+                        reason: p.rejectReason || '', time: p.rejectedAtMs || p.createdAtMs
+                    })),
+                    ...socialQuests.filter(q => q.status === 'REJECTED' && (q.email || '').trim().toLowerCase() === myEmail).map(q => ({
+                        kind: '📢 Bài truyền thông', title: `${q.platform || 'MXH'} • ${q.linkOrNote || ''}`,
+                        reason: q.rejectReason || '', time: q.rejectedAtMs || q.createdAtMs
+                    })),
+                    ...donors.filter(d => {
+                        if (d.status !== 'REJECTED') return false;
+                        const audit = donationAuditLogs.find(a => a.donorDocId === d.id);
+                        return (audit && (audit.email || '').trim().toLowerCase() === myEmail) || (firebaseUser && d.creatorUid === firebaseUser.uid);
+                    }).map(d => ({
+                        kind: '🥕 Minh chứng Donate', title: d.name,
+                        reason: d.rejectReason || '', time: d.rejectedAtMs || d.createdAtMs
+                    })),
+                    ...giftItems.filter(g => g.status === 'REJECTED' && ((g.creatorEmail && g.creatorEmail === myEmail) || (firebaseUser && g.creatorUid === firebaseUser.uid))).map(g => ({
+                        kind: '🎁 Quà đóng góp', title: g.title,
+                        reason: g.rejectReason || '', time: g.rejectedAtMs || g.createdAtMs
+                    })),
+                    ...communityPosts.filter(p => p.status === 'REJECTED' && ((p.creatorEmail && p.creatorEmail === myEmail) || (firebaseUser && p.creatorUid === firebaseUser.uid))).map(p => ({
+                        kind: '✨ Bài Bảng tin', title: p.title,
+                        reason: p.rejectReason || '', time: p.rejectedAtMs || p.createdAtMs
+                    }))
+                ].sort((a, b) => (b.time || 0) - (a.time || 0));
 
                 const myGiftIds = new Set(myGifts.map(g => g.id));
                 const myGiftRedemptions = redemptions.filter(r =>
@@ -4488,6 +4574,10 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                 class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${userHistoryTab === 'QUOTES' ? 'tab-active' : 'bg-[#FFEDB9]/70 text-[#476038]'}">
                             💌 Thư viện lời chúc (${mySavedQuotes.length})
                         </button>
+                        <button type="button" onclick="switchUserHistoryTab('REJECTED')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition ${userHistoryTab === 'REJECTED' ? 'tab-active' : 'bg-red-50 text-red-700 border border-red-200'}">
+                            ❌ Từ chối duyệt (${myRejectedItems.length})
+                        </button>
                     </div>
 
                     ${userHistoryTab === 'GIFT_REDEEMED' ? `
@@ -4505,6 +4595,27 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                             <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
                                             ${r.receiverAddress ? `<p class="text-[#6F4E37]"><strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}</p>` : ''}
                                             <p class="text-[10px] text-[#808080]">${formatDateTimeVN(r.createdAtMs)}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                                            ` : userHistoryTab === 'REJECTED' ? `
+                        <div class="p-4 rounded-2xl bg-red-50/70 border-2 border-red-200 space-y-2.5">
+                            ${myRejectedItems.length === 0 ? `
+                                <p class="text-xs text-[#6F4E37] text-center py-3">Bạn chưa có minh chứng hoặc bài đăng nào bị từ chối.</p>
+                            ` : `
+                                <div class="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
+                                    ${myRejectedItems.map(item => `
+                                        <div class="p-3 rounded-xl bg-white border border-red-200 space-y-1 text-xs">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <p class="font-extrabold text-red-700">${escapeHTML(item.kind)}</p>
+                                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(item.time)}</span>
+                                            </div>
+                                            <p class="font-bold text-[#476038] break-words">${escapeHTML(item.title)}</p>
+                                            <p class="text-[11px] text-red-700 bg-red-50 rounded-lg px-2.5 py-1.5">
+                                                <strong>Lý do từ chối:</strong> ${item.reason ? escapeHTML(item.reason) : '<em>Không ghi lý do</em>'}
+                                            </p>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -4746,6 +4857,10 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
                             Xóa phiếu
                         </button>
+                        <button onclick="rejectSubmission('vote_proofs', '${p.id}', 'minh chứng vote'); closeAdminReviewModal();"
+        class="px-4 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs cursor-pointer">
+    Từ chối
+</button>
                         <button onclick="approveVoteProof('${p.id}', document.getElementById('admin-custom-water-input').value); closeAdminReviewModal();"
                                 class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
                             ✅ Xác Nhận Duyệt & Cộng Giọt Nước
@@ -4772,6 +4887,10 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                         <button onclick="deleteSocialQuest('${q.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
                             Xóa
+                        </button>
+                        <button onclick="rejectSubmission('social_quests', '${q.id}', 'bài đăng truyền thông'); closeAdminReviewModal();"
+                                class="px-4 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs cursor-pointer">
+                            Từ chối
                         </button>
                         <button onclick="approveSocialQuest('${q.id}', document.getElementById('admin-custom-quest-water').value); closeAdminReviewModal();"
                                 class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
@@ -4815,6 +4934,10 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
                             Xóa
                         </button>
+                        <button onclick="rejectSubmission('donors', '${d.id}', 'minh chứng donate'); closeAdminReviewModal();"
+        class="px-4 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs cursor-pointer">
+    Từ chối
+</button>
                         <button onclick="approveDonor('${d.id}', document.getElementById('admin-custom-donor-carrots').value); closeAdminReviewModal();"
                                 class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
                             ✅ Duyệt Lên Bảng Tri Ân & Cộng Carrot
@@ -4844,6 +4967,10 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
                             Xóa
                         </button>
+                        <button onclick="rejectSubmission('gifts', '${g.id}', 'phần quà đóng góp'); closeAdminReviewModal();"
+        class="px-4 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs cursor-pointer">
+    Từ chối
+</button>
                         <button onclick="approveGiftItem('${g.id}'); closeAdminReviewModal();"
                                 class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
                             ✅ Duyệt Lên Gian Hàng
@@ -4870,6 +4997,10 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
                             Xóa
                         </button>
+                        <button onclick="rejectSubmission('posts', '${p.id}', 'bài đăng Bảng tin'); closeAdminReviewModal();"
+        class="px-4 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs cursor-pointer">
+    Từ chối
+</button>
                         <button onclick="approveCommunityPost('${p.id}'); closeAdminReviewModal();"
                                 class="px-5 py-2.5 rounded-xl bg-[#808000] text-white font-bold text-xs shadow cursor-pointer">
                             ✅ Duyệt Đăng Công Khai
