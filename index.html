@@ -664,29 +664,32 @@
                         </button>
                     </div>
 
-                    <!-- Nhiệm vụ 2: Đăng bài khều vote/donate (+1 giọt/lần, tối đa 2 giọt/ngày) -->
-                    <div class="p-4 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#476038] text-[11px] font-extrabold">+1 Giọt / bài duyệt</span>
-                                <span id="quest-share-progress" class="text-xs font-extrabold text-[#FFA239]">0 / 2 giọt hôm nay</span>
-                            </div>
-                            <h4 class="text-sm font-extrabold text-[#476038] pt-1">2. Đăng bài khều vote / donate Mai Vàng cho Jun</h4>
-                            <div class="p-3 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] text-xs text-[#6F4E37] leading-relaxed space-y-1">
-                                <p>Bài đăng cần ở chế độ <strong class="text-[#476038]">Công khai</strong>, nội dung kêu gọi bình chọn hoặc donate <strong class="text-[#476038]">Giải Mai Vàng cho Jun Phạm</strong>:</p>
-                                <ul class="list-disc pl-4 space-y-0.5">
-                                    <li>Đối với <strong class="text-[#476038]">Threads</strong>: Gắn chủ đề <strong class="text-[#FFA239]">Jun Phạm Mai Vàng 2026</strong>.</li>
-                                    <li>Đối với <strong class="text-[#476038]">Facebook hoặc Instagram</strong>: Gắn hashtag liên quan (VD: <strong>#JunPham</strong>, <strong>#MaiVang2026</strong>, <strong>#MaiVang32</strong>, <strong>#GiaiMaiVang</strong>).</li>
-                                </ul>
-                                <p class="text-[11px] pt-0.5">Ảnh chụp cần thấy rõ tên tài khoản, chủ đề/hashtag và nội dung bài viết. Mỗi bài duyệt nhận <strong class="text-[#476038]">+1 💧</strong> (tối đa 2 giọt/ngày).</p>
-                            </div>
-                        </div>
-                        <button id="quest-share-btn" type="button" onclick="openSocialQuestModal()"
-                                class="w-full py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shadow-sm cursor-pointer">
-                            📸 Gửi Ảnh Minh Chứng Đăng Bài
-                        </button>
-                    </div>
-                </div>
+                    <!-- Nhiệm vụ 2: Đăng bài khều vote/donate (Tối đa 5 giọt/ngày trên 4 nền tảng) -->
+<div class="p-4 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col justify-between gap-3">
+    <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#476038] text-[11px] font-extrabold">Tối đa +5 💧 / ngày</span>
+            <span id="quest-share-progress" class="text-xs font-extrabold text-[#FFA239]">0 / 5 giọt hôm nay</span>
+        </div>
+        <h4 class="text-sm font-extrabold text-[#476038] pt-1">2. Đăng bài truyền thông khều vote / donate cho Jun</h4>
+        <p class="text-xs text-[#6F4E37] leading-relaxed">
+            Bài đăng đặt ở chế độ <strong class="text-[#476038]">Công khai</strong>, nội dung kêu gọi bình chọn hoặc donate <strong class="text-[#476038]">Giải Mai Vàng cho Jun Phạm</strong> hạng mục <strong class="text-[#FFA239]">Nam ca sĩ được yêu thích nhất</strong>.
+            Đối với <strong class="text-[#476038]">Threads/Facebook/Instagram</strong> <strong class="text-[#FFA239]">+1 giọt nước</strong>; Đối với <strong class="text-[#476038]">TikTok</strong> <strong class="text-[#FFA239]">+2 giọt nước</strong>.
+            Mỗi ngày chỉ duyệt tối đa 1 bài đăng trên 1 nền tảng, tối đa 4 bài đăng khác nhau trên 4 nền tảng sẽ được <strong class="text-[#476038]">+5 giọt nước</strong>.
+            Bài đăng chỉ tính trong ngày, hãy gửi link bài đăng <strong class="text-[#B91C1C]">trước 23h30</strong> để admin duyệt.
+        </p>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="openSocialQuestGuideModal()"
+                class="w-full py-2.5 rounded-xl bg-[#FFEDB9] hover:bg-[#FFA259]/30 border border-[#FFA239] text-[#476038] font-bold text-xs shadow-sm cursor-pointer">
+            📖 Hướng dẫn
+        </button>
+        <button id="quest-share-btn" type="button" onclick="openSocialQuestModal()"
+                class="w-full py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs shadow-sm cursor-pointer">
+            🔗 Gửi link bài đăng
+        </button>
+    </div>
+</div>
 
                 <!-- Admin chờ duyệt minh chứng nhiệm vụ đăng bài (Có chọn nhiều duyệt/xóa cùng lúc) -->
                 <div id="pending-social-quests-section" class="hidden p-4 rounded-2xl bg-[#FFEDB9] border-2 border-dashed border-[#476038] space-y-2.5">
@@ -1211,47 +1214,108 @@
         </div>
     </div>
 
-    <!-- Modal Gửi Minh Chứng Nhiệm Vụ Đăng Bài Hàng Ngày -->
-    <div id="social-quest-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeSocialQuestModal()">
-        <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
-                <h3 class="text-lg font-extrabold text-[#476038]">Gửi Minh Chứng Đăng Bài MXH</h3>
-                <button onclick="closeSocialQuestModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+<!-- Modal Hướng Dẫn Chi Tiết Nhiệm Vụ Đăng Bài Truyền Thông -->
+<div id="social-quest-guide-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeSocialQuestGuideModal()">
+    <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">📖 Hướng Dẫn Đăng Bài Truyền Thông</h3>
+            <button onclick="closeSocialQuestGuideModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm text-[#6F4E37] leading-relaxed">
+            <div class="p-3.5 rounded-2xl bg-[#FFF0BE] border border-[#FFA239] space-y-1.5">
+                <p class="font-extrabold text-[#476038]">1. Yêu cầu chung:</p>
+                <ul class="list-disc pl-4 space-y-1">
+                    <li>Bài đăng phải đặt ở chế độ <strong class="text-[#476038]">Công khai</strong>.</li>
+                    <li><strong class="text-[#476038]">Nội dung giữa các nền tảng là khác nhau.</strong> Nội dung tự do sáng tạo nhưng đều có mục tiêu là khều vote, donate <strong>Hái Mai về cho Jun</strong> hạng mục <strong class="text-[#FFA239]">Nam ca sĩ được yêu thích nhất</strong>.</li>
+                    <li>Bài đăng chỉ tính trong ngày, vui lòng gửi link <strong class="text-[#B91C1C]">trước 23h30</strong> để Admin duyệt.</li>
+                    <li>Mỗi ngày chỉ duyệt tối đa <strong class="text-[#476038]">1 bài / 1 nền tảng</strong> (tối đa 4 bài trên 4 nền tảng = <strong class="text-[#476038]">+5 💧</strong>).</li>
+                </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white border border-[#FFA239]/60 space-y-1.5">
+                <p class="font-extrabold text-[#476038]">2. Quy định gắn chủ đề / hashtag theo từng nền tảng:</p>
+                <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong class="text-[#476038]">Threads (+1 💧):</strong> Gắn chủ đề <strong class="text-[#FFA239]">Jun Phạm Mai Vàng 2026</strong>.</li>
+                    <li><strong class="text-[#476038]">Facebook (+1 💧) / Instagram (+1 💧):</strong> Gắn hashtag liên quan (VD: <strong>#JunPham</strong>, <strong>#MaiVang2026</strong>, <strong>#MaiVang32</strong>, <strong>#GiaiMaiVang</strong>).</li>
+                    <li><strong class="text-[#476038]">TikTok (+2 💧):</strong> Gắn hashtag chung giống Facebook/Instagram (VD: <strong>#JunPham</strong>, <strong>#MaiVang2026</strong>, <strong>#MaiVang32</strong>, <strong>#GiaiMaiVang</strong>).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeSocialQuestGuideModal()" class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">Đóng</button>
+            <button type="button" onclick="closeSocialQuestGuideModal(); openSocialQuestModal();" class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">🔗 Gửi link ngay</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Gửi Nhiều Link Bài Đăng Cùng Lúc (4 nền tảng) -->
+<div id="social-quest-modal" class="fixed inset-0 z-50 hidden bg-[#476038]/55 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeSocialQuestModal()">
+    <div class="bg-[#FFFDF7] border-2 border-[#FFA239] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-[#808080]/25 pb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">🔗 Gửi Link Bài Đăng Truyền Thông</h3>
+            <button onclick="closeSocialQuestModal()" class="p-1.5 rounded-xl bg-[#FFEDB9] text-[#476038] cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p class="text-xs text-[#6F4E37] leading-relaxed">
+            Bạn có thể dán <strong class="text-[#476038]">1 hoặc nhiều link cùng lúc</strong> vào các nền tảng tương ứng bên dưới (ô nào chưa đăng có thể để trống). Gửi <strong class="text-[#B91C1C]">trước 23h30</strong> trong ngày.
+        </p>
+        <form onsubmit="submitSocialQuestProof(event)" class="space-y-3 text-xs">
+            <!-- Hàng Threads -->
+            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                <div class="sm:w-36 shrink-0 flex items-center justify-between sm:block">
+                    <p class="font-extrabold text-[#476038]">Threads</p>
+                    <span class="text-[11px] font-bold text-[#FFA239]">+1 Giọt nước 💧</span>
+                </div>
+                <input type="url" id="social-link-threads" placeholder="Dán link bài Threads công khai..."
+                       class="flex-1 w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#808080]/30 text-[#476038] font-medium">
+            </div>
+
+            <!-- Hàng Facebook -->
+            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                <div class="sm:w-36 shrink-0 flex items-center justify-between sm:block">
+                    <p class="font-extrabold text-[#476038]">Facebook</p>
+                    <span class="text-[11px] font-bold text-[#FFA239]">+1 Giọt nước 💧</span>
+                </div>
+                <input type="url" id="social-link-facebook" placeholder="Dán link bài Facebook công khai..."
+                       class="flex-1 w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#808080]/30 text-[#476038] font-medium">
+            </div>
+
+            <!-- Hàng Instagram -->
+            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                <div class="sm:w-36 shrink-0 flex items-center justify-between sm:block">
+                    <p class="font-extrabold text-[#476038]">Instagram</p>
+                    <span class="text-[11px] font-bold text-[#FFA239]">+1 Giọt nước 💧</span>
+                </div>
+                <input type="url" id="social-link-instagram" placeholder="Dán link bài Instagram công khai..."
+                       class="flex-1 w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#808080]/30 text-[#476038] font-medium">
+            </div>
+
+            <!-- Hàng TikTok -->
+            <div class="p-3 rounded-2xl bg-[#FFF0BE] border-2 border-[#FFA239] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                <div class="sm:w-36 shrink-0 flex items-center justify-between sm:block">
+                    <p class="font-extrabold text-[#476038]">TikTok</p>
+                    <span class="text-[11px] font-extrabold text-[#B91C1C]">+2 Giọt nước 💧</span>
+                </div>
+                <input type="url" id="social-link-tiktok" placeholder="Dán link video TikTok công khai..."
+                       class="flex-1 w-full px-3 py-2 rounded-xl bg-white border border-[#FFA239]/60 text-[#476038] font-medium">
+            </div>
+
+            <div class="pt-2 flex justify-end gap-2">
+                <button type="button" onclick="closeSocialQuestModal()"
+                        class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">
+                    Hủy
+                </button>
+                <button type="submit"
+                        class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">
+                    Gửi Duyệt
                 </button>
             </div>
-            <p class="text-xs text-[#6F4E37] leading-relaxed">
-                Đăng bài khều vote / donate Giải Mai Vàng cho Jun Phạm trên Threads, Facebook, X hoặc TikTok. Mỗi bài hợp lệ được duyệt sẽ nhận <strong class="text-[#476038]">+1 Giọt nước 💧</strong> (Tối đa 2 giọt/ngày).
-            </p>
-            <form onsubmit="submitSocialQuestProof(event)" class="space-y-3 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-[#476038] mb-1">Link bài viết hoặc ghi chú nền tảng *</label>
-                    <input type="text" id="social-quest-link" required maxlength="150" placeholder="VD: https://threads.net/... hoặc Bài đăng Facebook"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh chụp màn hình bài đã đăng *</label>
-                    <div class="flex flex-col gap-2">
-                        <button type="button" onclick="openFileAttachmentPicker('social-quest-image', 'social-quest-badge')"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
-                            <span>Chèn tệp ảnh chụp bài đăng</span>
-                        </button>
-                        <input type="text" id="social-quest-image" required placeholder="Hoặc dán link Google Drive ảnh chụp bài đăng..."
-                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-xs text-[#476038] font-medium">
-                    </div>
-                    <p id="social-quest-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeSocialQuestModal()"
-                            class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">
-                        Hủy
-                    </button>
-                    <button type="submit"
-                            class="px-5 py-2.5 rounded-xl carrot-btn-gradient text-white font-bold text-xs shadow cursor-pointer">
-                        Gửi Chờ Admin Duyệt (+1 💧)
-                    </button>
-                </div>
+        </form>
+    </div>
+</div>
+
             </form>
         </div>
     </div>
@@ -1704,14 +1768,13 @@
                 checkinBtn.classList.toggle('opacity-60', checkedInToday);
             }
 
-            const sharesToday = userLastShareDate === today ? (Number(userDailyShareCount) || 0) : 0;
-            const shareProgress = document.getElementById('quest-share-progress');
-            const shareBtn = document.getElementById('quest-share-btn');
-            if (shareProgress) shareProgress.textContent = `${Math.min(sharesToday, 2)} / 2 giọt hôm nay${sharesToday >= 2 ? ' ✅' : ''}`;
-            if (shareBtn) {
-                shareBtn.textContent = sharesToday >= 2 ? '✅ Đã Đạt Tối Đa 2 Giọt Hôm Nay' : '📸 Gửi Ảnh Minh Chứng Đăng Bài';
-            }
-        }
+const sharesToday = userLastShareDate === today ? (Number(userDailyShareCount) || 0) : 0;
+const shareProgress = document.getElementById('quest-share-progress');
+const shareBtn = document.getElementById('quest-share-btn');
+if (shareProgress) shareProgress.textContent = `${Math.min(sharesToday, 5)} / 5 giọt hôm nay${sharesToday >= 5 ? ' ✅' : ''}`;
+if (shareBtn) {
+    shareBtn.textContent = sharesToday >= 5 ? '✅ Đã Đạt 5 Giọt' : '🔗 Gửi link bài đăng';
+}
 
         function updateWaterAndGardenDisplay() {
             const safeWater = Math.max(0, Number(userWaterBalance || 0));
@@ -1835,87 +1898,138 @@
             }
         };
 
-        window.openSocialQuestModal = function () {
-            if (!isGoogleAccountLoggedIn()) {
-                openAuthModal();
-                showToast('Vui lòng đăng nhập tài khoản để gửi minh chứng nhiệm vụ hàng ngày!', 'info');
-                return;
-            }
-            const today = getTodayStr();
-            const sharesToday = userLastShareDate === today ? (Number(userDailyShareCount) || 0) : 0;
-            if (sharesToday >= 2) {
-                showToast('Bạn đã nhận tối đa 2 Giọt nước từ nhiệm vụ đăng bài hôm nay rồi! Quay lại vào ngày mai nhé.', 'info');
-                return;
-            }
-            document.getElementById('social-quest-modal')?.classList.remove('hidden');
-        };
+        window.openSocialQuestGuideModal = function () {
+    document.getElementById('social-quest-guide-modal')?.classList.remove('hidden');
+};
 
-        window.closeSocialQuestModal = function () {
-            document.getElementById('social-quest-modal')?.classList.add('hidden');
-        };
+window.closeSocialQuestGuideModal = function () {
+    document.getElementById('social-quest-guide-modal')?.classList.add('hidden');
+};
 
-        window.submitSocialQuestProof = async function (e) {
-            e.preventDefault();
-            if (!isGoogleAccountLoggedIn()) {
-                openAuthModal();
-                return;
-            }
-            const linkOrNote = document.getElementById('social-quest-link')?.value.trim();
-            const proofImg = document.getElementById('social-quest-image')?.value.trim();
-            if (!linkOrNote || !proofImg) return;
+window.openSocialQuestModal = function () {
+    if (!isGoogleAccountLoggedIn()) {
+        openAuthModal();
+        showToast('Vui lòng đăng nhập tài khoản để gửi link bài đăng!', 'info');
+        return;
+    }
+    const today = getTodayStr();
+    const sharesToday = userLastShareDate === today ? (Number(userDailyShareCount) || 0) : 0;
+    if (sharesToday >= 5) {
+        showToast('Bạn đã đạt tối đa 5 Giọt nước từ nhiệm vụ đăng bài hôm nay rồi! Quay lại vào ngày mai nhé.', 'info');
+        return;
+    }
+    document.getElementById('social-quest-modal')?.classList.remove('hidden');
+};
 
-            try {
-                await addDoc(publicCol('social_quests'), {
-                    email: currentUser.email.trim().toLowerCase(),
-                    displayName: currentUser.name || currentUser.email.split('@')[0],
-                    linkOrNote,
-                    proofImage: proofImg,
-                    questDate: getTodayStr(),
-                    status: 'PENDING',
-                    createdAtMs: Date.now()
-                });
-                e.target.reset();
-                document.getElementById('social-quest-badge')?.classList.add('hidden');
-                closeSocialQuestModal();
-                showToast('Đã gửi minh chứng đăng bài! Admin sẽ duyệt và cộng +1 💧 vào ví của bạn.', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Lỗi khi gửi minh chứng đăng bài. Vui lòng thử lại!', 'error');
-            }
-        };
+window.closeSocialQuestModal = function () {
+    document.getElementById('social-quest-modal')?.classList.add('hidden');
+};
 
-        window.approveSocialQuest = async function (questId, customWaterAmount = null) {
-            if (!isTeamAdmin()) return;
-            const q = socialQuests.find(item => item.id === questId);
-            if (!q || q.status === 'APPROVED') return;
+window.submitSocialQuestProof = async function (e) {
+    e.preventDefault();
+    if (!isGoogleAccountLoggedIn()) {
+        openAuthModal();
+        return;
+    }
 
-            const waterToAdd = customWaterAmount !== null ? Math.max(0, Number(customWaterAmount)) : 1;
-            try {
-                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'social_quests', questId), {
-                    status: 'APPROVED',
-                    approvedWater: waterToAdd,
-                    approvedBy: currentUser.email,
-                    approvedAtMs: Date.now()
-                });
-                if (q.email && waterToAdd > 0) {
-                    await applyWaterRewardAndLog(
-                        q.email,
-                        waterToAdd,
-                        'Đăng bài khều vote / donate',
-                        q.linkOrNote || 'Minh chứng đăng bài MXH hợp lệ',
-                        {
-                            name: q.displayName || q.email.split('@')[0],
-                            lastShareDate: q.questDate || getTodayStr(),
-                            dailyShareCount: increment(1)
-                        }
-                    );
+    const entries = [
+        { platform: 'Threads', link: document.getElementById('social-link-threads')?.value.trim() || '', water: 1 },
+        { platform: 'Facebook', link: document.getElementById('social-link-facebook')?.value.trim() || '', water: 1 },
+        { platform: 'Instagram', link: document.getElementById('social-link-instagram')?.value.trim() || '', water: 1 },
+        { platform: 'TikTok', link: document.getElementById('social-link-tiktok')?.value.trim() || '', water: 2 }
+    ].filter(item => item.link !== '');
+
+    if (entries.length === 0) {
+        showToast('Vui lòng dán ít nhất 1 đường link bài đăng!', 'error');
+        return;
+    }
+
+    const today = getTodayStr();
+    const myEmail = currentUser.email.trim().toLowerCase();
+    const toSubmit = [];
+    const skippedPlatforms = [];
+
+    entries.forEach(item => {
+        const duplicate = socialQuests.some(q =>
+            q.email === myEmail &&
+            q.questDate === today &&
+            (q.platform || 'Threads') === item.platform
+        );
+        if (duplicate) {
+            skippedPlatforms.push(item.platform);
+        } else {
+            toSubmit.push(item);
+        }
+    });
+
+    if (toSubmit.length === 0) {
+        showToast(`Hôm nay bạn đã gửi bài trên ${skippedPlatforms.join(', ')} rồi!`, 'info');
+        return;
+    }
+
+    try {
+        for (const item of toSubmit) {
+            await addDoc(publicCol('social_quests'), {
+                email: myEmail,
+                displayName: currentUser.name || currentUser.email.split('@')[0],
+                platform: item.platform,
+                linkOrNote: item.link,
+                proofImage: '',
+                expectedWater: item.water,
+                questDate: today,
+                status: 'PENDING',
+                createdAtMs: Date.now()
+            });
+        }
+        e.target.reset();
+        closeSocialQuestModal();
+
+        const totalExpected = toSubmit.reduce((sum, i) => sum + i.water, 0);
+        const sentNames = toSubmit.map(i => i.platform).join(', ');
+        showToast(
+            `Đã gửi ${toSubmit.length} link (${sentNames})! Khi duyệt sẽ nhận +${totalExpected} 💧.` +
+            (skippedPlatforms.length ? ` (Bỏ qua trùng hôm nay: ${skippedPlatforms.join(', ')})` : ''),
+            'success'
+        );
+    } catch (err) {
+        console.error(err);
+        showToast('Lỗi khi gửi link bài đăng. Vui lòng thử lại!', 'error');
+    }
+};
+
+window.approveSocialQuest = async function (questId, customWaterAmount = null) {
+    if (!isTeamAdmin()) return;
+    const q = socialQuests.find(item => item.id === questId);
+    if (!q || q.status === 'APPROVED') return;
+
+    const defaultWater = Number(q.expectedWater || (q.platform === 'TikTok' ? 2 : 1));
+    const waterToAdd = customWaterAmount !== null ? Math.max(0, Number(customWaterAmount)) : defaultWater;
+    try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'social_quests', questId), {
+            status: 'APPROVED',
+            approvedWater: waterToAdd,
+            approvedBy: currentUser.email,
+            approvedAtMs: Date.now()
+        });
+        if (q.email && waterToAdd > 0) {
+            await applyWaterRewardAndLog(
+                q.email,
+                waterToAdd,
+                `Đăng bài ${q.platform || 'MXH'} khều vote / donate`,
+                q.linkOrNote || 'Bài đăng hợp lệ',
+                {
+                    name: q.displayName || q.email.split('@')[0],
+                    lastShareDate: q.questDate || getTodayStr(),
+                    dailyShareCount: increment(waterToAdd)
                 }
-                showToast(`Đã duyệt nhiệm vụ & cộng +${waterToAdd} 💧 cho ${q.displayName}!`, 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Lỗi khi duyệt nhiệm vụ đăng bài!', 'error');
-            }
-        };
+            );
+        }
+        showToast(`Đã duyệt bài ${q.platform || ''} & cộng +${waterToAdd} 💧 cho ${q.displayName}!`, 'success');
+    } catch (err) {
+        console.error(err);
+        showToast('Lỗi khi duyệt nhiệm vụ đăng bài!', 'error');
+    }
+};
 
         window.deleteSocialQuest = async function (questId) {
             if (!isTeamAdmin()) return;
@@ -1936,7 +2050,7 @@
                         <div class="flex items-start gap-2.5 min-w-0">
                             <input type="checkbox" data-batch-type="QUEST" value="${q.id}" onclick="event.stopPropagation()" class="mt-1 accent-[#476038] cursor-pointer shrink-0">
                             <div class="min-w-0">
-                                <p class="font-bold text-[#476038]">📢 ${escapeHTML(q.displayName)} <span class="px-2 py-0.5 rounded-full bg-[#38BDF8] text-white text-[10px] font-extrabold ml-1">+1 💧</span> <span class="text-[10px] text-[#FFA239] underline ml-1">(Xem ảnh & sửa)</span></p>
+                                <p class="font-bold text-[#476038]">📢 ${escapeHTML(q.displayName)} <span class="px-2 py-0.5 rounded-full bg-[#38BDF8] text-white text-[10px] font-extrabold ml-1">${escapeHTML(q.platform || 'MXH')} +${q.expectedWater || (q.platform === 'TikTok' ? 2 : 1)} 💧</span>
                                 <p class="text-[11px] text-[#6F4E37] truncate max-w-[240px] sm:max-w-md">${escapeHTML(q.linkOrNote || '')}</p>
                             </div>
                         </div>
@@ -4510,7 +4624,7 @@
             } else if (type === 'QUEST') {
                 const q = socialQuests.find(item => item.id === id);
                 if (!q) return;
-                const defaultWater = Number(q.approvedWater || 1);
+                const defaultWater = Number(q.approvedWater || q.expectedWater || (q.platform === 'TikTok' ? 2 : 1));
                 titleEl.textContent = `Duyệt Nhiệm Vụ Đăng Bài • ${q.displayName}`;
                 bodyEl.innerHTML = `
                     <div class="p-3.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1 text-xs">
@@ -4522,7 +4636,7 @@
                         <input type="number" id="admin-custom-quest-water" min="0" max="5" value="${defaultWater}"
                                class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#38BDF8] text-sm font-extrabold text-[#476038]">
                     </div>
-                    ${buildProofImageViewerHTML(q.proofImage, `Minh chứng đăng bài ${q.displayName}`)}
+                    ${q.linkOrNote ? `<a href="${escapeHTML(q.linkOrNote)}" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 text-center rounded-xl carrot-btn-gradient text-white text-xs font-bold shadow">🔗 Mở kiểm tra bài đăng ${escapeHTML(q.platform || '')} ↗</a>` : ''}
                     <div class="pt-2 flex justify-end gap-2">
                         <button onclick="deleteSocialQuest('${q.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
