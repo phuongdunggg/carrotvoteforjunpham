@@ -1640,6 +1640,19 @@
             }
         ];
 
+        // Tải trước toàn bộ ảnh vườn cà rốt để chuyển giai đoạn không bị khựng
+        [
+            'carrot-stage-1.png',
+            'carrot-stage-2.png',
+            'carrot-stage-3.png',
+            'carrot-stage-4.png',
+            'carrot-stage-5.png',
+            'carrot-stage-rain.png'
+        ].forEach(src => {
+            const preloadImg = new Image();
+            preloadImg.src = src;
+        });
+
         function getTodayStr() {
             const now = new Date();
             const y = now.getFullYear();
@@ -1807,11 +1820,20 @@
             const stageIdx = Math.min(Math.max(Number(userGardenStage) || 0, 0), 4);
             const cfg = GARDEN_STAGES_CONFIG[stageIdx];
 
-            const imgEl = document.getElementById('garden-stage-image');
-            if (imgEl) {
-                imgEl.onerror = function () { this.src = cfg.fallback; };
-                if (!imgEl.src.endsWith(cfg.img)) imgEl.src = cfg.img;
-            }
+         const imgEl = document.getElementById('garden-stage-image');
+         if (imgEl) {
+             imgEl.onerror = function () { this.src = cfg.fallback; };
+             if (!imgEl.src.endsWith(cfg.img)) {
+                 imgEl.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                 imgEl.style.opacity = '0.2';
+                 imgEl.style.transform = 'scale(0.98)';
+                 setTimeout(() => {
+                     imgEl.src = cfg.img;
+                     imgEl.style.opacity = '1';
+                     imgEl.style.transform = 'scale(1)';
+                 }, 140);
+             }
+         }
 
             const badgeEl = document.getElementById('garden-stage-badge');
             if (badgeEl) badgeEl.textContent = cfg.badge;
