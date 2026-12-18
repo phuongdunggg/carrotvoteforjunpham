@@ -4577,7 +4577,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             if (!titleEl || !bodyEl || !isGoogleAccountLoggedIn()) return;
 
             if (isTeamAdmin()) {
-                titleEl.textContent = 'Lịch Sử Hoạt Động Đã Duyệt (Admin)';
+                titleEl.textContent = 'Lịch Sử Hoạt Động Của Admin';
                 const approvedDonors = donors.filter(d => d.status === 'APPROVED');
                 const approvedProofs = voteProofs.filter(p => p.status === 'APPROVED');
                 const approvedQuests = socialQuests.filter(q => q.status === 'APPROVED');
