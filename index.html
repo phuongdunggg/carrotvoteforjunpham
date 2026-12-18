@@ -4016,14 +4016,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     const isPendingItem = g.status !== 'APPROVED';
                     const canEdit = admin || (firebaseUser && g.creatorUid && g.creatorUid === firebaseUser.uid);
                     const shippingLabel = g.shipping || 'Người nhận trả ship';
-                    ${(Array.isArray(g.shippingMethods) && g.shippingMethods.length > 0
-    ? g.shippingMethods
-    : String(shippingLabel).split(' • ')
-).map(m => `
-    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.includes('gửi') ? 'bg-[#808000] text-white' : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]'}">
-        🚚 ${escapeHTML(m.trim())}
-    </span>
-`).join('')}
+                    
                     const shippingColor = shippingLabel.includes('gửi')
                         ? 'bg-[#808000] text-white'
                         : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]';
@@ -4050,9 +4043,14 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                                 ? '🎁 Quà của Carrot Ẩn Danh'
                                                 : `🎁 Quà của Carrot: ${escapeHTML(g.donorName || 'Carrot Đóng Góp')}`}
                                         </span>
-                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${shippingColor}">
-                                            🚚 ${escapeHTML(shippingLabel)}
-                                        </span>                                        
+                                        ${(Array.isArray(g.shippingMethods) && g.shippingMethods.length > 0
+    ? g.shippingMethods
+    : String(shippingLabel).split(' • ').map(s => s.trim()).filter(Boolean)
+).map(m => `
+    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m.includes('gửi') ? 'bg-[#808000] text-white' : 'bg-[#FFEDB9] text-[#476038] border border-[#FFA239]'}">
+        🚚 ${escapeHTML(m)}
+    </span>
+`).join('')}                                       
                                         ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#476038] text-white">⏳ Chờ Admin duyệt</span>` : ''}
                                     </div>
                                     <h3 class="text-base font-extrabold text-[#476038] leading-snug">${escapeHTML(g.title)}</h3>
