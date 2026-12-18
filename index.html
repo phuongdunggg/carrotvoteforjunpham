@@ -1826,8 +1826,6 @@
 
         let lastRenderedGardenStage = null;
         function renderGardenUI() {
-            const stageIdx = Math.min(Math.max(Number(userGardenStage) || 0, 0), 4);
-            const cfg = GARDEN_STAGES_CONFIG[stageIdx];
             if (isGardenRaining) return;
             const stageIdx = Math.min(Math.max(Number(userGardenStage) || 0, 0), 4);
             const cfg = GARDEN_STAGES_CONFIG[stageIdx];
