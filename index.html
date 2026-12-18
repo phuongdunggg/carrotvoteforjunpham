@@ -2050,7 +2050,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                         <div class="flex items-start gap-2.5 min-w-0">
                             <input type="checkbox" data-batch-type="QUEST" value="${q.id}" onclick="event.stopPropagation()" class="mt-1 accent-[#476038] cursor-pointer shrink-0">
                             <div class="min-w-0">
-                                <p class="font-bold text-[#476038]">📢 ${escapeHTML(q.displayName)} <span class="px-2 py-0.5 rounded-full bg-[#38BDF8] text-white text-[10px] font-extrabold ml-1">${escapeHTML(q.platform || 'MXH')} +${q.expectedWater || (q.platform === 'TikTok' ? 2 : 1)} 💧</span>
+                                <p class="font-bold text-[#476038]">📢 ${escapeHTML(q.displayName)} <span class="px-2 py-0.5 rounded-full bg-[#38BDF8] text-white text-[10px] font-extrabold ml-1">${escapeHTML(q.platform || 'MXH')} +${q.expectedWater || (q.platform === 'TikTok' ? 2 : 1)} 💧</span></p>
                                 <p class="text-[11px] text-[#6F4E37] truncate max-w-[240px] sm:max-w-md">${escapeHTML(q.linkOrNote || '')}</p>
                             </div>
                         </div>
