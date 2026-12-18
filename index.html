@@ -3996,7 +3996,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0BE] text-[#476038] border border-[#FFA239]/70">
                                             ${g.isAnonymous || g.donorName === 'Carrot Ẩn Danh'
                                                 ? '🎁 Quà của Carrot Ẩn Danh'
-                                                : `🎁 Quà của Carrot: "${escapeHTML(g.donorName || Carrot Đóng Góp)}"`}
+                                                : `🎁 Quà của Carrot: ${escapeHTML(g.donorName || 'Carrot Đóng Góp')}`}
                                         </span>
                                         ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#476038] text-white">⏳ Chờ Admin duyệt</span>` : ''}
                                     </div>
