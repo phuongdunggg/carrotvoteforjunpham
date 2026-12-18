@@ -469,8 +469,8 @@
                             </p>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-[#476038] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai) *</label>
-                            <input type="text" id="donor-note" required maxlength="120" placeholder="Chúc anh Jun rinh cúp Mai Vàng rực rỡ!"
+                            <label class="block text-xs font-bold text-[#476038] mb-1">Lời nhắn gửi Jun Phạm (Hiển thị công khai - Không bắt buộc)</label>
+                            <input type="text" id="donor-note" maxlength="120" placeholder="Chúc anh Jun rinh cúp Mai Vàng rực rỡ!"
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
@@ -3037,7 +3037,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             const note = document.getElementById('donor-note').value.trim();
             const driveLink = document.getElementById('donor-drive').value.trim();
 
-            if (!name || !amount || !note) return;
+            if (!name || !amount) return;
             if (selectedDonorImages.length === 0 && !driveLink) {
                 showToast('Vui lòng chọn ít nhất 1 ảnh sao kê hoặc dán link Google Drive!', 'error');
                 return;
