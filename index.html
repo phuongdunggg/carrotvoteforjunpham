@@ -3990,14 +3990,14 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                 </div>
                                 <div class="p-5 space-y-2.5">
                                     <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${shippingColor}">
-                                            🚚 ${escapeHTML(shippingLabel)}
-                                        </span>
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0BE] text-[#476038] border border-[#FFA239]/70">
                                             ${g.isAnonymous || g.donorName === 'Carrot Ẩn Danh'
                                                 ? '🎁 Quà của Carrot Ẩn Danh'
                                                 : `🎁 Quà của Carrot: ${escapeHTML(g.donorName || 'Carrot Đóng Góp')}`}
                                         </span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${shippingColor}">
+                                            🚚 ${escapeHTML(shippingLabel)}
+                                        </span>                                        
                                         ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#476038] text-white">⏳ Chờ Admin duyệt</span>` : ''}
                                     </div>
                                     <h3 class="text-base font-extrabold text-[#476038] leading-snug">${escapeHTML(g.title)}</h3>
