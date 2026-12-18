@@ -64,6 +64,7 @@
     <input type="file" id="direct-file-picker" accept="image/*" class="hidden">
     <input type="file" id="multi-proof-file-picker" accept="image/*" multiple class="hidden">
     <input type="file" id="multi-donor-file-picker" accept="image/*" multiple class="hidden">
+    <input type="file" id="multi-gift-file-picker" accept="image/*" multiple class="hidden">
 
     <!-- Thanh điều hướng trên cùng -->
     <header class="sticky top-0 z-40 bg-[#FFF0BE]/92 backdrop-blur-md border-b border-[#FFA239]/40">
@@ -1029,17 +1030,21 @@
                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh quà tặng *</label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <button type="button" onclick="openFileAttachmentPicker('new-gift-drive', 'new-gift-drive-badge')"
-                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
-                            <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
-                            <span>Chèn tệp ảnh</span>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh quà tặng (Không giới hạn số lượng) *</label>
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="openUnlimitedGiftImagesPicker()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm">
+                            <i data-lucide="images" class="w-4 h-4 text-[#FFA239]"></i>
+                            <span>+ Chọn tệp ảnh quà tặng (Không giới hạn số lượng)</span>
                         </button>
-                        <input type="text" id="new-gift-drive" required placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link Google Drive..."
-                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] text-xs font-medium">
+                        <div id="gift-multi-images-preview" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[#FFEDB9]/55 border border-[#FFA239]/50"></div>
+                        <input type="text" id="new-gift-drive" placeholder="Hoặc dán link Google Drive (nếu không chọn tệp)..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] text-xs font-medium">
                     </div>
                     <p id="new-gift-drive-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
+                    <p class="text-[11px] text-[#6F4E37] mt-1.5 leading-relaxed bg-[#FFF0BE] border border-[#FFA239]/60 rounded-xl px-2.5 py-1.5">
+                        💡 <strong>Khuyến khích:</strong> Bạn có thể đăng nhiều ảnh cho cùng 1 món quà (các góc chụp khác nhau). Nếu có <strong>nhiều món quà khác nhau</strong>, hãy chia thành nhiều bài đăng riêng để các Carrot dễ xem và chọn đổi hơn nhé!
+                    </p>
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="toggleGiftSubmitModal(false)"
@@ -1472,6 +1477,7 @@
         let selectedProofImages = [];
         let isGardenRaining = false;
         let selectedDonorImages = [];
+        let selectedGiftImages = [];
         let adminHistoryTab = 'DONATE';
         let userHistoryTab = 'GIFT_REDEEMED'; // 'GIFT_REDEEMED' | 'QUOTES'
 
@@ -2194,7 +2200,60 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             selectedDonorImages.splice(index, 1);
             renderDonorMultiImagesPreview();
         };
+        window.renderGiftMultiImagesPreview = function () {
+            const container = document.getElementById('gift-multi-images-preview');
+            const badge = document.getElementById('new-gift-drive-badge');
+            if (!container) return;
 
+            if (selectedGiftImages.length === 0) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            container.innerHTML = selectedGiftImages.map((src, idx) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border border-[#FFA239] bg-white group">
+                    <img src="${src}" class="w-full h-full object-cover" alt="Ảnh quà ${idx + 1}">
+                    <button type="button" onclick="removeGiftImageAt(${idx})" title="Xóa ảnh này"
+                            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#476038]/90 text-white text-[10px] font-bold flex items-center justify-center cursor-pointer">
+                        ✕
+                    </button>
+                    <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold">#${idx + 1}</span>
+                </div>
+            `).join('');
+
+            if (badge) {
+                badge.textContent = `✅ Đã đính kèm ${selectedGiftImages.length} ảnh quà tặng`;
+                badge.classList.remove('hidden');
+            }
+        };
+
+        window.removeGiftImageAt = function (index) {
+            selectedGiftImages.splice(index, 1);
+            renderGiftMultiImagesPreview();
+        };
+
+        window.openUnlimitedGiftImagesPicker = function () {
+            const picker = document.getElementById('multi-gift-file-picker');
+            if (!picker) return;
+            picker.value = '';
+            picker.onchange = async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                showToast(`Đang xử lý ${files.length} ảnh quà tặng...`, 'info');
+                for (const f of files) {
+                    if (f.type.startsWith('image/')) {
+                        const dataUrl = await compressProofImageFile(f);
+                        selectedGiftImages.push(dataUrl);
+                    }
+                }
+                renderGiftMultiImagesPreview();
+                showToast(`Đã thêm ${files.length} ảnh (Tổng cộng: ${selectedGiftImages.length} ảnh)!`, 'success');
+            };
+            picker.click();
+        };
         window.openUnlimitedDonorImagesPicker = function () {
             const picker = document.getElementById('multi-donor-file-picker');
             if (!picker) return;
@@ -2574,6 +2633,8 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 if (harvestLabel) harvestLabel.textContent = `Tài khoản: ${currentUser.name} (${currentUser.email})`;
                 if (harvestLoginBtn) harvestLoginBtn.classList.add('hidden');
                 if (proofAccountNote) proofAccountNote.textContent = `Đang ghi nhận cho: ${currentUser.name} (${currentUser.email})`;
+                const donorEmailInput = document.getElementById('donor-email');
+                if (donorEmailInput && !donorEmailInput.value) donorEmailInput.value = currentUser.email;
             } else {
                 slot.innerHTML = `
                     <button onclick="openAuthModal()"
@@ -3443,6 +3504,8 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 document.getElementById('new-gift-note').value = '';
                 document.getElementById('new-gift-drive').value = '';
                 document.getElementById('new-gift-drive-badge')?.classList.add('hidden');
+                selectedGiftImages = [];
+                renderGiftMultiImagesPreview();
             }
             modal.classList.toggle('hidden', !show);
         };
@@ -3467,6 +3530,8 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             document.getElementById('new-gift-note').value = g.note || '';
             document.getElementById('new-gift-drive').value = g.image || '';
             document.getElementById('new-gift-drive-badge')?.classList.add('hidden');
+            selectedGiftImages = Array.isArray(g.images) && g.images.length > 0 ? [...g.images] : (g.image ? [g.image] : []);
+            renderGiftMultiImagesPreview();
             toggleGiftSubmitModal(true, false);
         };
 
@@ -3480,9 +3545,14 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             const shipping = document.getElementById('new-gift-shipping').value;
             const desc = document.getElementById('new-gift-desc').value.trim();
             const note = document.getElementById('new-gift-note').value.trim();
-            const image = document.getElementById('new-gift-drive').value.trim();
-
-            if (!title || cost < 1 || stock < 1 || !contactInfo || !desc || !image) return;
+            const driveImage = document.getElementById('new-gift-drive').value.trim();
+if (!title || cost < 1 || stock < 1 || !contactInfo || !desc) return;
+if (selectedGiftImages.length === 0 && !driveImage) {
+    showToast('Vui lòng chọn ít nhất 1 ảnh quà tặng hoặc dán link Google Drive!', 'error');
+    return;
+}
+const image = selectedGiftImages[0] || driveImage;
+const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveImage];
 
             const autoApprove = isTeamAdmin();
             try {
@@ -3496,6 +3566,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                         desc,
                         note,
                         image,
+                        images,
                         status: autoApprove ? 'APPROVED' : 'PENDING',
                         updatedAtMs: Date.now()
                     });
@@ -3516,6 +3587,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                         desc,
                         note,
                         image,
+                        images,
                         donorName: isGoogleAccountLoggedIn() ? currentUser.name : 'Carrot Đóng Góp',
                         creatorEmail: isGoogleAccountLoggedIn() ? currentUser.email.trim().toLowerCase() : '',
                         creatorUid: firebaseUser ? firebaseUser.uid : '',
@@ -3524,6 +3596,8 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     });
                     e.target.reset();
                     document.getElementById('new-gift-drive-badge')?.classList.add('hidden');
+                    selectedGiftImages = [];
+                renderGiftMultiImagesPreview();
                     toggleGiftSubmitModal(false);
 
                     showToast(
@@ -4390,11 +4464,14 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                                 <p class="text-xs text-[#6F4E37]">Chưa có người dùng nào đổi quà do bạn đóng góp.</p>
                             ` : `
                                 <div class="space-y-2 max-h-[30vh] overflow-y-auto pr-1">
-                                    ${myGiftRedemptions.map(r => `
-                                        <div class="p-3 rounded-xl bg-white border border-[#FFA239]/45 space-y-1 text-xs">
-                                            <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
-                                            <p class="text-[#6F4E37]"><strong>Người nhận:</strong> ${escapeHTML(r.receiverName || '')} • <strong>Liên hệ:</strong> ${escapeHTML(r.receiverContact || '')}</p>
-                                            <p class="text-[#6F4E37]"><strong>Nhận hàng:</strong> <span class="font-bold text-[#476038]">${escapeHTML(r.deliveryMethod || 'Ship')}</span>${r.receiverAddress ? ` • <strong>Địa chỉ:</strong> ${escapeHTML(r.receiverAddress)}` : ''}</p>
+                            ${myGiftRedemptions.map(r => `
+                                        <div onclick="openRedemptionDetailModal('${r.id}')"
+                                             class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/55 border border-[#FFA239]/45 space-y-1 text-xs cursor-pointer transition">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(r.giftTitle || '')}</p>
+                                                <span class="text-[10px] font-bold text-[#FFA239] underline shrink-0">Xem chi tiết →</span>
+                                            </div>
+                                            <p class="text-[#6F4E37]"><strong>Người nhận:</strong> ${escapeHTML(r.receiverName || '')} • <strong>Nhận hàng:</strong> ${escapeHTML(r.deliveryMethod || 'Ship')}</p>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -4496,16 +4573,16 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 const imgSrc = formatImageOrLink(g.image) || 'https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Carrot';
                 const outOfStock = Number(g.stock || 0) <= 0;
                 const shippingLabel = g.shipping || 'Người nhận trả ship';
+                
+const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images : [imgSrc];
+                const galleryHTML = giftImagesArr.map((src, idx) => `
+                    <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-white">
+                        <img src="${escapeHTML(formatImageOrLink(src))}" onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang+Jun+Pham'" alt="${escapeHTML(g.title)} #${idx + 1}" class="w-full max-h-[300px] object-contain mx-auto">
+                    </div>
+                `).join('');
 
                 body.innerHTML = `
-                    <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-[#FFEDB9]">
-                        <img src="${escapeHTML(imgSrc)}" onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang+Jun+Pham'" alt="${escapeHTML(g.title)}" class="w-full max-h-[300px] object-contain mx-auto bg-white">
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-3 py-1 rounded-full bg-[#476038] text-white text-xs font-bold">${g.cost} 🥕</span>
-                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-bold">Còn ${g.stock} suất</span>
-                        <span class="px-3 py-1 rounded-full bg-[#808000] text-white text-xs font-bold">🚚 ${escapeHTML(shippingLabel)}</span>
-                    </div>
+                    ${galleryHTML}
                     <h4 class="text-lg font-extrabold text-[#476038]">${escapeHTML(g.title)}</h4>
                     <p class="text-xs sm:text-sm text-[#6F4E37] leading-relaxed whitespace-pre-line">${escapeHTML(g.desc)}</p>
                     ${g.note ? `
@@ -4572,6 +4649,58 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
 
         window.closeItemDetailModal = function () {
             document.getElementById('item-detail-modal')?.classList.add('hidden');
+        };
+                window.openRedemptionDetailModal = function (redemptionId) {
+            const r = redemptions.find(item => item.id === redemptionId);
+            if (!r) return;
+
+            const modal = document.getElementById('item-detail-modal');
+            const header = document.getElementById('detail-modal-header');
+            const body = document.getElementById('detail-modal-body');
+            if (!modal || !header || !body) return;
+
+            const isDirect = (r.deliveryMethod || '').includes('Nhận trực tiếp');
+            header.textContent = '📦 Chi Tiết Thông Tin Người Đổi Quà';
+            body.innerHTML = `
+                <div class="p-4 rounded-2xl bg-[#FFEDB9] border border-[#FFA239] space-y-1.5 text-xs sm:text-sm">
+                    <p class="font-extrabold text-[#476038] text-base">🎁 ${escapeHTML(r.giftTitle || '')}</p>
+                    <p class="text-[#6F4E37]">Số Carrot đã đổi: <strong class="text-[#FFA239]">${r.cost || 0} 🥕</strong></p>
+                    <p class="text-[11px] text-[#808080]">Thời gian đổi: ${formatDateTimeVN(r.createdAtMs)}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-[#476038]/30 space-y-2.5 text-xs sm:text-sm">
+                    <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#808080]/15">
+                        <span class="text-[#6F4E37] font-semibold">Họ và tên người nhận:</span>
+                        <span class="font-extrabold text-[#476038] text-right">${escapeHTML(r.receiverName || 'Chưa cung cấp')}</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#808080]/15">
+                        <span class="text-[#6F4E37] font-semibold">Thông tin liên hệ:</span>
+                        <span class="font-extrabold text-[#476038] text-right break-all">${escapeHTML(r.receiverContact || 'Chưa cung cấp')}</span>
+                    </div>
+                    <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#808080]/15">
+                        <span class="text-[#6F4E37] font-semibold">Hình thức nhận hàng:</span>
+                        <span class="font-extrabold text-[#476038] text-right">${escapeHTML(r.deliveryMethod || 'Ship')}</span>
+                    </div>
+                    ${!isDirect && r.receiverAddress ? `
+                        <div class="space-y-1 pt-0.5">
+                            <span class="text-[#6F4E37] font-semibold block">Địa chỉ giao hàng:</span>
+                            <p class="p-2.5 rounded-xl bg-[#FFFDF7] border border-[#FFA239]/50 font-bold text-[#476038] leading-relaxed">${escapeHTML(r.receiverAddress)}</p>
+                        </div>
+                    ` : `
+                        <p class="text-[11px] font-semibold text-[#808000]">✨ Người nhận chọn nhận trực tiếp — hãy liên hệ qua SĐT/Zalo/FB ở trên để hẹn trao quà nhé!</p>
+                    `}
+                </div>
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-2">
+                    <button type="button" onclick="copyTextWithToast('${escapeHTML((r.receiverContact || '').replace(/'/g, ''))}', 'Đã sao chép thông tin liên hệ!')"
+                            class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">
+                        📋 Copy liên hệ
+                    </button>
+                    <button type="button" onclick="closeItemDetailModal()"
+                            class="px-4 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#6F4E37] font-bold text-xs cursor-pointer">
+                        Đóng
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
         };
 
         window.openAdminReviewModal = function (type, id) {
