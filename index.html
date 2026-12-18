@@ -453,6 +453,18 @@
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Số tiền đã ủng hộ (VNĐ - Bảo mật) *</label>
                             <input type="number" id="donor-amount" required min="1000" step="1000" placeholder="VD: 50000 hoặc 100000" oninput="updateDonorCarrotPreview()"
+                                <div class="flex flex-wrap gap-1.5 mt-2">
+    <button type="button" onclick="addDonorAmount(50000)" class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] hover:bg-[#FFA259]/40 border border-[#FFA239] text-[11px] font-bold text-[#476038] cursor-pointer">+50k</button>
+    <button type="button" onclick="addDonorAmount(100000)" class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] hover:bg-[#FFA259]/40 border border-[#FFA239] text-[11px] font-bold text-[#476038] cursor-pointer">+100k</button>
+    <button type="button" onclick="addDonorAmount(200000)" class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] hover:bg-[#FFA259]/40 border border-[#FFA239] text-[11px] font-bold text-[#476038] cursor-pointer">+200k</button>
+    <button type="button" onclick="addDonorAmount(500000)" class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] hover:bg-[#FFA259]/40 border border-[#FFA239] text-[11px] font-bold text-[#476038] cursor-pointer">+500k</button>
+    <button type="button" onclick="addDonorAmount(1000000)" class="px-2.5 py-1 rounded-lg bg-[#FFA239]/25 hover:bg-[#FFA239]/45 border border-[#FFA239] text-[11px] font-extrabold text-[#476038] cursor-pointer">+1 triệu</button>
+    <button type="button" onclick="addDonorAmount(2000000)" class="px-2.5 py-1 rounded-lg bg-[#FFA239]/25 hover:bg-[#FFA239]/45 border border-[#FFA239] text-[11px] font-extrabold text-[#476038] cursor-pointer">+2 triệu</button>
+    <button type="button" onclick="setDonorAmount(0)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-gray-100 border border-[#808080]/40 text-[11px] font-bold text-[#6F4E37] cursor-pointer">Xóa</button>
+</div>
+<p class="text-[11px] text-[#6F4E37] mt-1">
+    💡 <strong>Mẹo:</strong> Bạn có thể bấm cộng dồn các nút trên (VD: <em>+1 triệu</em> rồi <em>+500k</em>) để tránh gõ thiếu/dư số 0.
+</p>
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-extrabold">
                             <p id="donor-carrot-preview" class="text-[11px] font-bold text-[#808000] mt-1">
                                 Quy đổi: 50.000đ = 1 🥕 (Nhập tối thiểu 50.000đ để nhận Carrot)
@@ -1022,6 +1034,10 @@
                         <input type="number" id="new-gift-stock" required min="1" value="10"
                                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-[#476038] font-bold">
                     </div>
+                    <p class="text-[11px] font-semibold text-[#6F4E37] bg-[#FFF0BE] border border-[#FFA239]/60 rounded-xl px-3 py-2 leading-relaxed">
+    💡 <strong class="text-[#476038]">Quy đổi tham khảo:</strong>
+    <strong class="text-[#FFA239]">1 Carrot 🥕</strong> = <strong>50.000đ donate</strong> = <strong>5 lượt vote</strong> = <strong>15 điểm</strong> = <strong>15 giọt nước 💧</strong> để CTV dễ tính toán mức đổi quà hợp lý.
+</p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1 flex items-center gap-1">
@@ -2100,15 +2116,35 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             }
         }
 
-        window.updateDonorCarrotPreview = function () {
-            const amount = Number(document.getElementById('donor-amount')?.value || 0);
-            const preview = document.getElementById('donor-carrot-preview');
-            if (!preview) return;
-            const carrots = Math.floor(amount / 50000);
-            preview.textContent = carrots > 0
-                ? `Quy đổi tương đương: +${carrots} 🥕 (nếu có nhập Email tài khoản)`
-                : 'Quy đổi: 50.000đ = 1 🥕 (Nhập tối thiểu 50.000đ để nhận Carrot)';
-        };
+     window.addDonorAmount = function (delta) {
+         const input = document.getElementById('donor-amount');
+         if (!input) return;
+         const current = Math.max(0, Number(input.value || 0));
+         input.value = current + Number(delta || 0);
+         window.updateDonorCarrotPreview();
+     };
+
+     window.setDonorAmount = function (val) {
+         const input = document.getElementById('donor-amount');
+         if (!input) return;
+         input.value = val > 0 ? val : '';
+         window.updateDonorCarrotPreview();
+     };
+
+     window.updateDonorCarrotPreview = function () {
+         const amount = Number(document.getElementById('donor-amount')?.value || 0);
+         const preview = document.getElementById('donor-carrot-preview');
+         if (!preview) return;
+         const carrots = Math.floor(amount / 50000);
+         if (amount <= 0) {
+             preview.textContent = 'Quy đổi: 50.000đ = 1 🥕 (Nhập tối thiểu 50.000đ để nhận Carrot)';
+             return;
+         }
+         const formatted = amount.toLocaleString('vi-VN');
+         preview.textContent = carrots > 0
+             ? `Bạn đang nhập: ${formatted}đ → Quy đổi: +${carrots} 🥕 (nếu có nhập Email tài khoản)`
+             : `Bạn đang nhập: ${formatted}đ (Chưa đủ 50.000đ để quy đổi Carrot)`;
+     };
 
         function compressProofImageFile(file) {
             return new Promise((resolve) => {
@@ -4907,6 +4943,121 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
         // =========================================================================
         // 12. XEM CHI TIẾT CHO MỌI NGƯỜI DÙNG & ADMIN DUYỆT
         // =========================================================================
+        let activeCarouselTimer = null;
+
+        function stopActiveCarousel() {
+            if (activeCarouselTimer) {
+                clearInterval(activeCarouselTimer);
+                activeCarouselTimer = null;
+            }
+        }
+
+        window.moveCarouselSlide = function (carouselId, delta) {
+            const root = document.getElementById(carouselId);
+            if (!root) return;
+            const total = Number(root.dataset.total || 0);
+            if (total <= 1) return;
+            let idx = Number(root.dataset.index || 0);
+            idx = (idx + delta + total) % total;
+            window.goToCarouselSlide(carouselId, idx);
+        };
+
+        window.goToCarouselSlide = function (carouselId, targetIdx) {
+            const root = document.getElementById(carouselId);
+            if (!root) return;
+            const track = root.querySelector('.carousel-track');
+            const counter = root.querySelector('.carousel-counter');
+            const dots = root.querySelectorAll('.carousel-dot');
+            const total = Number(root.dataset.total || 0);
+            if (!track || total === 0) return;
+
+            const idx = ((targetIdx % total) + total) % total;
+            root.dataset.index = String(idx);
+            track.style.transform = `translateX(-${idx * 100}%)`;
+            if (counter) counter.textContent = `${idx + 1} / ${total}`;
+            dots.forEach((d, i) => {
+                d.className = i === idx
+                    ? 'carousel-dot w-5 h-2 rounded-full bg-[#FFA239] transition-all cursor-pointer'
+                    : 'carousel-dot w-2 h-2 rounded-full bg-white/80 hover:bg-white transition-all cursor-pointer';
+            });
+        };
+
+        window.startCarouselAutoPlay = function (carouselId, intervalMs = 3500) {
+            stopActiveCarousel();
+            const root = document.getElementById(carouselId);
+            if (!root) return;
+            const total = Number(root.dataset.total || 0);
+            if (total <= 1) return;
+            activeCarouselTimer = setInterval(() => {
+                if (!document.getElementById(carouselId)) {
+                    stopActiveCarousel();
+                    return;
+                }
+                window.moveCarouselSlide(carouselId, 1);
+            }, intervalMs);
+        };
+
+        function buildImageCarouselHTML(imagesArr, altPrefix = 'Ảnh', carouselId = 'main-carousel') {
+            const list = (imagesArr || []).filter(Boolean);
+            if (list.length === 0) return '';
+            const total = list.length;
+
+            const slidesHTML = list.map((src, idx) => {
+                const raw = String(src).trim();
+                const isDataUrl = raw.startsWith('data:image/');
+                const formatted = formatImageOrLink(raw);
+                const driveMatch = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                const fallback = driveMatch && driveMatch[1]
+                    ? `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`
+                    : formatted;
+                return `
+                    <div class="w-full shrink-0 flex flex-col items-center justify-center bg-white p-2">
+                        <img src="${escapeHTML(formatted)}"
+                             onerror="if(this.src !== '${escapeHTML(fallback)}') { this.src = '${escapeHTML(fallback)}'; } else { this.style.display='none'; }"
+                             alt="${escapeHTML(altPrefix)} #${idx + 1}"
+                             class="w-full h-[260px] sm:h-[320px] object-contain mx-auto rounded-xl">
+                        ${!isDataUrl ? `
+                            <a href="${escapeHTML(raw)}" target="_blank" rel="noopener noreferrer"
+                               class="mt-2 inline-flex items-center px-3 py-1 rounded-lg bg-[#FFEDB9] border border-[#FFA239] text-[11px] font-bold text-[#476038] hover:bg-[#FFA259]/30 transition">
+                                Mở ảnh gốc #${idx + 1} ↗
+                            </a>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div id="${carouselId}" data-index="0" data-total="${total}"
+                     class="relative rounded-2xl overflow-hidden border border-[#FFA239]/60 bg-white select-none shadow-sm">
+                    <div class="carousel-track flex transition-transform duration-500 ease-out" style="transform: translateX(0%);">
+                        ${slidesHTML}
+                    </div>
+                    ${total > 1 ? `
+                        <button type="button" onclick="moveCarouselSlide('${carouselId}', -1)"
+                                aria-label="Ảnh trước"
+                                class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 text-white text-xl font-bold flex items-center justify-center shadow-lg cursor-pointer transition">
+                            ‹
+                        </button>
+                        <button type="button" onclick="moveCarouselSlide('${carouselId}', 1)"
+                                aria-label="Ảnh sau"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 hover:bg-black/75 text-white text-xl font-bold flex items-center justify-center shadow-lg cursor-pointer transition">
+                            ›
+                        </button>
+                        <span class="carousel-counter absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/60 text-white text-[11px] font-bold">
+                            1 / ${total}
+                        </span>
+                        <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2.5 py-1.5 rounded-full">
+                            ${list.map((_, i) => `
+                                <button type="button" onclick="goToCarouselSlide('${carouselId}', ${i})"
+                                        aria-label="Tới ảnh ${i + 1}"
+                                        class="carousel-dot ${i === 0 ? 'w-5 h-2 rounded-full bg-[#FFA239]' : 'w-2 h-2 rounded-full bg-white/80 hover:bg-white'} transition-all cursor-pointer"></button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
         window.openItemDetailModal = function (kind, id) {
             const modal = document.getElementById('item-detail-modal');
             const header = document.getElementById('detail-modal-header');
@@ -4921,12 +5072,8 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 const outOfStock = Number(g.stock || 0) <= 0;
                 const shippingLabel = g.shipping || 'Người nhận trả ship';
                 
-const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images : [imgSrc];
-                const galleryHTML = giftImagesArr.map((src, idx) => `
-                    <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-white">
-                        <img src="${escapeHTML(formatImageOrLink(src))}" onerror="this.src='https://placehold.co/600x400/FFA239/FFFFFF?text=Qua+Tang+Jun+Pham'" alt="${escapeHTML(g.title)} #${idx + 1}" class="w-full max-h-[300px] object-contain mx-auto">
-                    </div>
-                `).join('');
+                const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images : [imgSrc];
+                const galleryHTML = buildImageCarouselHTML(giftImagesArr, g.title, 'gift-detail-carousel');
 
                 body.innerHTML = `
                     ${galleryHTML}
@@ -4956,20 +5103,13 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                     ? Math.min(100, Math.round((Number(p.progressCurrent || 0) / Math.max(1, Number(p.progressTarget || 1))) * 100))
                     : 0;
                 const postImagesArr = Array.isArray(p.images) && p.images.length > 0
-                 ? p.images
-                 : (p.image ? [p.image] : []);
-                const postGalleryHTML = postImagesArr.map((src, idx) => `
-                 <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-white">
-                     <img src="${escapeHTML(formatImageOrLink(src))}"
-                          onerror="this.style.display='none'"
-                          alt="${escapeHTML(p.title)} #${idx + 1}"
-                          class="w-full max-h-[340px] object-contain mx-auto">
-                 </div>
-             `).join('');
+                    ? p.images
+                    : (p.image ? [p.image] : []);
+                const postGalleryHTML = buildImageCarouselHTML(postImagesArr, p.title, 'post-detail-carousel');
 
                 body.innerHTML = `
-                 ${postGalleryHTML ? `<div class="space-y-3">${postGalleryHTML}</div>` : ''}
-                 <h4 class="text-lg font-extrabold text-[#476038] leading-snug">${escapeHTML(p.title)}</h4>
+                    ${postGalleryHTML}
+                    <h4 class="text-lg font-extrabold text-[#476038] leading-snug">${escapeHTML(p.title)}</h4>
                  <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-[#6F4E37]">
                         <span>👤 Tổ chức: <strong class="text-[#476038]">${escapeHTML(p.author)}</strong></span>
                         ${(p.startTime || p.endTime) ? `<span>🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</span>` : ''}
@@ -4999,11 +5139,15 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
             }
 
             modal.classList.remove('hidden');
+            if (kind === 'GIFT') startCarouselAutoPlay('gift-detail-carousel', 3500);
+            else if (kind === 'POST') startCarouselAutoPlay('post-detail-carousel', 3500);
         };
 
         window.closeItemDetailModal = function () {
+            stopActiveCarousel();
             document.getElementById('item-detail-modal')?.classList.add('hidden');
         };
+
                 window.openRedemptionDetailModal = function (redemptionId) {
             const r = redemptions.find(item => item.id === redemptionId);
             if (!r) return;
@@ -5087,14 +5231,7 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                                class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#38BDF8] text-sm font-extrabold text-[#476038]">
                         <p class="text-[11px] text-[#6F4E37]">Gợi ý: 1 lượt vote = 3 điểm = 3 Giọt nước 💧.</p>
                     </div>
-                    <div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
-                        ${imagesArr.map((imgItem, idx) => `
-                            <div class="space-y-1">
-                                <p class="text-xs font-bold text-[#476038]">Ảnh minh chứng #${idx + 1}:</p>
-                                ${buildProofImageViewerHTML(imgItem, `Minh chứng vote ${p.username} #${idx + 1}`)}
-                            </div>
-                        `).join('')}
-                    </div>
+                            ${buildImageCarouselHTML(imagesArr, `Minh chứng vote ${p.username}`, 'admin-proof-carousel')}
                     <div class="pt-2 flex justify-end gap-2">
                         <button onclick="deleteVoteProof('${p.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
@@ -5164,14 +5301,7 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                                class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#FFA239] text-sm font-extrabold text-[#476038]">
                         <p class="text-[11px] text-[#6F4E37]">Gợi ý mặc định: 50.000đ = 1 🥕 (chỉ cộng nếu người gửi có nhập Email).</p>
                     </div>
-                    <div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">
-                        ${imagesArr.map((imgItem, idx) => `
-                            <div class="space-y-1">
-                                <p class="text-xs font-bold text-[#476038]">Ảnh sao kê #${idx + 1}:</p>
-                                ${buildProofImageViewerHTML(imgItem, `Sao kê ${d.name} #${idx + 1}`)}
-                            </div>
-                        `).join('')}
-                    </div>
+                        ${buildImageCarouselHTML(imagesArr, `Sao kê ${d.name}`, 'admin-donor-carousel')}
                     <div class="pt-2 flex justify-end gap-2">
                         <button onclick="deleteDonor('${d.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs cursor-pointer">
@@ -5200,7 +5330,7 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                         <p><strong>Mô tả:</strong> ${escapeHTML(g.desc)}</p>
                         ${g.note ? `<p><strong>Ghi chú thêm:</strong> ${escapeHTML(g.note)}</p>` : ''}
                     </div>
-                    ${buildProofImageViewerHTML(g.image, g.title)}
+                    ${buildImageCarouselHTML(Array.isArray(g.images) && g.images.length > 0 ? g.images : [g.image], g.title, 'admin-gift-carousel')}
                     <div class="pt-2 flex justify-end gap-2">
                         <button onclick="openEditGiftModal('${g.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">
@@ -5230,13 +5360,7 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                         <p><strong>Tổ chức:</strong> ${escapeHTML(p.author)} • <strong>Thời gian:</strong> ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
                         <p><strong>Nội dung:</strong> ${escapeHTML(p.desc)}</p>
                     </div>
-                    ${(() => {
-                     const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : (p.image ? [p.image] : []);
-                     return imgs.length > 0
-                         ? `<div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">${imgs.map((src, idx) => `<div class="space-y-1"><p class="text-xs font-bold text-[#476038]">Ảnh bài đăng #${idx + 1}:</p>${buildProofImageViewerHTML(src, `${p.title} #${idx + 1}`)}</div>`).join('')}</div>`
-                         : '';
-                 })()}
-                    <div class="pt-2 flex justify-end gap-2">
+${buildImageCarouselHTML(Array.isArray(p.images) && p.images.length > 0 ? p.images : (p.image ? [p.image] : []), p.title, 'admin-post-carousel')}                    <div class="pt-2 flex justify-end gap-2">
                         <button onclick="openEditPostModal('${p.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">
                             Sửa
@@ -5258,9 +5382,14 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
             }
 
             modal.classList.remove('hidden');
+            if (type === 'PROOF') startCarouselAutoPlay('admin-proof-carousel', 4000);
+            else if (type === 'DONOR') startCarouselAutoPlay('admin-donor-carousel', 4000);
+            else if (type === 'GIFT') startCarouselAutoPlay('admin-gift-carousel', 4000);
+            else if (type === 'POST') startCarouselAutoPlay('admin-post-carousel', 4000);
         };
 
         window.closeAdminReviewModal = function () {
+            stopActiveCarousel();
             document.getElementById('admin-review-modal')?.classList.add('hidden');
         };
 
