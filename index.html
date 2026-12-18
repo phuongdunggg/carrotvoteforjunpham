@@ -1488,6 +1488,8 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import {
             getAuth,
+            setPersistence,
+            browserLocalPersistence,           
             onAuthStateChanged,
             signInAnonymously,
             GoogleAuthProvider,
@@ -1534,6 +1536,9 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        setPersistence(auth, browserLocalPersistence).catch((err) => {
+    console.warn('Persistence warning:', err);
+});
         const db = getFirestore(app);
         const googleProvider = new GoogleAuthProvider();
 
