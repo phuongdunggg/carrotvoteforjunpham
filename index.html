@@ -65,6 +65,7 @@
     <input type="file" id="multi-proof-file-picker" accept="image/*" multiple class="hidden">
     <input type="file" id="multi-donor-file-picker" accept="image/*" multiple class="hidden">
     <input type="file" id="multi-gift-file-picker" accept="image/*" multiple class="hidden">
+    <input type="file" id="multi-post-file-picker" accept="image/*" multiple class="hidden">
 
     <!-- Thanh điều hướng trên cùng -->
     <header class="sticky top-0 z-40 bg-[#FFF0BE]/92 backdrop-blur-md border-b border-[#FFA239]/40">
@@ -843,6 +844,17 @@
 
             <!-- Lưới Gian Hàng Quà -->
             <div id="gift-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <!-- Khu vực Quà Đã Ẩn (Admin thấy tất cả, CTV chỉ thấy quà do mình đăng) -->
+            <div id="hidden-gifts-section" class="hidden p-4 sm:p-5 rounded-3xl bg-gray-100 border-2 border-dashed border-gray-400 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <p id="hidden-gifts-title" class="text-sm font-extrabold text-gray-700">🗂️ Quà Đã Ẩn (Đã hoàn thành / Hết hàng)</p>
+                        <p class="text-[11px] text-gray-500">Các món quà này đã tự động ẩn với người dùng. Bấm <strong>Gia hạn</strong> để giữ nguyên thông tin cũ và tăng suất quà mở lại.</p>
+                    </div>
+                </div>
+                <div id="hidden-gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
         </section>
 
         <!-- ===================================================================== -->
@@ -852,7 +864,7 @@
             <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
                     <h2 class="text-base sm:text-lg font-bold text-[#476038]">📢 Bảng Tin Project & Giveaway Carrot</h2>
-                    <p class="text-s text-[#6F4E37] leading-relaxed">Nơi tổng hợp các chiến dịch khều vote, giveaway và project tiếp sức cho Jun Phạm. Hãy bấm vào bài đăng để xem thông tin chi tiết.</p>
+                    <p class="text-xs text-[#6F4E37] leading-relaxed">Nơi tổng hợp các chiến dịch khều vote, giveaway và project tiếp sức cho Jun Phạm. Hãy bấm vào bài đăng để xem thông tin chi tiết.</p>
                 </div>
                 <button onclick="togglePostModal(true)"
                         class="px-4 py-3 rounded-2xl carrot-btn-gradient text-white font-bold text-xs sm:text-[13px] shadow-md inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer">
@@ -879,6 +891,15 @@
 
             <!-- Danh sách bài đăng -->
             <div id="community-posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            <!-- Khu vực Bài Đăng Bảng Tin Đã Ẩn (Chỉ Admin thấy) -->
+            <div id="hidden-posts-section" class="hidden p-4 sm:p-5 rounded-3xl bg-gray-100 border-2 border-dashed border-gray-400 space-y-3">
+                <div>
+                    <p class="text-sm font-extrabold text-gray-700">🗂️ Bài Đăng Đã Ẩn (Đã hoàn thành / Hết hạn)</p>
+                    <p class="text-[11px] text-gray-500">Các bài đăng này đã tự động ẩn với người dùng. Bấm <strong>Gia hạn</strong> để giữ nguyên thông tin cũ, đổi thời gian hoặc cập nhật tiến độ.</p>
+                </div>
+                <div id="hidden-posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
         </section>
 
     </main>
@@ -1195,16 +1216,17 @@
                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#476038] font-medium">
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh poster hoạt động (Không bắt buộc)</label>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <button type="button" onclick="openFileAttachmentPicker('post-image', 'post-image-badge')"
-                                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i data-lucide="paperclip" class="w-4 h-4 text-[#FFA239]"></i>
-                            <span>Chèn tệp ảnh</span>
+                                <div>
+                    <label class="block text-xs font-bold text-[#476038] mb-1">Ảnh poster / hình ảnh hoạt động (Không giới hạn số lượng - Không bắt buộc)</label>
+                    <div class="flex flex-col gap-2">
+                        <button type="button" onclick="openUnlimitedPostImagesPicker()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#476038] hover:bg-[#476038]/90 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="images" class="w-4 h-4 text-[#FFA239]"></i>
+                            <span>+ Chọn tệp ảnh bài đăng (Không giới hạn số lượng)</span>
                         </button>
-                        <input type="text" id="post-image" placeholder="Bấm 'Chèn tệp ảnh' hoặc dán link Google Drive..."
-                               class="flex-grow px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#476038] font-medium">
+                        <div id="post-multi-images-preview" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[#FFEDB9]/55 border border-[#FFA239]/50"></div>
+                        <input type="text" id="post-image" placeholder="Hoặc dán link Google Drive (nếu không chọn tệp)..."
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#476038] font-medium">
                     </div>
                     <p id="post-image-badge" class="hidden text-[11px] font-bold text-[#808000] mt-1"></p>
                 </div>
@@ -1480,6 +1502,7 @@
         let selectedProofImages = [];
         let isGardenRaining = false;
         let selectedDonorImages = [];
+        let selectedPostImages = [];
         let selectedGiftImages = [];
         let adminHistoryTab = 'DONATE';
         let userHistoryTab = 'GIFT_REDEEMED'; // 'GIFT_REDEEMED' | 'QUOTES'
@@ -2255,6 +2278,60 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 }
                 renderGiftMultiImagesPreview();
                 showToast(`Đã thêm ${files.length} ảnh (Tổng cộng: ${selectedGiftImages.length} ảnh)!`, 'success');
+            };
+            picker.click();
+        };
+                window.renderPostMultiImagesPreview = function () {
+            const container = document.getElementById('post-multi-images-preview');
+            const badge = document.getElementById('post-image-badge');
+            if (!container) return;
+
+            if (selectedPostImages.length === 0) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            container.innerHTML = selectedPostImages.map((src, idx) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border border-[#FFA239] bg-white group">
+                    <img src="${src}" class="w-full h-full object-cover" alt="Ảnh bài đăng ${idx + 1}">
+                    <button type="button" onclick="removePostImageAt(${idx})" title="Xóa ảnh này"
+                            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#476038]/90 text-white text-[10px] font-bold flex items-center justify-center cursor-pointer">
+                        ✕
+                    </button>
+                    <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white text-[9px] font-bold">#${idx + 1}</span>
+                </div>
+            `).join('');
+
+            if (badge) {
+                badge.textContent = `✅ Đã đính kèm ${selectedPostImages.length} ảnh bài đăng`;
+                badge.classList.remove('hidden');
+            }
+        };
+
+        window.removePostImageAt = function (index) {
+            selectedPostImages.splice(index, 1);
+            renderPostMultiImagesPreview();
+        };
+
+        window.openUnlimitedPostImagesPicker = function () {
+            const picker = document.getElementById('multi-post-file-picker');
+            if (!picker) return;
+            picker.value = '';
+            picker.onchange = async (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                showToast(`Đang xử lý ${files.length} ảnh bài đăng...`, 'info');
+                for (const f of files) {
+                    if (f.type.startsWith('image/')) {
+                        const dataUrl = await compressProofImageFile(f);
+                        selectedPostImages.push(dataUrl);
+                    }
+                }
+                renderPostMultiImagesPreview();
+                showToast(`Đã thêm ${files.length} ảnh (Tổng cộng: ${selectedPostImages.length} ảnh)!`, 'success');
             };
             picker.click();
         };
@@ -3739,6 +3816,28 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             }
         };
 
+        function parseVNDateEndOfDay(dateStr) {
+            if (!dateStr) return null;
+            const m = String(dateStr).trim().match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            if (!m) return null;
+            const day = parseInt(m[1], 10);
+            const month = parseInt(m[2], 10) - 1;
+            const year = parseInt(m[3], 10);
+            return new Date(year, month, day, 23, 59, 59, 999).getTime();
+        }
+
+        function getPostHiddenStatus(p) {
+            if (p.completed) return 'COMPLETED';
+            if (p.showProgress && Number(p.progressCurrent || 0) >= Math.max(1, Number(p.progressTarget || 1))) {
+                return 'COMPLETED';
+            }
+            const endMs = parseVNDateEndOfDay(p.endTime);
+            if (endMs && Date.now() > endMs) {
+                return 'EXPIRED';
+            }
+            return null;
+        }
+        
         function renderGiftGallery() {
             const grid = document.getElementById('gift-gallery-grid');
             const pendingSec = document.getElementById('pending-gifts-section');
@@ -3752,7 +3851,9 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 ? pending.filter(g => g.creatorUid && g.creatorUid === firebaseUser.uid)
                 : [];
 
-            const displayList = [...approved, ...myPending];
+            const activeApproved = approved.filter(g => Number(g.stock || 0) > 0);
+            const hiddenGiftsAll = approved.filter(g => Number(g.stock || 0) <= 0);
+            const displayList = [...activeApproved, ...myPending];
 
             if (displayList.length === 0) {
                 grid.innerHTML = `<div class="sm:col-span-2 lg:col-span-3 text-center py-10 text-xs sm:text-sm text-[#808080] bg-[#FFFDF7] rounded-3xl border border-dashed border-[#FFA239]/60">Gian hàng hiện chưa có phần quà nào được mở đổi.</div>`;
@@ -3847,6 +3948,68 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             } else if (pendingSec) {
                 pendingSec.classList.add('hidden');
             }
+                        const hiddenSec = document.getElementById('hidden-gifts-section');
+            const hiddenGrid = document.getElementById('hidden-gifts-grid');
+            const hiddenTitle = document.getElementById('hidden-gifts-title');
+            if (hiddenSec && hiddenGrid) {
+                const myEmailLower = (currentUser?.email || '').trim().toLowerCase();
+                const visibleHiddenGifts = admin
+                    ? hiddenGiftsAll
+                    : isGoogleAccountLoggedIn()
+                    ? hiddenGiftsAll.filter(g =>
+                        (g.creatorEmail && g.creatorEmail === myEmailLower) ||
+                        (firebaseUser && g.creatorUid && g.creatorUid === firebaseUser.uid)
+                    )
+                    : [];
+
+                if (visibleHiddenGifts.length > 0) {
+                    hiddenSec.classList.remove('hidden');
+                    if (hiddenTitle) {
+                        hiddenTitle.textContent = admin
+                            ? `🗂️ Đã ẩn — Quà Hết Hàng (${visibleHiddenGifts.length})`
+                            : `📦 Quà Đã Hết Hàng Của Bạn (${visibleHiddenGifts.length})`;
+                    }
+                    hiddenGrid.innerHTML = visibleHiddenGifts.map(g => {
+                        const imgSrc = formatImageOrLink(g.image) || 'https://placehold.co/600x400/9CA3AF/FFFFFF?text=Het+Hang';
+                        return `
+                            <div class="rounded-3xl bg-gray-200/85 border border-gray-400/60 overflow-hidden flex flex-col justify-between opacity-90">
+                                <div>
+                                    <div class="relative aspect-[4/3] bg-gray-300 overflow-hidden">
+                                        <img src="${escapeHTML(imgSrc)}"
+                                             onerror="this.src='https://placehold.co/600x400/9CA3AF/FFFFFF?text=Het+Hang'"
+                                             alt="${escapeHTML(g.title)}"
+                                             class="w-full h-full object-cover grayscale">
+                                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gray-700 text-white text-[11px] font-bold shadow">
+                                            ✅ Đã hoàn thành
+                                        </span>
+                                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white text-gray-700 text-[11px] font-bold shadow">
+                                            Còn 0 suất
+                                        </span>
+                                    </div>
+                                    <div class="p-4 space-y-1.5">
+                                        <h4 class="text-sm font-extrabold text-gray-700 leading-snug">${escapeHTML(g.title)}</h4>
+                                        <p class="text-[11px] text-gray-600 line-clamp-2">${escapeHTML(g.desc)}</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pb-4 pt-1 flex items-center gap-1.5">
+                                    <button type="button" onclick="openEditGiftModal('${g.id}')"
+                                            class="flex-grow py-2 px-3 rounded-xl bg-gray-700 hover:bg-gray-800 text-white text-xs font-bold cursor-pointer">
+                                        🔄 Gia hạn / Tăng suất quà
+                                    </button>
+                                    ${admin ? `
+                                        <button type="button" onclick="deleteGiftItem('${g.id}')"
+                                                class="px-2.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+                                            Xóa
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    hiddenSec.classList.add('hidden');
+                }
+            }
         }
 
         // =========================================================================
@@ -3885,6 +4048,8 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 document.getElementById('post-desc').value = '';
                 document.getElementById('post-link').value = '';
                 document.getElementById('post-image').value = '';
+                selectedPostImages = [];
+                renderPostMultiImagesPreview();
                 document.getElementById('post-image-badge')?.classList.add('hidden');
                 toggleProgressInputs();
             }
@@ -3914,6 +4079,8 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             document.getElementById('post-desc').value = p.desc || '';
             document.getElementById('post-link').value = p.link || '';
             document.getElementById('post-image').value = p.image || '';
+            selectedPostImages = Array.isArray(p.images) && p.images.length > 0 ? [...p.images] : (p.image ? [p.image] : []);
+            renderPostMultiImagesPreview();
             document.getElementById('post-image-badge')?.classList.add('hidden');
             toggleProgressInputs();
             togglePostModal(true, false);
@@ -3933,7 +4100,9 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             const progressUnit = document.getElementById('post-progress-unit').value.trim() || 'vote';
             const desc = document.getElementById('post-desc').value.trim();
             const link = document.getElementById('post-link').value.trim();
-            const image = document.getElementById('post-image').value.trim();
+            const driveImage = document.getElementById('post-image').value.trim();
+            const image = selectedPostImages[0] || driveImage;
+            const images = selectedPostImages.length > 0 ? [...selectedPostImages] : (driveImage ? [driveImage] : []);
 
             if (!author || !title || !startTime || !endTime || !desc) return;
 
@@ -3953,6 +4122,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         desc,
                         link,
                         image,
+                        images,
                         status: autoApprove ? 'APPROVED' : 'PENDING',
                         updatedAtMs: Date.now()
                     });
@@ -3977,6 +4147,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         desc,
                         link,
                         image,
+                        images,
                         creatorEmail: isGoogleAccountLoggedIn() ? currentUser.email.trim().toLowerCase() : '',
                         creatorUid: firebaseUser ? firebaseUser.uid : '',
                         completed: false,
@@ -3995,6 +4166,8 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         'success'
                     );
                 }
+                    selectedPostImages = [];
+                    renderPostMultiImagesPreview();
             } catch (err) {
                 console.error(err);
                 showToast('Lỗi khi lưu Project / Giveaway!', 'error');
@@ -4038,7 +4211,10 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 ? pending.filter(p => p.creatorUid && p.creatorUid === firebaseUser.uid)
                 : [];
 
-            let displayPosts = [...approved, ...myPending];
+            const activeApprovedPosts = approved.filter(p => !getPostHiddenStatus(p));
+            const hiddenPostsAll = approved.filter(p => Boolean(getPostHiddenStatus(p)));
+            let displayPosts = [...activeApprovedPosts, ...myPending];
+
                 displayPosts.sort((a, b) => {
                 const aDone = a.completed ? 1 : 0;
                 const bDone = b.completed ? 1 : 0;
@@ -4166,6 +4342,57 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 `).join('');
             } else if (pendingSec) {
                 pendingSec.classList.add('hidden');
+            }
+                        const hiddenPostSec = document.getElementById('hidden-posts-section');
+            const hiddenPostGrid = document.getElementById('hidden-posts-grid');
+            if (hiddenPostSec && hiddenPostGrid) {
+                if (admin && hiddenPostsAll.length > 0) {
+                    hiddenPostSec.classList.remove('hidden');
+                    hiddenPostGrid.innerHTML = hiddenPostsAll.map(p => {
+                        const statusKey = getPostHiddenStatus(p);
+                        const isCompleted = statusKey === 'COMPLETED';
+                        const badgeHTML = isCompleted
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-gray-700 text-white text-[11px] font-bold">✅ Đã hoàn thành</span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-700 text-white text-[11px] font-bold">⏰ Hết hạn</span>`;
+                        const imgSrc = formatImageOrLink(p.image);
+                        return `
+                            <article class="rounded-3xl bg-gray-200/85 border border-gray-400/60 overflow-hidden flex flex-col justify-between opacity-90">
+                                <div>
+                                    ${imgSrc ? `
+                                        <div class="aspect-[16/9] bg-gray-300 overflow-hidden">
+                                            <img src="${escapeHTML(imgSrc)}" onerror="this.style.display='none'" alt="${escapeHTML(p.title)}" class="w-full h-full object-cover grayscale">
+                                        </div>
+                                    ` : ''}
+                                    <div class="p-4 space-y-2">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-gray-300 text-gray-700 text-[10px] font-bold">📢 Đã ẩn</span>
+                                            ${badgeHTML}
+                                        </div>
+                                        <h4 class="text-sm sm:text-base font-extrabold text-gray-700 leading-snug">${escapeHTML(p.title)}</h4>
+                                        <p class="text-[11px] font-bold text-gray-600">👤 ${escapeHTML(p.author)} • 🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
+                                        <p class="text-xs text-gray-600 line-clamp-2">${escapeHTML(p.desc)}</p>
+                                    </div>
+                                </div>
+                                <div class="px-4 pb-4 pt-2 flex flex-wrap items-center justify-end gap-1.5 border-t border-gray-300">
+                                    <button type="button" onclick="openEditPostModal('${p.id}')"
+                                            class="px-3.5 py-2 rounded-xl bg-gray-700 hover:bg-gray-800 text-white text-xs font-bold cursor-pointer">
+                                        🔄 Gia hạn
+                                    </button>
+                                    <button type="button" onclick="togglePostCompleted('${p.id}', ${Boolean(p.completed)})"
+                                            class="px-3 py-2 rounded-xl bg-gray-500 hover:bg-gray-600 text-white text-xs font-bold cursor-pointer">
+                                        ${p.completed ? 'Mở lại' : 'Hoàn thành'}
+                                    </button>
+                                    <button type="button" onclick="deleteCommunityPost('${p.id}')"
+                                            class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+                                        Xóa
+                                    </button>
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+                } else {
+                    hiddenPostSec.classList.add('hidden');
+                }
             }
             lucide.createIcons();
         }
@@ -4728,15 +4955,22 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                 const pct = p.showProgress
                     ? Math.min(100, Math.round((Number(p.progressCurrent || 0) / Math.max(1, Number(p.progressTarget || 1))) * 100))
                     : 0;
+                const postImagesArr = Array.isArray(p.images) && p.images.length > 0
+                 ? p.images
+                 : (p.image ? [p.image] : []);
+                const postGalleryHTML = postImagesArr.map((src, idx) => `
+                 <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-white">
+                     <img src="${escapeHTML(formatImageOrLink(src))}"
+                          onerror="this.style.display='none'"
+                          alt="${escapeHTML(p.title)} #${idx + 1}"
+                          class="w-full max-h-[340px] object-contain mx-auto">
+                 </div>
+             `).join('');
 
                 body.innerHTML = `
-                    ${imgSrc ? `
-                        <div class="rounded-2xl overflow-hidden border border-[#FFA239]/50 bg-[#FFEDB9]">
-                            <img src="${escapeHTML(imgSrc)}" onerror="this.style.display='none'" alt="${escapeHTML(p.title)}" class="w-full max-h-[300px] object-contain mx-auto bg-white">
-                        </div>
-                    ` : ''}
-                    <h4 class="text-lg font-extrabold text-[#476038] leading-snug">${escapeHTML(p.title)}</h4>
-                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-[#6F4E37]">
+                 ${postGalleryHTML ? `<div class="space-y-3">${postGalleryHTML}</div>` : ''}
+                 <h4 class="text-lg font-extrabold text-[#476038] leading-snug">${escapeHTML(p.title)}</h4>
+                 <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-[#6F4E37]">
                         <span>👤 Tổ chức: <strong class="text-[#476038]">${escapeHTML(p.author)}</strong></span>
                         ${(p.startTime || p.endTime) ? `<span>🗓️ ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</span>` : ''}
                     </div>
@@ -4996,7 +5230,12 @@ const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images 
                         <p><strong>Tổ chức:</strong> ${escapeHTML(p.author)} • <strong>Thời gian:</strong> ${escapeHTML(p.startTime || '')} → ${escapeHTML(p.endTime || '')}</p>
                         <p><strong>Nội dung:</strong> ${escapeHTML(p.desc)}</p>
                     </div>
-                    ${p.image ? buildProofImageViewerHTML(p.image, p.title) : ''}
+                    ${(() => {
+                     const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : (p.image ? [p.image] : []);
+                     return imgs.length > 0
+                         ? `<div class="space-y-3 max-h-[45vh] overflow-y-auto pr-1">${imgs.map((src, idx) => `<div class="space-y-1"><p class="text-xs font-bold text-[#476038]">Ảnh bài đăng #${idx + 1}:</p>${buildProofImageViewerHTML(src, `${p.title} #${idx + 1}`)}</div>`).join('')}</div>`
+                         : '';
+                 })()}
                     <div class="pt-2 flex justify-end gap-2">
                         <button onclick="openEditPostModal('${p.id}'); closeAdminReviewModal();"
                                 class="px-4 py-2.5 rounded-xl bg-[#476038] text-white font-bold text-xs cursor-pointer">
