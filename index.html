@@ -1775,6 +1775,7 @@ if (shareProgress) shareProgress.textContent = `${Math.min(sharesToday, 5)} / 5 
 if (shareBtn) {
     shareBtn.textContent = sharesToday >= 5 ? '✅ Đã Đạt 5 Giọt' : '🔗 Gửi link bài đăng';
 }
+        }
 
         function updateWaterAndGardenDisplay() {
             const safeWater = Math.max(0, Number(userWaterBalance || 0));
