@@ -461,6 +461,9 @@
                             <label class="block text-xs font-bold text-[#476038] mb-1">Email nhận Carrot (Không bắt buộc - Bảo mật)</label>
                             <input type="email" id="donor-email" maxlength="80" placeholder="Nhập Email tài khoản web để nhận Carrot (bỏ trống nếu ủng hộ ẩn danh)..."
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
+                            <p class="text-[11px] font-semibold text-[#FFA239] mt-1 leading-relaxed">
+                                💡 Hiện gmail tự động được điền vì bạn đăng nhập tài khoản, nếu muốn ủng hộ ẩn danh thì hãy xóa dòng này đi nhé.
+                            </p>
                             <p class="text-[11px] text-[#6F4E37] mt-1 leading-relaxed">
                                 Nếu ủng hộ ẩn danh (không nhập Email), tên và lời nhắn vẫn được vinh danh trên <strong class="text-[#476038]">Bảng Tri Ân</strong> nhưng sẽ <strong class="text-[#B91C1C]">không cộng Carrot vào ví</strong> (hệ thống dùng Email để xác định ví).
                             </p>
@@ -2065,6 +2068,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                         <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
                             <button onclick="approveSocialQuest('${q.id}')" class="px-2.5 py-1 rounded-lg bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                             <button onclick="deleteSocialQuest('${q.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
+                            <button onclick="rejectSubmission('social_quests', '${q.id}', 'bài đăng truyền thông')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
                         </div>
                     </div>
                 `).join('');
@@ -3186,6 +3190,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                             <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
                                 <button onclick="approveDonor('${d.id}')" class="px-2.5 py-1 rounded-lg bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                                 <button onclick="deleteDonor('${d.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
+                                <button onclick="rejectSubmission('donors', '${d.id}', 'minh chứng donate')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
                             </div>
                         </div>
                     `;
@@ -3384,6 +3389,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                             <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
                                 <button onclick="approveVoteProof('${p.id}')" class="px-2.5 py-1 rounded-lg bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                                 <button onclick="deleteVoteProof('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
+                                <button onclick="rejectSubmission('vote_proofs', '${p.id}', 'minh chứng vote')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
                             </div>
                         </div>
                     `;
@@ -3834,6 +3840,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                             <button onclick="approveGiftItem('${g.id}')" class="px-3 py-1.5 rounded-xl bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                             <button onclick="openEditGiftModal('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#476038] text-white font-bold cursor-pointer">Sửa</button>
                             <button onclick="deleteGiftItem('${g.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
+                            <button onclick="rejectSubmission('gifts', '${g.id}', 'phần quà đóng góp')" class="px-2.5 py-1.5 rounded-xl bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
                         </div>
                     </div>
                 `).join('');
@@ -4153,6 +4160,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                             <button onclick="approveCommunityPost('${p.id}')" class="px-3 py-1.5 rounded-xl bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                             <button onclick="openEditPostModal('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#476038] text-white font-bold cursor-pointer">Sửa</button>
                             <button onclick="deleteCommunityPost('${p.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
+                            <button onclick="rejectSubmission('posts', '${p.id}', 'bài đăng Bảng tin')" class="px-2.5 py-1.5 rounded-xl bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
                         </div>
                     </div>
                 `).join('');
@@ -4517,6 +4525,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                             <li><strong class="text-[#476038]">Tổng quan ví:</strong> Xem tổng số <strong>Giọt nước 💧</strong>, <strong>Carrot 🥕</strong>, bài <strong>PJ/GA</strong> và số quà <strong>Gian hàng</strong> bạn đã đóng góp.</li>
                             <li><strong class="text-[#476038]">Tab 🎁 Quà bạn đã đổi:</strong> Theo dõi lại toàn bộ phần quà bạn đã đổi, hình thức nhận và địa chỉ giao hàng.</li>
                             <li><strong class="text-[#476038]">Tab 💌 Thư viện lời chúc:</strong> Xem lại những lời chúc từ Jun Phạm đã nhận khi điểm danh <em>(lưu trên trình duyệt hiện tại)</em>.</li>
+                            <li><strong class="text-[#476038]">Tab ❌ Từ chối duyệt:</strong> Xem lại các minh chứng hoặc bài đăng không được duyệt kèm lý do từ Admin (nếu có).</li>
                             <li><strong class="text-[#476038]">Dành cho CTV:</strong> Nếu có đóng góp quà vào Gian hàng, bạn sẽ tự động được gắn huy hiệu <strong>CTV</strong> (trừ Admin) và xem được danh sách người đã đổi quà ngay tại đây.</li>
                         </ul>
                     </div>
