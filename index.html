@@ -902,6 +902,31 @@
             </div>
 
             <!-- Danh sách bài đăng -->
+            <!-- Thanh chọn thứ tự sắp xếp Bảng tin -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold text-[#6F4E37] mr-1">Sắp xếp theo:</span>
+                <button type="button" data-sort="NEWEST" onclick="setBoardSort('NEWEST')"
+                        class="board-sort-btn tab-active px-3 py-1.5 rounded-xl font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer transition">
+                    🕒 Mới nhất
+                </button>
+                <button type="button" data-sort="OLDEST" onclick="setBoardSort('OLDEST')"
+                        class="board-sort-btn px-3 py-1.5 rounded-xl font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer transition">
+                    ⏳ Muộn nhất
+                </button>
+                <button type="button" data-sort="EXPIRING" onclick="setBoardSort('EXPIRING')"
+                        class="board-sort-btn px-3 py-1.5 rounded-xl font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer transition">
+                    ⏰ Sắp hết hạn
+                </button>
+                <button type="button" data-sort="AZ" onclick="setBoardSort('AZ')"
+                        class="board-sort-btn px-3 py-1.5 rounded-xl font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer transition">
+                    🔤 A → Z
+                </button>
+                <button type="button" data-sort="ZA" onclick="setBoardSort('ZA')"
+                        class="board-sort-btn px-3 py-1.5 rounded-xl font-bold bg-[#FFFDF7] border border-[#FFA239]/50 text-[#476038] cursor-pointer transition">
+                    🔤 Z → A
+                </button>
+            </div>
+          
             <div id="community-posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
             <!-- Khu vực Bài Đăng Bảng Tin Đã Ẩn (Chỉ Admin thấy) -->
             <div id="hidden-posts-section" class="hidden p-4 sm:p-5 rounded-3xl bg-gray-100 border-2 border-dashed border-gray-400 space-y-3">
@@ -4233,6 +4258,16 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId));
             showToast('Đã xóa bài đăng khỏi Bảng Tin.', 'info');
         };
+        
+        let currentBoardSort = 'NEWEST'; // 'NEWEST' | 'OLDEST' | 'EXPIRING' | 'AZ' | 'ZA'
+
+        window.setBoardSort = function (sortKey) {
+            currentBoardSort = sortKey;
+            document.querySelectorAll('.board-sort-btn').forEach(btn => {
+                btn.classList.toggle('tab-active', btn.dataset.sort === sortKey);
+            });
+            renderCommunityPosts();
+        };
 
         function renderCommunityPosts() {
             const grid = document.getElementById('community-posts-grid');
@@ -4251,10 +4286,27 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
             const hiddenPostsAll = approved.filter(p => Boolean(getPostHiddenStatus(p)));
             let displayPosts = [...activeApprovedPosts, ...myPending];
 
-                displayPosts.sort((a, b) => {
+            displayPosts.sort((a, b) => {
                 const aDone = a.completed ? 1 : 0;
                 const bDone = b.completed ? 1 : 0;
                 if (aDone !== bDone) return aDone - bDone;
+
+                if (currentBoardSort === 'OLDEST') {
+                    return (a.createdAtMs || 0) - (b.createdAtMs || 0);
+                }
+                if (currentBoardSort === 'EXPIRING') {
+                    const aEnd = parseVNDateEndOfDay(a.endTime) || Number.MAX_SAFE_INTEGER;
+                    const bEnd = parseVNDateEndOfDay(b.endTime) || Number.MAX_SAFE_INTEGER;
+                    if (aEnd !== bEnd) return aEnd - bEnd;
+                    return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+                }
+                if (currentBoardSort === 'AZ') {
+                    return String(a.title || '').localeCompare(String(b.title || ''), 'vi');
+                }
+                if (currentBoardSort === 'ZA') {
+                    return String(b.title || '').localeCompare(String(a.title || ''), 'vi');
+                }
+                // Mặc định: NEWEST (Mới nhất)
                 return (b.createdAtMs || 0) - (a.createdAtMs || 0);
             });
 
