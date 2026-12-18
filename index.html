@@ -1061,6 +1061,26 @@
                     💡 <strong class="text-[#476038]">Quy đổi tham khảo:</strong>
                     <strong class="text-[#FFA239]">1 Carrot 🥕</strong> = <strong>50.000đ donate</strong> = <strong>5 lượt vote</strong> = <strong>15 điểm</strong> = <strong>15 giọt nước 💧</strong> để CTV dễ tính toán mức đổi quà hợp lý.
                 </p>
+                                <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA239]/60 space-y-2">
+                    <label class="block text-xs font-bold text-[#476038]">Hiển thị tên người đóng góp trên Gian hàng *</label>
+                    <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#476038]">
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="new-gift-donor-mode" value="SHOW" checked onchange="toggleGiftDonorNameField()" class="accent-[#FFA239]">
+                            <span>Hiển thị tên người đóng góp</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input type="radio" name="new-gift-donor-mode" value="ANON" onchange="toggleGiftDonorNameField()" class="accent-[#FFA239]">
+                            <span>Đóng góp ẩn danh</span>
+                        </label>
+                    </div>
+                    <div id="new-gift-donor-name-wrap">
+                        <input type="text" id="new-gift-donor-name" maxlength="40" placeholder="Nhập tên hiển thị (bỏ trống sẽ dùng tên tài khoản)..."
+                               class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#808080]/40 text-xs text-[#476038] font-medium">
+                    </div>
+                    <p id="new-gift-donor-anon-note" class="hidden text-[11px] text-[#6F4E37]">
+                        🔒 Bài đăng sẽ hiện <strong>Quà của Carrot Ẩn Danh</strong>. Thông tin liên hệ của bạn vẫn chỉ hiển thị cho Team Admin.
+                    </p>
+                </div>
                 <div>
                     <label class="block text-xs font-bold text-[#476038] mb-1 flex items-center gap-1">
                         <span>Thông tin liên hệ của người đóng góp (Bảo mật - Chỉ Admin thấy) *</span>
@@ -3629,10 +3649,23 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
         // =========================================================================
         // 8. MỤC 4: ĐỔI CARROT LẤY QUÀ (ĐÓNG GÓP + CHỈNH SỬA + LIÊN HỆ BẢO MẬT)
         // =========================================================================
+        window.toggleGiftDonorNameField = function () {
+            const mode = document.querySelector('input[name="new-gift-donor-mode"]:checked')?.value || 'SHOW';
+            const wrap = document.getElementById('new-gift-donor-name-wrap');
+            const note = document.getElementById('new-gift-donor-anon-note');
+            const isAnon = mode === 'ANON';
+            if (wrap) wrap.classList.toggle('hidden', isAnon);
+            if (note) note.classList.toggle('hidden', !isAnon);
+        };
         window.toggleGiftSubmitModal = function (show, resetForm = true) {
             const modal = document.getElementById('gift-submit-modal');
             if (!modal) return;
             if (show && resetForm) {
+                const showRadio = document.querySelector('input[name="new-gift-donor-mode"][value="SHOW"]');
+                if (showRadio) showRadio.checked = true;
+                const donorNameInput = document.getElementById('new-gift-donor-name');
+                if (donorNameInput) donorNameInput.value = isGoogleAccountLoggedIn() ? (currentUser.name || '') : '';
+                toggleGiftDonorNameField();
                 document.getElementById('edit-gift-id').value = '';
                 document.getElementById('gift-modal-title').textContent = 'Đóng Góp Gian Hàng Quà Tặng';
                 document.getElementById('gift-modal-submit-btn').textContent = 'Gửi Quà Chờ Duyệt';
@@ -3659,6 +3692,12 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 showToast('Bạn không có quyền chỉnh sửa phần quà này!', 'error');
                 return;
             }
+            const modeValue = g.isAnonymous ? 'ANON' : 'SHOW';
+            const modeRadio = document.querySelector(`input[name="new-gift-donor-mode"][value="${modeValue}"]`);
+            if (modeRadio) modeRadio.checked = true;
+            const donorNameInput = document.getElementById('new-gift-donor-name');
+            if (donorNameInput) donorNameInput.value = g.isAnonymous ? '' : (g.donorName || '');
+            toggleGiftDonorNameField();
             document.getElementById('edit-gift-id').value = g.id;
             document.getElementById('gift-modal-title').textContent = 'Chỉnh Sửa Thông Tin Quà Tặng';
             document.getElementById('gift-modal-submit-btn').textContent = isTeamAdmin() ? 'Lưu & Đăng Lại' : 'Lưu & Gửi Duyệt Lại';
@@ -3686,6 +3725,12 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             const shipping = document.getElementById('new-gift-shipping').value;
             const desc = document.getElementById('new-gift-desc').value.trim();
             const note = document.getElementById('new-gift-note').value.trim();
+            const donorMode = document.querySelector('input[name="new-gift-donor-mode"]:checked')?.value || 'SHOW';
+            const isAnonymous = donorMode === 'ANON';
+            const customDonorName = (document.getElementById('new-gift-donor-name')?.value || '').trim();
+            const resolvedDonorName = isAnonymous
+                ? 'Carrot Ẩn Danh'
+                : (customDonorName || (isGoogleAccountLoggedIn() ? currentUser.name : 'Carrot Đóng Góp'));
             const driveImage = document.getElementById('new-gift-drive').value.trim();
 if (!title || cost < 1 || stock < 1 || !contactInfo || !desc) return;
 if (selectedGiftImages.length === 0 && !driveImage) {
@@ -3710,6 +3755,8 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         images,
                         status: autoApprove ? 'APPROVED' : 'PENDING',
                         updatedAtMs: Date.now()
+                        isAnonymous,
+                        donorName: resolvedDonorName,
                     });
                     toggleGiftSubmitModal(false);
                     showToast(
@@ -3945,6 +3992,11 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${shippingColor}">
                                             🚚 ${escapeHTML(shippingLabel)}
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0BE] text-[#476038] border border-[#FFA239]/70">
+                                            ${g.isAnonymous || g.donorName === 'Carrot Ẩn Danh'
+                                                ? '🎁 Quà của Carrot Ẩn Danh'
+                                                : `🎁 Quà của Carrot: "${escapeHTML(g.donorName || 'Carrot Đóng Góp')}"`}
                                         </span>
                                         ${isPendingItem ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#476038] text-white">⏳ Chờ Admin duyệt</span>` : ''}
                                     </div>
@@ -5124,8 +5176,18 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 const giftImagesArr = Array.isArray(g.images) && g.images.length > 0 ? g.images : [imgSrc];
                 const galleryHTML = buildImageCarouselHTML(giftImagesArr, g.title, 'gift-detail-carousel');
 
-                body.innerHTML = `
+                                body.innerHTML = `
                     ${galleryHTML}
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-[#476038] text-white text-xs font-bold">${g.cost} 🥕</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-[#476038] text-xs font-bold">Còn ${g.stock} suất</span>
+                        <span class="px-3 py-1 rounded-full bg-[#808000] text-white text-xs font-bold">🚚 ${escapeHTML(shippingLabel)}</span>
+                        <span class="px-3 py-1 rounded-full bg-[#FFF0BE] border border-[#FFA239] text-[#476038] text-xs font-bold">
+                            ${g.isAnonymous || g.donorName === 'Carrot Ẩn Danh'
+                                ? '🎁 Quà của Carrot Ẩn Danh'
+                                : `🎁 Quà của Carrot: "${escapeHTML(g.donorName || 'Carrot Đóng Góp')}"`}
+                        </span>
+                    </div>
                     <h4 class="text-lg font-extrabold text-[#476038]">${escapeHTML(g.title)}</h4>
                     <p class="text-xs sm:text-sm text-[#6F4E37] leading-relaxed whitespace-pre-line">${escapeHTML(g.desc)}</p>
                     ${g.note ? `
