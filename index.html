@@ -2042,13 +2042,15 @@ if (shareBtn) {
                     }, { merge: true }),
                     new Promise(resolve => setTimeout(resolve, 1800))
                 ]);
-
+                userGardenStage = 4;
+                isGardenRaining = false;
                 if (btnEl) btnEl.disabled = false;
                 renderGardenUI();
 
                 showToast('⚡ Đã tưới trọn vẹn 15 💧! Cà rốt đã chín (Ảnh 5/5), bấm Thu Hoạch để nhận +1 🥕 ngay nhé!', 'success');
             } catch (err) {
                 console.error(err);
+                isGardenRaining = false;
                 if (btnEl) btnEl.disabled = false;
                 renderGardenUI();
                 showToast('Không thể tưới nhanh 15 giọt lúc này. Vui lòng thử lại!', 'error');
