@@ -3052,6 +3052,27 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             }
         }
 
+        function pickUniqueRandomJunQuote(allQuotes = JUN_QUOTES) {
+            if (!Array.isArray(allQuotes) || allQuotes.length === 0) return '';
+
+            // Lấy danh sách lời chúc người dùng đã nhận (dùng hàm sẵn có của web)
+            const saved = typeof getSavedJunQuotes === 'function' ? getSavedJunQuotes() : [];
+            const savedTexts = new Set(
+                saved.map(item => (typeof item === 'string' ? item : item.text || item.quote || '').trim())
+            );
+
+            // Lọc ra những câu CHƯA TỪNG nhận
+            const available = allQuotes.filter(q => {
+                const text = (typeof q === 'string' ? q : q.text || q.quote || '').trim();
+                return text && !savedTexts.has(text);
+            });
+
+            // Nếu còn câu chưa nhận -> random trong nhóm chưa nhận
+            // Nếu đã nhận HẾT tất cả -> quay lại random toàn bộ để không bị lỗi
+            const pool = available.length > 0 ? available : allQuotes;
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+              
         window.openJunQuoteModal = function (showReward = true) {
             const modal = document.getElementById('jun-quote-modal');
             const quoteText = document.getElementById('jun-quote-text');
@@ -3066,7 +3087,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 const usedTexts = new Set(saved.map(item => item.text));
                 const remaining = JUN_DAILY_QUOTES.filter(q => !usedTexts.has(q));
                 const pool = remaining.length > 0 ? remaining : JUN_DAILY_QUOTES;
-                const picked = pool[Math.floor(Math.random() * pool.length)];
+                const quote = pickUniqueRandomJunQuote();
 
                 todayItem = { date: today, text: picked, createdAtMs: Date.now() };
                 saved.unshift(todayItem);
