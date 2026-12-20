@@ -3571,6 +3571,60 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             showToast('Đã xóa phiếu minh chứng.', 'info');
         };
 
+                window.editUserCarrotsFromTop20 = async function (email, displayName, currentTopCarrots) {
+            if (!isTeamAdmin()) return;
+            const safeEmail = String(email || '').trim().toLowerCase();
+            if (!safeEmail) return;
+
+            const input = prompt(
+                `Nhập số Carrot MỚI cho "${displayName}" (${safeEmail}):\n(Hiện trên Top 20: ${currentTopCarrots} 🥕)`,
+                String(currentTopCarrots)
+            );
+            if (input === null) return; // Người dùng bấm Hủy
+
+            const nextCarrots = Math.max(0, parseInt(input.trim(), 10));
+            if (isNaN(nextCarrots)) {
+                showToast('Vui lòng nhập một số nguyên hợp lệ!', 'error');
+                return;
+            }
+
+            const delta = nextCarrots - Number(currentTopCarrots || 0);
+            if (delta === 0) {
+                showToast(`Số Carrot giữ nguyên (${nextCarrots} 🥕).`, 'info');
+                return;
+            }
+
+            try {
+                // 1. Cập nhật ví người dùng (cộng/trừ đúng phần chênh lệch)
+                const walletSnap = allWallets.find(w => (w.email || '').trim().toLowerCase() === safeEmail);
+                const oldWalletBalance = Number(walletSnap?.carrotBalance || 0);
+                const nextWalletBalance = Math.max(0, oldWalletBalance + delta);
+
+                await setDoc(walletDocRefByEmail(safeEmail), {
+                    email: safeEmail,
+                    carrotBalance: nextWalletBalance,
+                    updatedAtMs: Date.now()
+                }, { merge: true });
+
+                // 2. Ghi log điều chỉnh để Top 20 tự động cộng/trừ khớp chính xác
+                await recordUserActivityLog(
+                    safeEmail,
+                    'CARROT',
+                    delta,
+                    'Admin điều chỉnh Carrot (Top 20)',
+                    `Cập nhật từ ${currentTopCarrots} 🥕 → ${nextCarrots} 🥕`
+                );
+
+                showToast(
+                    `Đã cập nhật "${displayName}" từ ${currentTopCarrots} 🥕 → ${nextCarrots} 🥕 (Ví: ${nextWalletBalance} 🥕)!`,
+                    'success'
+                );
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi khi cập nhật số Carrot!', 'error');
+            }
+        };
+
         window.removeUserFromTop20 = async function (email, displayName) {
             if (!isTeamAdmin()) return;
             const safeEmail = (email || '').trim().toLowerCase();
@@ -3724,6 +3778,12 @@ activityLogs.forEach(log => {
                                 ${entry.totalCarrots.toLocaleString('vi-VN')} 🥕
                             </span>
                             ${admin ? `
+                                <button type="button"
+                                        onclick="editUserCarrotsFromTop20('${escapeHTML(entry.email)}', '${escapeHTML(entry.displayName)}', ${entry.totalCarrots})"
+                                        title="Sửa số Carrot của người này"
+                                        class="px-2.5 py-1 rounded-lg bg-[#FFA239] hover:bg-[#FFA239]/90 text-white text-[11px] font-bold cursor-pointer transition">
+                                    Sửa
+                                </button>
                                 <button type="button"
                                         onclick="removeUserFromTop20('${escapeHTML(entry.email)}', '${escapeHTML(entry.displayName)}')"
                                         title="Xóa người này khỏi Top 20"
