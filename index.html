@@ -3078,7 +3078,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             return pool[Math.floor(Math.random() * pool.length)];
         }
               
-        window.openJunQuoteModal = function (showReward = true) {
+                window.openJunQuoteModal = function (showReward = true) {
             const modal = document.getElementById('jun-quote-modal');
             const quoteText = document.getElementById('jun-quote-text');
             const rewardBadge = document.getElementById('jun-quote-reward-badge');
@@ -3092,7 +3092,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 const usedTexts = new Set(saved.map(item => item.text));
                 const remaining = JUN_DAILY_QUOTES.filter(q => !usedTexts.has(q));
                 const pool = remaining.length > 0 ? remaining : JUN_DAILY_QUOTES;
-                const quote = pickUniqueRandomJunQuote();
+                const picked = pool[Math.floor(Math.random() * pool.length)];
 
                 todayItem = { date: today, text: picked, createdAtMs: Date.now() };
                 saved.unshift(todayItem);
@@ -3108,7 +3108,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             document.getElementById('jun-quote-modal')?.classList.add('hidden');
         };
 
-        window.handleCarrotCheckin = async function () {
+                window.handleCarrotCheckin = async function () {
             const today = getTodayStr();
             const todayKey = `carrot_checkin_${today}`;
 
@@ -3121,13 +3121,14 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 return;
             }
 
+            let loggedIn = isGoogleAccountLoggedIn();
             try {
                 await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'checkin'), {
                     total: increment(1)
                 }, { merge: true });
                 localStorage.setItem(todayKey, '1');
 
-                if (isGoogleAccountLoggedIn()) {
+                if (loggedIn) {
                     const ref = walletDocRefByEmail(currentUser.email);
                     await setDoc(ref, {
                         email: currentUser.email.trim().toLowerCase(),
@@ -3145,14 +3146,20 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                         `Ngày ${today}`
                     );
                     showToast('Điểm danh thành công! +1 Giọt nước 💧 đã cộng vào ví của bạn.', 'success');
-                    openJunQuoteModal(true);
                 } else {
                     showToast('Đã ghi nhận lượt điểm danh cộng đồng! (Đăng nhập tài khoản để nhận +1 Giọt nước 💧)', 'success');
-                    openJunQuoteModal(false);
                 }
             } catch (err) {
                 console.error(err);
                 showToast('Không thể check-in lúc này, thử lại sau nhé!', 'error');
+                return;
+            }
+
+            // Mở popup lời chúc tách riêng để nếu có lỗi hiển thị lời chúc thì không báo lỗi check-in
+            try {
+                openJunQuoteModal(loggedIn);
+            } catch (quoteErr) {
+                console.error('Lỗi mở lời chúc:', quoteErr);
             }
         };
 
