@@ -3720,20 +3720,19 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 return leaderboardMap.get(em);
             };
 
-activityLogs.forEach(log => {
-                if (log.currencyType === 'CARROT') {
-                    const amt = Number(log.amount || 0);
-                    // Ghép toàn bộ các trường chữ có thể có của log để kiểm tra chắc chắn
-                    const logText = JSON.stringify(log).toLowerCase();
-                    const isAdminAdjust = logText.includes('admin điều chỉnh');
-
-                    // Cộng mọi Carrot dương (trồng cây, donate) HOẶC mọi khoản Admin điều chỉnh (+/-)
-                    if (amt > 0 || (amt < 0 && isAdminAdjust)) {
-                        const entry = ensureEntry(log.userEmail);
-                        if (entry) entry.totalCarrots = Math.max(0, entry.totalCarrots + amt);
+// Tính theo thứ tự thời gian TỪ CŨ -> MỚI để phép trừ Admin không bị kẹp về 0
+            [...activityLogs]
+                .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0))
+                .forEach(log => {
+                    if (log.currencyType === 'CARROT') {
+                        const amt = Number(log.amount || 0);
+                        const isAdminAdjust = String(log.sourceLabel || '').includes('Admin điều chỉnh');
+                        if (amt > 0 || (amt < 0 && isAdminAdjust)) {
+                            const entry = ensureEntry(log.userEmail);
+                            if (entry) entry.totalCarrots = Math.max(0, entry.totalCarrots + amt);
+                        }
                     }
-                }
-            });
+                });
 
             allWallets.forEach(w => {
                 const walletCarrots = Number(w.carrotBalance || 0);
