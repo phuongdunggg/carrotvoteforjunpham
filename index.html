@@ -3410,13 +3410,15 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
         window.deleteDonor = async function (id) {
             if (!isTeamAdmin()) return;
             const d = donors.find(item => item.id === id);
+            const audit = donationAuditLogs.find(a => a.donorDocId === id);
             if (d) {
                 updateGoogleSheetStatus('DONATE', {
-                    email: d.email || '',
-                    name: d.name || '',
-                    value: Number(d.amount || 0),
+                    email: (audit && audit.email) || d.email || '',
+                    name: (audit && audit.name) || d.name || '',
+                    value: Number((audit && audit.amount) || d.amount || 0),
                     status: 'Trùng bill'
                 });
+            }
             }
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', id));
             showToast('Đã xóa lượt ủng hộ.', 'info');
@@ -3615,7 +3617,7 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
 
         window.deleteVoteProof = async function (proofId) {
             if (!isTeamAdmin()) return;
-            const p = voteProofs.find(item => item.id === id);
+            const p = voteProofs.find(item => item.id === proofId);
             if (p) {
                 updateGoogleSheetStatus('VOTE', {
                     email: p.userEmail || '',
@@ -4827,14 +4829,18 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 // Tự động cập nhật trạng thái 'Từ chối' sang Google Sheets
                 if (colName === 'donors') {
                     const d = donors.find(item => item.id === docId);
+                    if (colName === 'donors') {
+                    const d = donors.find(item => item.id === docId);
+                    const audit = donationAuditLogs.find(a => a.donorDocId === docId);
                     if (d) {
                         updateGoogleSheetStatus('DONATE', {
-                            email: d.email || '',
-                            name: d.name || '',
-                            value: Number(d.amount || 0),
+                            email: (audit && audit.email) || d.email || '',
+                            name: (audit && audit.name) || d.name || '',
+                            value: Number((audit && audit.amount) || d.amount || 0),
                             status: 'Từ chối'
                         });
                     }
+                }
                 } else if (colName === 'vote_proofs') {
                     const p = voteProofs.find(item => item.id === docId);
                     if (p) {
