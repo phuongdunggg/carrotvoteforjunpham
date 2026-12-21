@@ -3263,7 +3263,27 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
         // 6. MỤC 2: THU HOẠCH CARROT (DONATE 50.000đ = 1 CARROT & NHIỀU ẢNH)
         // =========================================================================
         const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwJARNDzb6QlEDrxKJCxLbmw2_VERrz-qs5RD6ILx6gfLdq5LdqbZJawD5JGr075WXw/exec';
-
+async function updateGoogleSheetStatus(target, { email = '', name = '', value = 0, status = 'Đã duyệt' }) {
+            if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
+            try {
+                await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        type: 'UPDATE_STATUS',
+                        target, // 'DONATE' hoặc 'VOTE'
+                        email,
+                        name,
+                        value,
+                        status  // 'Đã duyệt' hoặc 'Từ chối' hoặc 'Trùng bill'
+                    })
+                });
+            } catch (err) {
+                console.warn('Sheet status sync warning:', err);
+            }
+        }
+        
         function sendToGoogleSheet(payload) {
             if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
             fetch(GOOGLE_SHEET_WEBHOOK_URL, {
@@ -3359,6 +3379,12 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             const defaultCarrots = audit ? Math.floor(Math.max(0, Number(audit.amount || 0)) / 50000) : 0;
             const finalCarrots = customCarrotAmount !== null ? Math.max(0, Number(customCarrotAmount)) : defaultCarrots;
 
+            updateGoogleSheetStatus('DONATE', {
+                email: (audit && audit.email) || d.email || '',
+                name: (audit && audit.name) || d.name || '',
+                value: (audit && audit.amount) || d.amount || 0,
+                status: 'Đã duyệt'
+            });
             if (audit) {
                 await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donation_audit_logs', audit.id), {
                     approvedCarrots: finalCarrots,
@@ -3566,6 +3592,12 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     );
                 }
                 showToast(`Đã duyệt phiếu & cộng +${waterToAdd} Giọt nước 💧 cho ${item.username}!`, 'success');
+                updateGoogleSheetStatus('VOTE', {
+                    email: item.userEmail || '',
+                    name: item.username || '',
+                    value: Number(item.points || item.rawPoints || waterToAdd || 0),
+                    status: 'Đã duyệt'
+                });
             } catch (err) {
                 console.error(err);
                 showToast('Lỗi khi duyệt phiếu vote!', 'error');
