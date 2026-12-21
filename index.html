@@ -159,7 +159,7 @@
                         <!-- Đồng hồ đếm ngược đến 23:59 07/01/2027 -->
                                 <div id="header-countdown" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] shadow-md text-[#476038] text-xs sm:text-base font-extrabold">
                                     <span class="text-base sm:text-xl leading-none">⏳</span>
-                                    <span id="countdown-text" class="tabular-nums tracking-wide">-- ngày : -- giờ : -- phút</span>
+                                    <span id="countdown-text" class="tabular-nums tracking-wide">-- ngày : -- giờ : -- phút : -- giây</span>
                                 </div>
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">
                             <span>🏆</span>
@@ -5795,7 +5795,7 @@ ${buildImageCarouselHTML(Array.isArray(p.images) && p.images.length > 0 ? p.imag
         updateWaterAndGardenDisplay();
         updateConvertedCarrotPreview();
         lucide.createIcons();
-                // Đồng hồ đếm ngược đến 23:59:00 ngày 07/01/2027 (giờ Việt Nam GMT+7)
+        // Đồng hồ đếm ngược đến 23:59:00 ngày 07/01/2027 (giờ Việt Nam GMT+7)
         (function initHeaderCountdown() {
             const targetTime = new Date('2027-01-07T23:59:00+07:00').getTime();
             const textEl = document.getElementById('countdown-text');
@@ -5813,16 +5813,17 @@ ${buildImageCarouselHTML(Array.isArray(p.images) && p.images.length > 0 ? p.imag
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
                 const dd = String(days).padStart(2, '0');
                 const hh = String(hours).padStart(2, '0');
                 const mm = String(minutes).padStart(2, '0');
 
-                textEl.textContent = `${dd} ngày : ${hh} giờ : ${mm} phút`;
+                textEl.textContent = `${String(days).padStart(2, '0')} ngày : ${String(hours).padStart(2, '0')} giờ : ${String(minutes).padStart(2, '0')} phút : ${String(seconds).padStart(2, '0')} giây`;
             }
 
             updateCountdown();
-            setInterval(updateCountdown, 10000); // Cập nhật mỗi 10 giây
+            setInterval(updateCountdown, 1000); // Cập nhật mỗi 10 giây
         })();
 
     </script>
