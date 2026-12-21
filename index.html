@@ -156,10 +156,24 @@
             <div class="glass-card rounded-3xl p-5 sm:p-8 bg-gradient-to-br from-[#FFFDF7] via-[#FFEDB9]/65 to-[#FFA259]/25">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <div class="lg:col-span-7 space-y-4">
-                        <!-- Đồng hồ đếm ngược đến 23:59 07/01/2027 -->
-                                <div id="header-countdown" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] shadow-md text-[#476038] text-xs sm:text-base font-extrabold">
-                                    <span class="text-base sm:text-xl leading-none">⏳</span>
-                                    <span id="countdown-text" class="tabular-nums tracking-wide">-- ngày : -- giờ : -- phút : -- giây</span>
+                                                        <!-- Đồng hồ đếm ngược 4 ô vuông bo tròn đến 23:59 07/01/2027 -->
+                                <div id="header-countdown" class="flex items-center gap-2 sm:gap-3">
+                                    <div class="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] shadow-md flex flex-col items-center justify-center">
+                                        <span id="cd-days" class="text-xl sm:text-2xl font-extrabold text-[#476038] leading-none tabular-nums">--</span>
+                                        <span class="text-[10px] sm:text-[11px] font-bold text-[#6F4E37] mt-1 uppercase tracking-wide">Ngày</span>
+                                    </div>
+                                    <div class="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] shadow-md flex flex-col items-center justify-center">
+                                        <span id="cd-hours" class="text-xl sm:text-2xl font-extrabold text-[#476038] leading-none tabular-nums">--</span>
+                                        <span class="text-[10px] sm:text-[11px] font-bold text-[#6F4E37] mt-1 uppercase tracking-wide">Giờ</span>
+                                    </div>
+                                    <div class="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] shadow-md flex flex-col items-center justify-center">
+                                        <span id="cd-minutes" class="text-xl sm:text-2xl font-extrabold text-[#476038] leading-none tabular-nums">--</span>
+                                        <span class="text-[10px] sm:text-[11px] font-bold text-[#6F4E37] mt-1 uppercase tracking-wide">Phút</span>
+                                    </div>
+                                    <div class="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-2xl bg-[#FFEDB9] border-2 border-[#FFA239] shadow-md flex flex-col items-center justify-center">
+                                        <span id="cd-seconds" class="text-xl sm:text-2xl font-extrabold text-[#FFA239] leading-none tabular-nums">--</span>
+                                        <span class="text-[10px] sm:text-[11px] font-bold text-[#6F4E37] mt-1 uppercase tracking-wide">Giây</span>
+                                    </div>
                                 </div>
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-bold text-[#476038]">
                             <span>🏆</span>
@@ -3052,6 +3066,10 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             "Mình chỉ cần tốt hơn ngày hôm qua một chút, một chút thôi! 1% thôi cũng được. Rồi đến ngày, mình chạm đỉnh lúc nào không hay.",
             "Bạn có thất vọng về bản thân thế nào, thì cũng nhớ rằng dấu vân tay của bạn là duy nhất, sự hiện diện của bạn trên đời này luôn có ý nghĩa dù bạn có chấp nhận hay là không.",
             "Hãy thử một ngày cho phép mình bé lại và làm những việc ngốc nghếch, thậm chí là hết lòng với một nỗi buồn mà chúng ta đã tự ôm ấp nó quá lâu để rồi chai sạn lúc nào không hay."
+            "Jun mong khán giả nhà mình sẽ là những chiếc gai xinh yêu biết bảo vệ  điều mình yêu thương, nhưng cũng là những bông hoa biết dịu dàng với người khác."
+            "Ai làm gì làm. Mình cứ làm việc, ăn chơi vui vẻ yêu đời như một bông hoa là được nha."
+            "Cả nhà mỗi ngày hãy tìm gì vui để quan tâm nha. Còn lỡ như Jun không làm mọi người vui thì cả nhà ráng ráng xíu, tập làm quen và uống trà với nó, không uống được thì đi uống sinh tố - uống cà phê. Nói chung hãy luôn giữ năng lượng tích cực - vui khỏe mỗi ngày."
+            "Hành trình nào cũng có ý nghĩa của nó. Hãy tin là như vậy nha."
         ];
 
         function getSavedJunQuotes() {
@@ -5801,31 +5819,31 @@ ${buildImageCarouselHTML(Array.isArray(p.images) && p.images.length > 0 ? p.imag
             const textEl = document.getElementById('countdown-text');
             if (!textEl) return;
 
-            function updateCountdown() {
-                const now = Date.now();
-                const diff = targetTime - now;
+                    function updateCountdown() {
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-minutes');
+            const sEl = document.getElementById('cd-seconds');
+            if (!dEl || !hEl || !mEl || !sEl) return;
 
-                if (diff <= 0) {
-                    textEl.textContent = 'Đã kết thúc bình chọn!';
-                    return;
-                }
+            const targetTime = new Date('2027-01-07T23:59:59+07:00').getTime();
+            const now = Date.now();
+            const diff = Math.max(0, targetTime - now);
 
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-                const dd = String(days).padStart(2, '0');
-                const hh = String(hours).padStart(2, '0');
-                const mm = String(minutes).padStart(2, '0');
+            dEl.textContent = String(days).padStart(2, '0');
+            hEl.textContent = String(hours).padStart(2, '0');
+            mEl.textContent = String(minutes).padStart(2, '0');
+            sEl.textContent = String(seconds).padStart(2, '0');
+        }
 
-                textEl.textContent = `${String(days).padStart(2, '0')} ngày : ${String(hours).padStart(2, '0')} giờ : ${String(minutes).padStart(2, '0')} phút : ${String(seconds).padStart(2, '0')} giây`;
-            }
-
-            updateCountdown();
-            setInterval(updateCountdown, 1000); // Cập nhật mỗi 10 giây
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
         })();
-
     </script>
 </body>
 </html>
