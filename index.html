@@ -3605,7 +3605,7 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
                 updateGoogleSheetStatus('VOTE', {
                     email: item.userEmail || '',
                     name: item.username || '',
-                    value: Number(item.points || item.rawPoints || waterToAdd || 0),
+                    value: 0,
                     status: 'Đã duyệt'
                 });
             } catch (err) {
