@@ -5815,35 +5815,30 @@ ${buildImageCarouselHTML(Array.isArray(p.images) && p.images.length > 0 ? p.imag
         lucide.createIcons();
         // Đồng hồ đếm ngược đến 23:59:00 ngày 07/01/2027 (giờ Việt Nam GMT+7)
         (function initHeaderCountdown() {
-            const targetTime = new Date('2027-01-07T23:59:00+07:00').getTime();
-            const textEl = document.getElementById('countdown-text');
-            if (!textEl) return;
-
-                    function updateCountdown() {
-            const dEl = document.getElementById('cd-days');
-            const hEl = document.getElementById('cd-hours');
-            const mEl = document.getElementById('cd-minutes');
-            const sEl = document.getElementById('cd-seconds');
-            if (!dEl || !hEl || !mEl || !sEl) return;
-
             const targetTime = new Date('2027-01-07T23:59:59+07:00').getTime();
-            const now = Date.now();
-            const diff = Math.max(0, targetTime - now);
 
-            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            function updateCountdown() {
+                const dEl = document.getElementById('cd-days');
+                const hEl = document.getElementById('cd-hours');
+                const mEl = document.getElementById('cd-minutes');
+                const sEl = document.getElementById('cd-seconds');
+                if (!dEl || !hEl || !mEl || !sEl) return;
 
-            dEl.textContent = String(days).padStart(2, '0');
-            hEl.textContent = String(hours).padStart(2, '0');
-            mEl.textContent = String(minutes).padStart(2, '0');
-            sEl.textContent = String(seconds).padStart(2, '0');
-        }
+                const diff = Math.max(0, targetTime - Date.now());
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-    })();
+                dEl.textContent = String(days).padStart(2, '0');
+                hEl.textContent = String(hours).padStart(2, '0');
+                mEl.textContent = String(minutes).padStart(2, '0');
+                sEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        })();
         </script>
 </body>
 </html>
