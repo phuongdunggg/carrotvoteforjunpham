@@ -5042,10 +5042,6 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                             <div class="min-w-0">
                                 <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(g.title)} (${g.cost} 🥕 • Còn ${g.stock} suất)</p>
                                 <p class="text-[11px] text-[#6F4E37]">${escapeHTML(g.shipping || '')} • Đóng góp: ${escapeHTML(g.donorName || '')}</p>
-                                <p class="text-[11px] text-[#476038] mt-1 font-medium">
-                                    📞 Liên hệ CTV: <strong class="select-all">${escapeHTML(g.contact || g.donorContact || 'Chưa cung cấp')}</strong>
-                                    ${g.createdByEmail || g.donorEmail ? ` • <span class="text-[#6F4E37]">📧 ${escapeHTML(g.createdByEmail || g.donorEmail)}</span>` : ''}
-                                </p>
                             </div>
                             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
                                 <span class="text-[10px] text-[#808080]">${formatDateTimeVN(g.createdAtMs)}</span>
