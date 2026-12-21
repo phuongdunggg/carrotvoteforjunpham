@@ -450,7 +450,7 @@
                     <form onsubmit="submitDonationConfirm(event)" class="space-y-3 text-sm">
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Tên hiển thị lên Bảng Tri Ân *</label>
-                            <input type="text" id="donor-name" required maxlength="40" placeholder="VD: Carrot Nhà Cam"
+                            <input type="text" id="donor-name" required maxlength="40" placeholder="VD: Carrot iuuu"
                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-medium">
                         </div>
                         <div>
@@ -4825,11 +4825,13 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     rejectedBy: currentUser.email,
                     rejectedAtMs: Date.now()
                 });
-                showToast(`❌ Đã từ chối duyệt ${label}!`, 'info');
-                // Tự động cập nhật trạng thái 'Từ chối' sang Google Sheets
+                // Tự động nhận diện nếu lý do có chữ "trùng" -> nhảy Trùng bill / Trùng proof
+                const isDup = reason.toLowerCase().includes('trùng');
+                const donateStatus = isDup ? 'Trùng bill' : 'Từ chối';
+                const voteStatus = isDup ? 'Trùng proof' : 'Từ chối';
+
+                // Tự động cập nhật trạng thái sang Google Sheets
                 if (colName === 'donors') {
-                    const d = donors.find(item => item.id === docId);
-                    if (colName === 'donors') {
                     const d = donors.find(item => item.id === docId);
                     const audit = donationAuditLogs.find(a => a.donorDocId === docId);
                     if (d) {
@@ -4837,10 +4839,9 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                             email: (audit && audit.email) || d.email || '',
                             name: (audit && audit.name) || d.name || '',
                             value: Number((audit && audit.amount) || d.amount || 0),
-                            status: 'Từ chối'
+                            status: donateStatus
                         });
                     }
-                }
                 } else if (colName === 'vote_proofs') {
                     const p = voteProofs.find(item => item.id === docId);
                     if (p) {
@@ -4848,7 +4849,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                             email: p.userEmail || '',
                             name: p.username || '',
                             value: Number(p.points || p.rawPoints || 0),
-                            status: 'Từ chối'
+                            status: voteStatus
                         });
                     }
                 }
