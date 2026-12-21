@@ -5038,13 +5038,23 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     listHTML = approvedGifts.length === 0
                         ? `<p class="text-xs text-[#808080] text-center py-6">Chưa có phần quà nào được duyệt.</p>`
                         : approvedGifts.map(g => `
-                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 flex items-center justify-between gap-2 text-xs">
-                                <div>
-                                    <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(g.title)} (${g.cost} 🥕 • Còn ${g.stock} suất)</p>
-                                    <p class="text-[11px] text-[#6F4E37]">${escapeHTML(g.shipping || '')} • Đóng góp: ${escapeHTML(g.donorName || '')}</p>
-                                </div>
-                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(g.createdAtMs)}</span>
+                            <div class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                            <div class="min-w-0">
+                                <p class="font-extrabold text-[#476038]">🎁 ${escapeHTML(g.title)} (${g.cost} 🥕 • Còn ${g.stock} suất)</p>
+                                <p class="text-[11px] text-[#6F4E37]">${escapeHTML(g.shipping || '')} • Đóng góp: ${escapeHTML(g.donorName || '')}</p>
+                                <p class="text-[11px] text-[#476038] mt-1 font-medium">
+                                    📞 Liên hệ CTV: <strong class="select-all">${escapeHTML(g.contact || g.donorContact || 'Chưa cung cấp')}</strong>
+                                    ${g.createdByEmail || g.donorEmail ? ` • <span class="text-[#6F4E37]">📧 ${escapeHTML(g.createdByEmail || g.donorEmail)}</span>` : ''}
+                                </p>
                             </div>
+                            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
+                                <span class="text-[10px] text-[#808080]">${formatDateTimeVN(g.createdAtMs)}</span>
+                                <button type="button" onclick="openAdminReviewModal('GIFT', '${g.id}')"
+                                        class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] hover:bg-[#FFA239]/30 border border-[#FFA239] text-[#476038] text-[10px] font-bold cursor-pointer">
+                                    🔍 Xem chi tiết
+                                </button>
+                            </div>
+                        </div>
                         `).join('');
                 } else if (adminHistoryTab === 'POST') {
                     listHTML = approvedPosts.length === 0
