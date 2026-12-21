@@ -3409,6 +3409,15 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
 
         window.deleteDonor = async function (id) {
             if (!isTeamAdmin()) return;
+            const d = donors.find(item => item.id === id);
+            if (d) {
+                updateGoogleSheetStatus('DONATE', {
+                    email: d.email || '',
+                    name: d.name || '',
+                    value: Number(d.amount || 0),
+                    status: 'Trùng bill'
+                });
+            }
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', id));
             showToast('Đã xóa lượt ủng hộ.', 'info');
         };
@@ -3606,6 +3615,15 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
 
         window.deleteVoteProof = async function (proofId) {
             if (!isTeamAdmin()) return;
+            const p = voteProofs.find(item => item.id === id);
+            if (p) {
+                updateGoogleSheetStatus('VOTE', {
+                    email: p.userEmail || '',
+                    name: p.username || '',
+                    value: Number(p.points || p.rawPoints || 0),
+                    status: 'Trùng proof'
+                });
+            }
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vote_proofs', proofId));
             showToast('Đã xóa phiếu minh chứng.', 'info');
         };
@@ -4806,6 +4824,28 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                     rejectedAtMs: Date.now()
                 });
                 showToast(`❌ Đã từ chối duyệt ${label}!`, 'info');
+                // Tự động cập nhật trạng thái 'Từ chối' sang Google Sheets
+                if (colName === 'donors') {
+                    const d = donors.find(item => item.id === docId);
+                    if (d) {
+                        updateGoogleSheetStatus('DONATE', {
+                            email: d.email || '',
+                            name: d.name || '',
+                            value: Number(d.amount || 0),
+                            status: 'Từ chối'
+                        });
+                    }
+                } else if (colName === 'vote_proofs') {
+                    const p = voteProofs.find(item => item.id === docId);
+                    if (p) {
+                        updateGoogleSheetStatus('VOTE', {
+                            email: p.userEmail || '',
+                            name: p.username || '',
+                            value: Number(p.points || p.rawPoints || 0),
+                            status: 'Từ chối'
+                        });
+                    }
+                }
             } catch (err) {
                 console.error(err);
                 showToast('Lỗi khi từ chối duyệt. Vui lòng thử lại!', 'error');
