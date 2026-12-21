@@ -85,6 +85,12 @@
                 </div>
             </button>
 
+            <!-- Đồng hồ đếm ngược đến 23:59 07/01/2027 -->
+            <div id="header-countdown" class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#FFEDB9] border border-[#FFA239]/70 shadow-sm text-[#476038] text-[11px] sm:text-xs font-extrabold shrink-0">
+                <span class="text-sm leading-none">⏳</span>
+                <span id="countdown-text" class="tabular-nums tracking-tight">-- ngày : -- giờ : -- phút</span>
+            </div>
+            
             <!-- Lịch sử, Ví Giọt Nước, Ví Carrot & Tài khoản -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
                 <button onclick="openActivityHistoryModal()" title="Xem lịch sử hoạt động"
@@ -5790,6 +5796,36 @@ ${buildImageCarouselHTML(Array.isArray(p.images) && p.images.length > 0 ? p.imag
         updateWaterAndGardenDisplay();
         updateConvertedCarrotPreview();
         lucide.createIcons();
+                // Đồng hồ đếm ngược đến 23:59:00 ngày 07/01/2027 (giờ Việt Nam GMT+7)
+        (function initHeaderCountdown() {
+            const targetTime = new Date('2027-01-07T23:59:00+07:00').getTime();
+            const textEl = document.getElementById('countdown-text');
+            if (!textEl) return;
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetTime - now;
+
+                if (diff <= 0) {
+                    textEl.textContent = 'Đã kết thúc bình chọn!';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+                const dd = String(days).padStart(2, '0');
+                const hh = String(hours).padStart(2, '0');
+                const mm = String(minutes).padStart(2, '0');
+
+                textEl.textContent = `${dd} ngày : ${hh} giờ : ${mm} phút`;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 10000); // Cập nhật mỗi 10 giây
+        })();
+
     </script>
 </body>
 </html>
