@@ -3658,7 +3658,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             }
         };
 
-        function renderVoteProofs() {
+                function renderVoteProofs() {
             const listEl = document.getElementById('vote-proofs-list');
             const pendingSec = document.getElementById('pending-proofs-section');
             const pendingList = document.getElementById('pending-proofs-list');
@@ -3673,11 +3673,11 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     const waterVal = Number(p.waterEarned || p.rawPoints || (Number(p.points || 0) * 3) || 0);
                     const imgCount = Array.isArray(p.proofImages) ? p.proofImages.length : 1;
                     return `
-                        <div onclick="openAdminReviewModal('PROOF', '${p.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
+                        <div onclick="openAdminReviewModal('PROOF', '${p.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs cursor-pointer transition">
                             <div class="flex items-start gap-2.5 min-w-0">
                                 <input type="checkbox" data-batch-type="PROOF" value="${p.id}" onclick="event.stopPropagation()" class="mt-1 accent-[#476038] cursor-pointer shrink-0">
                                 <div class="min-w-0">
-                                    <p class="font-bold text-[#476038]">
+                                    <p class="font-bold text-[#476038] break-words">
                                         💧 ${escapeHTML(p.username)}
                                         <span class="px-2 py-0.5 rounded-full bg-[#38BDF8] text-white text-[10px] font-extrabold ml-1">+${waterVal} 💧</span>
                                         <span class="text-[10px] text-[#476038] underline ml-1">(Xem ${imgCount} ảnh & sửa số 💧)</span>
@@ -3685,7 +3685,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                                     <p class="text-[11px] text-[#6F4E37] truncate">Email: ${escapeHTML(p.userEmail || 'Không có')}</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                            <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0" onclick="event.stopPropagation()">
                                 <button onclick="approveVoteProof('${p.id}')" class="px-2.5 py-1 rounded-lg bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                                 <button onclick="deleteVoteProof('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
                                 <button onclick="rejectSubmission('vote_proofs', '${p.id}', 'minh chứng vote')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
@@ -3727,7 +3727,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 return leaderboardMap.get(em);
             };
 
-// Tính theo thứ tự thời gian TỪ CŨ -> MỚI để phép trừ Admin không bị kẹp về 0
+            // Tính theo thứ tự thời gian TỪ CŨ -> MỚI để phép trừ Admin không bị kẹp về 0
             [...activityLogs]
                 .sort((a, b) => (a.createdAtMs || 0) - (b.createdAtMs || 0))
                 .forEach(log => {
@@ -3772,14 +3772,14 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     : 'bg-[#FFEDB9]/55 border border-[#FFA239]/40';
 
                 return `
-                    <div class="px-4 py-3 rounded-2xl ${cardHighlight} flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
+                    <div class="px-3.5 py-3 rounded-2xl ${cardHighlight} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="px-2.5 py-1 rounded-xl bg-[#476038] text-white text-xs font-extrabold min-w-[46px] text-center shrink-0">
                                 ${rankBadge}
                             </span>
-                            <p class="text-xs sm:text-sm font-extrabold text-[#476038] truncate">${escapeHTML(entry.displayName)}</p>
+                            <p class="text-xs sm:text-sm font-extrabold text-[#476038] break-words">${escapeHTML(entry.displayName)}</p>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
                             <span class="px-3 py-1 rounded-full bg-white border border-[#FFA239] text-xs font-extrabold text-[#FFA239]">
                                 ${entry.totalCarrots.toLocaleString('vi-VN')} 🥕
                             </span>
