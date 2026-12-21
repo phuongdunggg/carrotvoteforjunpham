@@ -3419,7 +3419,6 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
                     status: 'Trùng bill'
                 });
             }
-            }
             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', id));
             showToast('Đã xóa lượt ủng hộ.', 'info');
         };
