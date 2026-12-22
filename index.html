@@ -707,10 +707,10 @@
                     <!-- Nhiệm vụ 2: Đăng bài khều vote/donate (Tối đa 5 giọt/ngày trên 4 nền tảng) -->
 <div class="p-4 rounded-2xl bg-white border border-[#FFA239]/55 flex flex-col justify-between gap-3">
     <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#476038] text-[11px] font-extrabold">Tối đa +5 💧 / ngày</span>
-            <span id="quest-share-progress" class="text-xs font-extrabold text-[#FFA239]">0 / 5 giọt hôm nay</span>
-        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#476038] text-[11px] font-extrabold whitespace-nowrap">Tối đa +5 💧 / ngày</span>
+        <span id="quest-share-progress" class="text-xs font-extrabold text-[#FFA239] whitespace-nowrap">0 / 5 giọt hôm nay</span>
+    </div>
         <h4 class="text-sm font-extrabold text-[#476038] pt-1">2. Đăng bài truyền thông khều vote / donate cho Jun</h4>
         <p class="text-xs text-[#6F4E37] leading-relaxed">
             Bài đăng đặt ở chế độ <strong class="text-[#476038]">Công khai</strong>, nội dung kêu gọi bình chọn hoặc donate <strong class="text-[#476038]">Giải Mai Vàng cho Jun Phạm</strong> hạng mục <strong class="text-[#FFA239]">Nam ca sĩ được yêu thích nhất</strong>.<p>
@@ -2219,15 +2219,15 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             if (isTeamAdmin() && pending.length > 0) {
                 pendingSec.classList.remove('hidden');
                 pendingList.innerHTML = pending.map(q => `
-                    <div onclick="openAdminReviewModal('QUEST', '${q.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                        <div class="flex items-start gap-2.5 min-w-0">
+                    <div onclick="openAdminReviewModal('QUEST', '${q.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#FFA239]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-start gap-2.5 min-w-0 flex-1">
                             <input type="checkbox" data-batch-type="QUEST" value="${q.id}" onclick="event.stopPropagation()" class="mt-1 accent-[#476038] cursor-pointer shrink-0">
                             <div class="min-w-0">
                                 <p class="font-bold text-[#476038]">📢 ${escapeHTML(q.displayName)} <span class="px-2 py-0.5 rounded-full bg-[#38BDF8] text-white text-[10px] font-extrabold ml-1">${escapeHTML(q.platform || 'MXH')} +${q.expectedWater || (q.platform === 'TikTok' ? 2 : 1)} 💧</span></p>
                                 <p class="text-[11px] text-[#6F4E37] truncate max-w-[240px] sm:max-w-md">${escapeHTML(q.linkOrNote || '')}</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                        <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0" onclick="event.stopPropagation()">
                             <button onclick="approveSocialQuest('${q.id}')" class="px-2.5 py-1 rounded-lg bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                             <button onclick="deleteSocialQuest('${q.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
                             <button onclick="rejectSubmission('social_quests', '${q.id}', 'bài đăng truyền thông')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
@@ -3069,7 +3069,16 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             "Jun mong khán giả nhà mình sẽ là những chiếc gai xinh yêu biết bảo vệ điều mình yêu thương, nhưng cũng là những bông hoa biết dịu dàng với người khác.",
             "Ai làm gì làm. Mình cứ làm việc, ăn chơi vui vẻ yêu đời như một bông hoa là được nha.",
             "Cả nhà mỗi ngày hãy tìm gì vui để quan tâm nha. Còn lỡ như Jun không làm mọi người vui thì cả nhà ráng ráng xíu, tập làm quen và uống trà với nó, không uống được thì đi uống sinh tố - uống cà phê. Nói chung hãy luôn giữ năng lượng tích cực - vui khỏe mỗi ngày.",
-            "Hành trình nào cũng có ý nghĩa của nó. Hãy tin là như vậy nha."
+            "Hành trình nào cũng có ý nghĩa của nó. Hãy tin là như vậy nha.",
+            "Mình hay lo mấy cái tương lai nhưng rồi nó cũng sẽ là cái hôm qua nhanh thôi. Không đủ tốt như mình kì vọng thì cũng có cái hay. Chưa thì mình làm tiếp như việc mình vẫn đang đi lên một ngọn dốc, mà dù có đi xuống thì phía bên kia chân đồi vẫn có nắng sớm đang chờ. Nên là miễn có đi là được!",
+            "Cuộc sống tưởng vô tận nhưng thật chất vô cùng ngắn ngủi, chỉ có khi hết lòng mình sẽ thấy mọi khoảnh khắc là mãi mãi!",
+            "Đời là vô thường, quay đi một khắc là người ta đã hóa tro tàn. Hãy luôn trân trọng những người yêu thương cả nhà nhen.",
+            "Jun hy vọng khi áp lực quá cả nhà sẽ mở bài hát Chú Ếch Hết Buồn của Jun lên để nghe rồi sẽ có câu trả lời thật nhẹ nhàng cho riêng mình.",
+            "Một nhân cách ngây thơ vẫn tồn tại khi mọi người tự tin và nuôi dưỡng nó.",
+            "Hãy làm những gì mình thích. Cuộc sống tưởng chừng như đủ đầy an toàn rồi nhưng mà thật ra ngoài kia hoặc bên trong chúng ta còn nhiều thứ khám phá lắm.",
+            "Ngẩng đầu lên sẽ thấy bầu trời dù nắng hay mưa vẫn rất đẹp!",
+            "Có những thứ trẻ con ngô nghê với người này nhưng với người khác nó lại là điều thú vị. Sống là phải trải nghiệm và học hỏi.",
+            "Không có bữa tiệc nào không tàn, chỉ mong tất cả chúng ta sẽ là một trong những phút giây ngắn ngủi cuối cùng."
         ];
 
         function getSavedJunQuotes() {
@@ -3483,15 +3492,15 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
                     const audit = donationAuditLogs.find(a => a.donorDocId === d.id) || {};
                     const imgCount = Array.isArray(audit.proofImages) ? audit.proofImages.length : (audit.proof ? 1 : 0);
                     return `
-                        <div onclick="openAdminReviewModal('DONOR', '${d.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex items-center justify-between gap-2 text-xs cursor-pointer transition">
-                            <div class="flex items-start gap-2.5 min-w-0">
+                        <div onclick="openAdminReviewModal('DONOR', '${d.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs cursor-pointer transition">
+                            <div class="flex items-start gap-2.5 min-w-0 flex-1">
                                 <input type="checkbox" data-batch-type="DONOR" value="${d.id}" onclick="event.stopPropagation()" class="mt-1 accent-[#476038] cursor-pointer shrink-0">
                                 <div class="min-w-0">
                                     <p class="font-bold text-[#476038]">🥕 ${escapeHTML(d.name)} <span class="text-[10px] text-[#FFA239] underline ml-1">(Xem ${imgCount} ảnh & sửa số 🥕)</span></p>
                                     <p class="text-[#6F4E37] truncate">“${escapeHTML(d.note)}”</p>
                                 </div>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                            <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0" onclick="event.stopPropagation()">
                                 <button onclick="approveDonor('${d.id}')" class="px-2.5 py-1 rounded-lg bg-[#808000] text-white font-bold cursor-pointer">Duyệt</button>
                                 <button onclick="deleteDonor('${d.id}')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold cursor-pointer">Xóa</button>
                                 <button onclick="rejectSubmission('donors', '${d.id}', 'minh chứng donate')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold cursor-pointer">Từ chối</button>
@@ -3747,8 +3756,8 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
                     const waterVal = Number(p.waterEarned || p.rawPoints || (Number(p.points || 0) * 3) || 0);
                     const imgCount = Array.isArray(p.proofImages) ? p.proofImages.length : 1;
                     return `
-                        <div onclick="openAdminReviewModal('PROOF', '${p.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs cursor-pointer transition">
-                            <div class="flex items-start gap-2.5 min-w-0">
+                        <div onclick="openAdminReviewModal('PROOF', '${p.id}')" class="p-3 rounded-xl bg-white hover:bg-[#FFEDB9]/60 border border-[#476038]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs cursor-pointer transition">
+                            <div class="flex items-start gap-2.5 min-w-0 flex-1">
                                 <input type="checkbox" data-batch-type="PROOF" value="${p.id}" onclick="event.stopPropagation()" class="mt-1 accent-[#476038] cursor-pointer shrink-0">
                                 <div class="min-w-0">
                                     <p class="font-bold text-[#476038] break-words">
