@@ -474,7 +474,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-[#476038] mb-1">Số tiền đã ủng hộ (VNĐ - Bảo mật) *</label>
-                            <input type="number" id="donor-amount" required min="1000" step="1000" placeholder="VD: 50000 hoặc 100000" oninput="updateDonorCarrotPreview()"
+                            <input type="number" id="donor-amount" required min="1000" step="1" placeholder="VD: 50000 hoặc 100000" oninput="updateDonorCarrotPreview()"
        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#FFA239]/55 text-[#476038] font-extrabold">
 <div class="flex flex-wrap gap-1.5 mt-2">
     <button type="button" onclick="addDonorAmount(50000)" class="px-2.5 py-1 rounded-lg bg-[#FFEDB9] hover:bg-[#FFA259]/40 border border-[#FFA239] text-[11px] font-bold text-[#476038] cursor-pointer">+50k</button>
@@ -5003,7 +5003,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                         <span class="text-[11px] text-[#6F4E37]">Email: <strong>${escapeHTML(audit.email || 'Ẩn danh')}</strong> • Số tiền: <strong>${Number(audit.amount || 0).toLocaleString('vi-VN')}đ</strong></span>
                                         <div class="flex items-center gap-1.5">
                                             <label class="text-[11px] font-bold text-[#476038]">Carrot cộng:</label>
-                                            <input type="number" id="edit-approved-carrot-${d.id}" min="0" value="${currentCarrots}"
+                                            <input type="number" id="edit-approved-carrot-${d.id}" min="1" value="${currentCarrots}"
                                                    class="w-16 px-2 py-1 rounded-lg bg-[#FFEDB9] border border-[#FFA239] text-xs font-extrabold text-[#476038] text-center">
                                             <button type="button" onclick="updateApprovedDonorCarrots('${d.id}', document.getElementById('edit-approved-carrot-${d.id}').value)"
                                                     class="px-2.5 py-1 rounded-lg bg-[#476038] hover:bg-[#476038]/90 text-white text-[11px] font-bold cursor-pointer">
@@ -5030,7 +5030,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                     </div>
                                     <div class="flex flex-wrap items-center justify-end gap-1.5 pt-1.5 border-t border-[#808080]/15">
                                         <label class="text-[11px] font-bold text-[#476038]">Giọt nước đã duyệt:</label>
-                                        <input type="number" id="edit-approved-water-${p.id}" min="0" value="${waterVal}"
+                                        <input type="number" id="edit-approved-water-${p.id}" min="1" max="150" value="${waterVal}"
                                                class="w-20 px-2 py-1 rounded-lg bg-[#E0F2FE] border border-[#38BDF8] text-xs font-extrabold text-[#476038] text-center">
                                         <button type="button" onclick="updateApprovedVoteProofWater('${p.id}', document.getElementById('edit-approved-water-${p.id}').value)"
                                                 class="px-2.5 py-1 rounded-lg bg-[#476038] hover:bg-[#476038]/90 text-white text-[11px] font-bold cursor-pointer">
