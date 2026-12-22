@@ -5030,7 +5030,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                                     </div>
                                     <div class="flex flex-wrap items-center justify-end gap-1.5 pt-1.5 border-t border-[#808080]/15">
                                         <label class="text-[11px] font-bold text-[#476038]">Giọt nước đã duyệt:</label>
-                                        <input type="number" id="edit-approved-water-${p.id}" min="1" max="150" value="${waterVal}"
+                                        <input type="number" min="1" max="150" oninput="if(this.value > 150) { this.value = 150; showToast('Tối đa chỉ được nhập 150 giọt nước!', 'info'); }" ...>
                                                class="w-20 px-2 py-1 rounded-lg bg-[#E0F2FE] border border-[#38BDF8] text-xs font-extrabold text-[#476038] text-center">
                                         <button type="button" onclick="updateApprovedVoteProofWater('${p.id}', document.getElementById('edit-approved-water-${p.id}').value)"
                                                 class="px-2.5 py-1 rounded-lg bg-[#476038] hover:bg-[#476038]/90 text-white text-[11px] font-bold cursor-pointer">
