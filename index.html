@@ -67,6 +67,37 @@
     <input type="file" id="multi-gift-file-picker" accept="image/*" multiple class="hidden">
     <input type="file" id="multi-post-file-picker" accept="image/*" multiple class="hidden">
 
+    <!-- === THANH THÔNG BÁO CHẠY CHỮ ĐỔI SỐ GIỌT NƯỚC === -->
+<style>
+    .carrot-marquee-bar {
+        background: linear-gradient(90deg, #FFEDB9, #FFF8DC, #FFEDB9);
+        border-bottom: 1.5px solid #FFA239;
+        overflow: hidden;
+        white-space: nowrap;
+        width: 100%;
+    }
+    .carrot-marquee-track {
+        display: inline-block;
+        padding: 7px 0;
+        padding-left: 100%;
+        animation: carrot-marquee-scroll 24s linear infinite;
+    }
+    .carrot-marquee-bar:hover .carrot-marquee-track {
+        animation-play-state: paused;
+    }
+    @keyframes carrot-marquee-scroll {
+        0%   { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
+
+<div class="carrot-marquee-bar text-xs sm:text-sm font-extrabold text-[#476038]">
+    <div class="carrot-marquee-track">
+        📢 Thông báo: Khu Vườn Ươm Carrot đã cập nhật số lượng giọt nước cần để thu hoạch <span class="text-[#FFA239]">+1 🥕</span> thành <span class="text-[#FFA239]">48 Giọt nước 💧</span> (trình tự 4 giai đoạn: <span class="text-[#476038]">11 → 11 → 11 → 15 💧</span>). Chúc các Carrot iu tích cực vote và thu hoạch thật nhiều cà rốt nha! 🧡
+    </div>
+</div>
+<!-- === HẾT THANH THÔNG BÁO CHẠY CHỮ === -->
+
     <!-- Thanh điều hướng trên cùng -->
     <header class="sticky top-0 z-40 bg-[#FFF0BE]/92 backdrop-blur-md border-b border-[#FFA239]/40">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
@@ -603,7 +634,7 @@
 <img data-stage="2" src="carrot-stage-3.png" onerror="this.src='https://placehold.co/600x450/FFEDB9/476038?text=ANH+3%3A+NAY+MAM'" alt="Nảy mầm" class="garden-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out z-0 opacity-0">
 <img data-stage="3" src="carrot-stage-4.png" onerror="this.src='https://placehold.co/600x450/FFEDB9/476038?text=ANH+4%3A+PHAT+TRIEN'" alt="Phát triển" class="garden-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out z-0 opacity-0">
 <img data-stage="4" src="carrot-stage-5.png" onerror="this.src='https://placehold.co/600x450/FFA239/FFFFFF?text=ANH+5%3A+THU+HOACH+CARROT'" alt="Thu hoạch Carrot" class="garden-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out z-0 opacity-0">
-<img data-stage="rain" src="carrot-stage-rain.png" onerror="this.src='https://placehold.co/600x450/38BDF8/FFFFFF?text=CON+MUA+TUOI+15+GIOT'" alt="Cơn mưa tưới 15 giọt" class="garden-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out z-0 opacity-0">
+<img data-stage="rain" src="carrot-stage-rain.png" onerror="this.src='https://placehold.co/600x450/38BDF8/FFFFFF?text=CON+MUA+TUOI+50+GIOT'" alt="Cơn mưa tưới 48 giọt" class="garden-layer absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out z-0 opacity-0">
 </div>
                         </div>
                     </div>
@@ -613,10 +644,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
                                 <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">💧 Khu Vườn Ươm Carrot</h3>
-                                <p class="text-xs text-[#6F4E37]">Tích lũy đủ <strong class="text-[#476038]">15 Giọt nước 💧</strong> qua 4 giai đoạn để thu hoạch <strong class="text-[#FFA239]">+1 🥕</strong>!</p>
+                                <p class="text-xs text-[#6F4E37]">Tích lũy đủ <strong class="text-[#476038]">48 Giọt nước 💧</strong> qua 4 giai đoạn để thu hoạch <strong class="text-[#FFA239]">+1 🥕</strong>!</p>
                             </div>
                             <span id="garden-water-progress-pill" class="px-3 py-1 rounded-full bg-[#FFEDB9] border border-[#FFA239] text-xs font-extrabold text-[#476038]">
-                                Đã tưới: 0 / 15 💧
+                                Đã tưới: 0 / 48 💧
                             </span>
                         </div>
 
@@ -625,22 +656,22 @@
                         <div class="order-2 lg:order-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                             <div id="stage-card-1" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
                                 <p class="font-extrabold text-[#476038]">1. Gieo hạt</p>
-                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 6 💧</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 11 💧</p>
                                 <p id="stage-status-1" class="text-[10px] font-semibold text-[#6F4E37]">Chưa thực hiện</p>
                             </div>
                             <div id="stage-card-2" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
                                 <p class="font-extrabold text-[#476038]">2. Nảy mầm</p>
-                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 3 💧</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 11 💧</p>
                                 <p id="stage-status-2" class="text-[10px] font-semibold text-[#6F4E37]">Khóa</p>
                             </div>
                             <div id="stage-card-3" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
                                 <p class="font-extrabold text-[#476038]">3. Phát triển</p>
-                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 3 💧</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 11 💧</p>
                                 <p id="stage-status-3" class="text-[10px] font-semibold text-[#6F4E37]">Khóa</p>
                             </div>
                             <div id="stage-card-4" class="p-3 rounded-2xl bg-white border border-[#FFA239]/50 text-center space-y-1">
                                 <p class="font-extrabold text-[#476038]">4. Thu hoạch</p>
-                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 3 💧</p>
+                                <p class="text-[11px] font-bold text-[#FFA239]">Cần 15 💧</p>
                                 <p id="stage-status-4" class="text-[10px] font-semibold text-[#6F4E37]">Khóa</p>
                             </div>
                         </div>
@@ -650,25 +681,25 @@
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div class="space-y-0.5">
                                     <p id="garden-next-step-title" class="text-xs sm:text-sm font-extrabold text-[#476038]">
-                                        Bước tiếp theo: Gieo hạt (Cần 6 Giọt nước 💧)
+                                        Bước tiếp theo: Gieo hạt (Cần 11 Giọt nước 💧)
                                     </p>
                                     <p id="garden-next-step-desc" class="text-[11px] text-[#6F4E37]">
-                                        Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.
+                                        Bấm nút Tưới nước để dùng 11 💧 gieo hạt giống xuống nắm đất.
                                     </p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                    <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward15()"
+                                    <button id="garden-fast-forward-btn" type="button" onclick="handleGardenFastForward50()"
                                             class="px-4 py-3 rounded-2xl bg-[#476038] hover:bg-[#476038]/90 text-white font-extrabold text-xs shadow-md shrink-0 cursor-pointer transition">
-                                        ⚡ Tưới nhanh (-15 💧)
+                                        ⚡ Tưới nhanh (-48 💧)
                                     </button>
                                     <button id="garden-action-btn" type="button" onclick="handleGardenAction()"
                                             class="px-5 py-3 rounded-2xl carrot-btn-gradient text-white font-extrabold text-xs sm:text-sm shadow-md shrink-0 cursor-pointer hover:brightness-105 transition">
-                                        💧 Tưới Nước (-6 💧)
+                                        💧 Tưới Nước (-11 💧)
                                     </button>
                                 </div>
                             </div>
                             <p class="text-[11px] text-[#6F4E37] pt-2 border-t border-[#FFA239]/40">
-                                💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">6 → 3 → 3 → 3 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới nhanh (-15 💧)</strong> để tưới 1 lần cho cà rốt chín ngay!
+                                💡 Bạn có thể tưới từng giai đoạn (<strong class="text-[#476038]">11 → 11 → 11 → 15 💧</strong>) hoặc bấm <strong class="text-[#476038]">⚡ Tưới nhanh (-48 💧)</strong> để tưới 1 lần cho cà rốt chín ngay!
                             </p>
                         </div>
                     </div>
@@ -755,7 +786,7 @@
                 <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-[#476038]">Gửi Minh Chứng Bình Chọn</h3>
-                        <p class="text-xs font-bold text-[#6F4E37] mt-0.5">Quy đổi: <span class="text-[#476038]">1 vote = 3 điểm = 3 Giọt nước 💧</span> (15 💧 = 1 🥕)</p>
+                        <p class="text-xs font-bold text-[#6F4E37] mt-0.5">Quy đổi: <span class="text-[#476038]">1 vote = 3 điểm = 3 Giọt nước 💧</span> (48 💧 = 1 🥕)</p>
                     </div>
                     <p id="proof-account-note" class="text-xs font-bold text-[#FFA239]">
                         Bắt buộc đăng nhập tài khoản Google hoặc Email để tích lũy Giọt nước
@@ -1086,7 +1117,7 @@
 </div>
                 <p class="text-[11px] font-semibold text-[#6F4E37] bg-[#FFF0BE] border border-[#FFA239]/60 rounded-xl px-3 py-2 leading-relaxed">
                     💡 <strong class="text-[#476038]">Quy đổi tham khảo:</strong>
-                    <strong class="text-[#FFA239]">1 Carrot 🥕</strong> = <strong>50.000đ donate</strong> = <strong>5 lượt vote</strong> = <strong>15 điểm</strong> = <strong>15 giọt nước 💧</strong> để CTV dễ tính toán mức đổi quà hợp lý.
+                    <strong class="text-[#FFA239]">1 Carrot 🥕</strong> = <strong>50.000đ donate</strong> = <strong>15 lượt vote</strong> = <strong>45 điểm</strong> = <strong>45 giọt nước 💧</strong> để CTV dễ tính toán mức đổi quà hợp lý.
                 </p>
                                 <div class="p-3 rounded-2xl bg-[#FFEDB9]/65 border border-[#FFA239]/60 space-y-2">
                     <label class="block text-xs font-bold text-[#476038]">Hiển thị tên người đóng góp trên Gian hàng *</label>
@@ -1619,41 +1650,41 @@
                 img: 'carrot-stage-1.png',
                 fallback: 'https://placehold.co/600x450/FFEDB9/476038?text=ANH+1%3A+NAM+DAT',
                 badge: 'Ảnh 1/5 • Nắm đất trống',
-                nextTitle: 'Bước 1: Gieo hạt (Cần 6 Giọt nước 💧)',
-                nextDesc: 'Bấm nút Tưới nước để dùng 6 💧 gieo hạt giống xuống nắm đất.',
-                btnLabel: '💧 Tưới Nước (-6 💧)',
-                cost: 6,
+                nextTitle: 'Bước 1: Gieo hạt (Cần 11 Giọt nước 💧)',
+                nextDesc: 'Bấm nút Tưới nước để dùng 11 💧 gieo hạt giống xuống nắm đất.',
+                btnLabel: '💧 Tưới Nước (-11 💧)',
+                cost: 11,
                 wateredSoFar: 0
             },
             {
                 img: 'carrot-stage-2.png',
                 fallback: 'https://placehold.co/600x450/FFEDB9/476038?text=ANH+2%3A+GIEO+HAT',
                 badge: 'Ảnh 2/5 • Đã gieo hạt',
-                nextTitle: 'Bước 2: Nảy mầm (Cần 3 💧)',
-                nextDesc: 'Tưới thêm 3 💧 để hạt giống nảy mầm xanh tươi.',
-                btnLabel: '💧 Tưới Nước (-3 💧)',
-                cost: 3,
-                wateredSoFar: 6
+                nextTitle: 'Bước 2: Nảy mầm (Cần 11 💧)',
+                nextDesc: 'Tưới thêm 11 💧 để hạt giống nảy mầm xanh tươi.',
+                btnLabel: '💧 Tưới Nước (-11 💧)',
+                cost: 11,
+                wateredSoFar: 11
             },
             {
                 img: 'carrot-stage-3.png',
                 fallback: 'https://placehold.co/600x450/FFEDB9/476038?text=ANH+3%3A+NAY+MAM',
                 badge: 'Ảnh 3/5 • Đã nảy mầm',
-                nextTitle: 'Bước 3: Phát triển (Cần 3 💧)',
-                nextDesc: 'Tưới thêm 3 💧 để cây cà rốt lớn mạnh và tạo củ.',
-                btnLabel: '💧 Tưới Nước (-3 💧)',
-                cost: 3,
-                wateredSoFar: 9
+                nextTitle: 'Bước 3: Phát triển (Cần 11 💧)',
+                nextDesc: 'Tưới thêm 11 💧 để cây cà rốt lớn mạnh và tạo củ.',
+                btnLabel: '💧 Tưới Nước (-11 💧)',
+                cost: 11,
+                wateredSoFar: 22
             },
             {
                 img: 'carrot-stage-4.png',
                 fallback: 'https://placehold.co/600x450/FFEDB9/476038?text=ANH+4%3A+PHAT+TRIEN',
                 badge: 'Ảnh 4/5 • Đang phát triển',
-                nextTitle: 'Bước 4: Chín & Thu hoạch (Cần 3 💧)',
-                nextDesc: 'Tưới 3 💧 cuối cùng để cà rốt chín và sẵn sàng thu hoạch!',
-                btnLabel: '💧 Tưới Nước (-3 💧)',
-                cost: 3,
-                wateredSoFar: 12
+                nextTitle: 'Bước 4: Chín & Thu hoạch (Cần 12 💧)',
+                nextDesc: 'Tưới 12 💧 cuối cùng để cà rốt chín và sẵn sàng thu hoạch!',
+                btnLabel: '💧 Tưới Nước (-12 💧)',
+                cost: 12,
+                wateredSoFar: 33
             },
             {
                 img: 'carrot-stage-5.png',
@@ -1663,7 +1694,7 @@
                 nextDesc: 'Bấm nút Thu hoạch bên cạnh để cất +1 🥕 vào ví và bắt đầu vụ mới.',
                 btnLabel: '🥕 Thu Hoạch (+1 🥕)',
                 cost: 0,
-                wateredSoFar: 15
+                wateredSoFar: 45
             }
         ];
 
@@ -1874,7 +1905,7 @@
             if (badgeEl) badgeEl.textContent = cfg.badge;
 
             const pillEl = document.getElementById('garden-water-progress-pill');
-            if (pillEl) pillEl.textContent = `Đã tưới: ${cfg.wateredSoFar} / 15 💧`;
+            if (pillEl) pillEl.textContent = `Đã tưới: ${cfg.wateredSoFar} / 48 💧`;
 
             const titleEl = document.getElementById('garden-next-step-title');
             if (titleEl) titleEl.textContent = cfg.nextTitle;
@@ -1888,11 +1919,11 @@
             const fastBtnEl = document.getElementById('garden-fast-forward-btn');
             if (fastBtnEl) {
                 fastBtnEl.classList.toggle('hidden', stageIdx >= 4);
-                fastBtnEl.disabled = userWaterBalance < 15;
-                fastBtnEl.classList.toggle('opacity-55', userWaterBalance < 15);
-                fastBtnEl.title = userWaterBalance < 15
-                    ? `Cần tối thiểu 15 💧 để tưới nhanh 15 giọt (Hiện có ${userWaterBalance} 💧)`
-                    : 'Dùng 15 Giọt nước 💧 tưới thẳng tới giai đoạn chín thu hoạch';
+                fastBtnEl.disabled = userWaterBalance < 48;
+                fastBtnEl.classList.toggle('opacity-55', userWaterBalance < 48);
+                fastBtnEl.title = userWaterBalance < 48
+                    ? `Cần tối thiểu 48 💧 để tưới nhanh 48 giọt (Hiện có ${userWaterBalance} 💧)`
+                    : 'Dùng 48 Giọt nước 💧 tưới thẳng tới giai đoạn chín thu hoạch';
             }
 
             for (let i = 1; i <= 4; i++) {
@@ -1984,7 +2015,7 @@ if (shareBtn) {
                         currentUser.email,
                         1,
                         'Thu hoạch Cà rốt từ vườn',
-                        'Hoàn thành đủ 15 Giọt nước tưới 4 giai đoạn',
+                        'Hoàn thành đủ 48 Giọt nước tưới 4 giai đoạn',
                         currentUser.name || currentUser.email.split('@')[0]
                     );
                     await setDoc(ref, {
@@ -1999,7 +2030,7 @@ if (shareBtn) {
             }
         };
 
-        window.handleGardenFastForward15 = async function () {
+        window.handleGardenFastForward50 = async function () {
             if (!isGoogleAccountLoggedIn()) {
                 openAuthModal();
                 showToast('Vui lòng đăng nhập tài khoản Google hoặc Email để tưới vườn cà rốt!', 'info');
@@ -2010,8 +2041,8 @@ if (shareBtn) {
                 showToast('Cà rốt đã chín rồi! Hãy bấm nút Thu Hoạch để nhận +1 🥕 nhé.', 'info');
                 return;
             }
-            if (userWaterBalance < 15) {
-                showToast(`Bạn cần đủ 15 Giọt nước 💧 để tưới 15 giọt cùng lúc (Hiện có: ${userWaterBalance} 💧)!`, 'error');
+            if (userWaterBalance < 48) {
+                showToast(`Bạn cần đủ 48 Giọt nước 💧 để tưới 48 giọt cùng lúc (Hiện có: ${userWaterBalance} 💧)!`, 'error');
                 return;
             }
 
@@ -2043,14 +2074,14 @@ if (shareBtn) {
                 lastRenderedGardenStage = 'rain';
                 
                 if (badgeEl) {
-                    badgeEl.textContent = '🌧️ Cơn mưa tưới mát 15 💧...';
+                    badgeEl.textContent = '🌧️ Cơn mưa tưới mát 48 💧...';
                 }
 
                 await Promise.all([
                     setDoc(walletRef, {
                         email: currentUser.email.trim().toLowerCase(),
                         name: currentUser.name || currentUser.email.split('@')[0],
-                        waterBalance: increment(-15),
+                        waterBalance: increment(-48),
                         gardenStage: 4,
                         updatedAtMs: Date.now()
                     }, { merge: true }),
@@ -2061,13 +2092,13 @@ if (shareBtn) {
                 if (btnEl) btnEl.disabled = false;
                 renderGardenUI();
 
-                showToast('⚡ Đã tưới trọn vẹn 15 💧! Cà rốt đã chín (Ảnh 5/5), bấm Thu Hoạch để nhận +1 🥕 ngay nhé!', 'success');
+                showToast('⚡ Đã tưới trọn vẹn 48 💧! Cà rốt đã chín (Ảnh 5/5), bấm Thu Hoạch để nhận +1 🥕 ngay nhé!', 'success');
             } catch (err) {
                 console.error(err);
                 isGardenRaining = false;
                 if (btnEl) btnEl.disabled = false;
                 renderGardenUI();
-                showToast('Không thể tưới nhanh 15 giọt lúc này. Vui lòng thử lại!', 'error');
+                showToast('Không thể tưới nhanh 48 giọt lúc này. Vui lòng thử lại!', 'error');
             }
         };
 
