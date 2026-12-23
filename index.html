@@ -109,6 +109,14 @@
         filter: brightness(1.08);
     }
 
+    /* Đổi nút +1 triệu và +2 triệu về nền trắng chữ xanh thông giống +50k..+500k */
+    body.xmas-theme button[onclick*="1000000"],
+    body.xmas-theme button[onclick*="2000000"] {
+        background: #ffffff !important;
+        color: #1d4431 !important;
+        border-color: #b93323 !important;
+    }
+
     /* 1. CHỈ đổi nút đang được chọn (5. Bảng tin Carrot, Mới nhất...) từ cam sang Đỏ Noel */
     body.xmas-theme .tab-active,
     body.xmas-theme button.nav-pill.tab-active,
