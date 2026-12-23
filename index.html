@@ -60,6 +60,203 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
+<!-- === HIỆU ỨNG GIÁNG SINH TỰ ĐỘNG (TEST: 20:25 -> 20:30 23/12/2026) === -->
+<style>
+    #xmas-snow-container {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        overflow: hidden;
+    }
+    .xmas-flake {
+        position: absolute;
+        top: -20px;
+        color: #ffffff;
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 2px rgba(56, 189, 248, 0.5);
+        user-select: none;
+        animation: xmas-fall linear infinite;
+    }
+    @keyframes xmas-fall {
+        0% {
+            transform: translateY(-20px) translateX(0) rotate(0deg);
+            opacity: 0.95;
+        }
+        100% {
+            transform: translateY(105vh) translateX(30px) rotate(360deg);
+            opacity: 0.35;
+        }
+    }
+    /* Dải tuyết phủ + nhũ băng SVG vắt ngang mép trên */
+    #xmas-snow-drape {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 44px;
+        pointer-events: none;
+        z-index: 9998;
+        overflow: hidden;
+        filter: drop-shadow(0 2px 3px rgba(14, 116, 144, 0.25));
+    }
+    #xmas-snow-drape svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    /* Dây đèn Noel nhấp nháy sát mép trên */
+    #xmas-lights {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 20px;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        pointer-events: none;
+        z-index: 10000;
+        overflow: hidden;
+    }
+    .xmas-bulb {
+        width: 10px;
+        height: 14px;
+        border-radius: 50% 50% 60% 60%;
+        margin-top: -2px;
+        animation: xmas-glow 1.4s ease-in-out infinite alternate;
+    }
+    .xmas-bulb:nth-child(3n+1) { background: #ef4444; box-shadow: 0 2px 10px #ef4444; }
+    .xmas-bulb:nth-child(3n+2) { background: #facc15; box-shadow: 0 2px 10px #facc15; animation-delay: 0.45s; }
+    .xmas-bulb:nth-child(3n)   { background: #22c55e; box-shadow: 0 2px 10px #22c55e; animation-delay: 0.9s; }
+    @keyframes xmas-glow {
+        from { opacity: 0.45; transform: scale(0.92); }
+        to   { opacity: 1;    transform: scale(1.06); }
+    }
+    /* Huy hiệu chúc mừng Giáng Sinh ở góc dưới trái */
+    #xmas-badge {
+        position: fixed;
+        bottom: 14px;
+        left: 14px;
+        z-index: 9998;
+        background: linear-gradient(135deg, #c62828, #e53935);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 2px solid #ffd54f;
+        box-shadow: 0 4px 12px rgba(198, 40, 40, 0.35);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+    }
+    /* Mũ ông già Noel đội trên góc khung ảnh Jun Mai Vàng */
+    .xmas-santa-hat {
+        position: absolute;
+        top: -24px;
+        left: -18px;
+        width: 56px;
+        height: 56px;
+        transform: rotate(-18deg);
+        pointer-events: none;
+        z-index: 30;
+        filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
+    }
+</style>
+
+<script>
+    (function initAutoChristmasTheme() {
+        const now = Date.now();
+        // Đang hẹn giờ TEST từ 20:25 đến 20:30 ngày 23/12/2026
+        const startTime = new Date('2026-12-23T20:25:00+07:00').getTime();
+        const endTime   = new Date('2026-12-23T20:30:00+07:00').getTime();
+
+        // Khi test xong, đổi 2 dòng trên lại thành:
+        // const startTime = new Date('2026-12-24T00:00:00+07:00').getTime();
+        // const endTime   = new Date('2026-12-26T00:00:00+07:00').getTime();
+
+        if (now < startTime || now >= endTime) return;
+
+        // 1. Gắn mũ ông già Noel lên góc khung ảnh "Jun Mai Vàng"
+        const junImg = Array.from(document.querySelectorAll('img')).find(img => {
+            const src = decodeURIComponent(img.getAttribute('src') || '').toLowerCase();
+            const alt = (img.getAttribute('alt') || '').toLowerCase();
+            return src.includes('jun mai vàng') || src.includes('jun mai vang') || alt.includes('jun');
+        });
+        if (junImg && junImg.parentElement) {
+            const parent = junImg.parentElement;
+            if (getComputedStyle(parent).position === 'static') {
+                parent.style.position = 'relative';
+            }
+            const hat = document.createElement('div');
+            hat.className = 'xmas-santa-hat';
+            hat.setAttribute('aria-hidden', 'true');
+            hat.innerHTML = `
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Thân mũ đỏ -->
+                    <path d="M18,68 Q28,22 68,20 Q84,20 88,42 Q76,40 66,46 Q56,34 46,68 Z" fill="#D32F2F"/>
+                    <path d="M18,68 Q32,32 62,24 Q42,40 34,68 Z" fill="#E53935"/>
+                    <!-- Cục bông trắng -->
+                    <circle cx="88" cy="46" r="10" fill="#FFFFFF" stroke="#E0F2FE" stroke-width="2"/>
+                    <!-- Vành bông trắng -->
+                    <rect x="10" y="64" width="60" height="16" rx="8" fill="#FFFFFF" stroke="#E0F2FE" stroke-width="2"/>
+                </svg>
+            `;
+            parent.appendChild(hat);
+        }
+
+        // 2. Dải tuyết phủ + nhũ băng SVG vắt ngang mép trên
+        const drape = document.createElement('div');
+        drape.id = 'xmas-snow-drape';
+        drape.setAttribute('aria-hidden', 'true');
+        drape.innerHTML = `
+            <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,0 L1200,0 L1200,18 Q1170,22 1150,15 Q1135,34 1128,16 Q1090,26 1055,14 Q1035,44 1025,18 Q985,22 950,16 Q935,28 928,15 Q890,25 850,18 Q830,48 818,16 Q775,24 740,14 Q720,30 712,16 Q675,22 640,18 Q620,42 608,16 Q565,24 525,15 Q510,32 500,16 Q460,26 420,16 Q400,46 388,16 Q345,22 310,14 Q295,30 288,16 Q250,24 210,18 Q190,44 178,16 Q135,24 95,15 Q80,34 72,16 Q35,24 0,18 Z" fill="#CBEBFB"/>
+                <path d="M0,0 L1200,0 L1200,11 Q1165,16 1138,10 Q1100,18 1060,9 Q1035,22 1022,11 Q980,15 942,10 Q905,18 865,11 Q830,24 814,10 Q770,16 730,9 Q690,18 650,11 Q620,22 604,10 Q560,17 518,10 Q480,18 440,11 Q400,24 384,10 Q340,16 302,9 Q260,18 222,11 Q190,22 174,10 Q130,17 90,10 Q45,18 0,12 Z" fill="#FFFFFF"/>
+            </svg>
+        `;
+        document.body.appendChild(drape);
+
+        // 3. Dây đèn nhấp nháy trên đầu trang
+        const lights = document.createElement('div');
+        lights.id = 'xmas-lights';
+        lights.setAttribute('aria-hidden', 'true');
+        const bulbCount = window.innerWidth < 640 ? 14 : 28;
+        for (let i = 0; i < bulbCount; i++) {
+            const bulb = document.createElement('span');
+            bulb.className = 'xmas-bulb';
+            lights.appendChild(bulb);
+        }
+        document.body.appendChild(lights);
+
+        // 4. Tuyết rơi toàn màn hình
+        const container = document.createElement('div');
+        container.id = 'xmas-snow-container';
+        container.setAttribute('aria-hidden', 'true');
+        const symbols = ['❄', '❅', '❆', '•'];
+        const count = window.innerWidth < 640 ? 22 : 40;
+        for (let i = 0; i < count; i++) {
+            const flake = document.createElement('span');
+            flake.className = 'xmas-flake';
+            flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            flake.style.fontSize = (10 + Math.random() * 14) + 'px';
+            flake.style.left = (Math.random() * 100) + 'vw';
+            flake.style.animationDuration = (6 + Math.random() * 8) + 's';
+            flake.style.animationDelay = (-Math.random() * 10) + 's';
+            container.appendChild(flake);
+        }
+        document.body.appendChild(container);
+
+        // 5. Huy hiệu chúc mừng Giáng Sinh
+        const badge = document.createElement('div');
+        badge.id = 'xmas-badge';
+        badge.textContent = '🎄 Merry Christmas, Carrot! 🎅';
+        document.body.appendChild(badge);
+    })();
+</script>
+<!-- === HẾT HIỆU ỨNG GIÁNG SINH === -->
+  
     <!-- Input file ẩn dùng để chèn tệp ảnh trực tiếp -->
     <input type="file" id="direct-file-picker" accept="image/*" class="hidden">
     <input type="file" id="multi-proof-file-picker" accept="image/*" multiple class="hidden">
