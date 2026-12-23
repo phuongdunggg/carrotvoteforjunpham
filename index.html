@@ -121,6 +121,23 @@
         filter: brightness(1.08);
     }
 
+    /* Đổi tất cả tab menu & nút lọc đang chọn (vd: 5. Bảng tin Carrot, Mới nhất) sang đỏ nhạt Noel */
+    body.xmas-theme button[class*="FFA239"],
+    body.xmas-theme button[class*="FF8C"],
+    body.xmas-theme button[class*="orange"],
+    body.xmas-theme button[class*="amber"],
+    body.xmas-theme a[class*="FFA239"],
+    body.xmas-theme .tab-btn.active,
+    body.xmas-theme .nav-tab.active,
+    body.xmas-theme .active-tab,
+    body.xmas-theme .sort-btn.active,
+    body.xmas-theme button[aria-selected="true"],
+    body.xmas-theme button[style*="background"] {
+        background: linear-gradient(135deg, #d95d4e 0%, #b93323 100%) !important;
+        color: #ffffff !important;
+        border-color: #812122 !important;
+    }
+
     /* Thanh thông báo chạy chữ (nếu có) */
     body.xmas-theme .carrot-marquee-bar {
         background: linear-gradient(90deg, #1d4431, #658965, #1d4431) !important;
@@ -218,8 +235,8 @@
     (function initAutoChristmasTheme() {
         const now = Date.now();
         // Mốc chính thức: 00:00 ngày 24/12/2026 -> 00:00 ngày 26/12/2026
-        const startTime = new Date('2026-12-23T21:13:00+07:00').getTime();
-        const endTime   = new Date('2026-12-23T21:17:00+07:00').getTime();
+        const startTime = new Date('2026-12-23T21:20:00+07:00').getTime();
+        const endTime   = new Date('2026-12-23T21:21:00+07:00').getTime();
 
         // Nếu chưa tới giờ hoặc đã qua giờ -> không bật gì cả
         if (now < startTime || now >= endTime) return;
