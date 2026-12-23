@@ -121,21 +121,28 @@
         filter: brightness(1.08);
     }
 
-    /* Đổi tất cả tab menu & nút lọc đang chọn (vd: 5. Bảng tin Carrot, Mới nhất) sang đỏ nhạt Noel */
-    body.xmas-theme button[class*="FFA239"],
-    body.xmas-theme button[class*="FF8C"],
-    body.xmas-theme button[class*="orange"],
-    body.xmas-theme button[class*="amber"],
-    body.xmas-theme a[class*="FFA239"],
+    /* CHỈ đổi nút thực sự ĐANG ĐƯỢC CHỌN (active) sang đỏ nhạt Noel */
     body.xmas-theme .tab-btn.active,
     body.xmas-theme .nav-tab.active,
     body.xmas-theme .active-tab,
     body.xmas-theme .sort-btn.active,
     body.xmas-theme button[aria-selected="true"],
-    body.xmas-theme button[style*="background"] {
+    body.xmas-theme button.bg-\[\#FFA239\],
+    body.xmas-theme button.bg-orange-500 {
         background: linear-gradient(135deg, #d95d4e 0%, #b93323 100%) !important;
         color: #ffffff !important;
         border-color: #812122 !important;
+    }
+
+    /* Ép Ví Carrot và nút Đăng nhập Google về nền trắng giống Lịch sử & Ví nước */
+    body.xmas-theme header button[onclick*="Carrot" i],
+    body.xmas-theme header button[onclick*="Auth" i],
+    body.xmas-theme header button[onclick*="Login" i],
+    body.xmas-theme header #carrot-wallet-btn,
+    body.xmas-theme header #auth-btn {
+        background: #ffffff !important;
+        color: #1d4431 !important;
+        border-color: #b93323 !important;
     }
 
     /* Thanh thông báo chạy chữ (nếu có) */
