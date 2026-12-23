@@ -3346,6 +3346,27 @@ async function updateGoogleSheetStatus(target, { email = '', name = '', value = 
                 console.warn('Sheet status sync warning:', err);
             }
         }
+
+        async function sendRejectEmailNotification({ email, name, itemType, reason }) {
+            if (!email || !String(email).includes('@')) return;
+            if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
+            try {
+                await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        type: 'SEND_REJECT_EMAIL',
+                        email,
+                        name,
+                        itemType,
+                        reason
+                    })
+                });
+            } catch (err) {
+                console.warn('Reject email warning:', err);
+            }
+        }
         
         function sendToGoogleSheet(payload) {
             if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('DÁN_LINK')) return;
@@ -4915,6 +4936,28 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                         });
                     }
                 }
+                // Tự động gửi email thông báo từ chối về Gmail người dùng
+                let targetEmail = '';
+                let targetName = 'Carrot';
+                if (colName === 'donors') {
+                    const item = donors.find(x => x.id === docId);
+                    targetEmail = item?.email || '';
+                    targetName = item?.name || 'Carrot';
+                } else if (colName === 'social_quests') {
+                    const item = socialQuests.find(x => x.id === docId);
+                    targetEmail = item?.email || '';
+                    targetName = item?.displayName || 'Carrot';
+                } else {
+                    const item = voteProofs.find(x => x.id === docId);
+                    targetEmail = item?.userEmail || '';
+                    targetName = item?.username || 'Carrot';
+                }
+                sendRejectEmailNotification({
+                    email: targetEmail,
+                    name: targetName,
+                    itemType: label,
+                    reason: reason.trim()
+                });
             } catch (err) {
                 console.error(err);
                 showToast('Lỗi khi từ chối duyệt. Vui lòng thử lại!', 'error');
