@@ -105,41 +105,36 @@
         border-color: #812122 !important;
     }
 
-    /* Đổi tab menu đang chọn (vd: 1. Trang chủ) từ cam sang đỏ nhạt Noel */
-    body.xmas-theme button[class*="bg-[#FFA239]"],
-    body.xmas-theme button[class*="from-[#FFA239]"],
-    body.xmas-theme button[class*="to-[#FFA239]"],
-    body.xmas-theme .tab-btn.active,
-    body.xmas-theme .nav-tab.active,
-    body.xmas-theme button.active {
-        background: linear-gradient(135deg, #d95d4e 0%, #b93323 100%) !important;
-        color: #ffffff !important;
-        border-color: #812122 !important;
-    }
-    
     body.xmas-theme .carrot-btn-gradient:hover {
         filter: brightness(1.08);
     }
 
-    /* CHỈ đổi nút thực sự ĐANG ĐƯỢC CHỌN (active) sang đỏ nhạt Noel */
+    /* 1. CHỈ đổi nút đang được chọn (5. Bảng tin Carrot, Mới nhất...) từ cam sang Đỏ Noel */
+    body.xmas-theme button.bg-\[\#FFA239\],
+    body.xmas-theme button.bg-\[\#FFA259\],
+    body.xmas-theme button[class*="from-[#FFA239]"],
+    body.xmas-theme button[class*="from-[#FFA259]"],
+    body.xmas-theme button.bg-orange-500,
+    body.xmas-theme button.bg-amber-500,
+    body.xmas-theme button[style*="background"],
     body.xmas-theme .tab-btn.active,
     body.xmas-theme .nav-tab.active,
     body.xmas-theme .active-tab,
     body.xmas-theme .sort-btn.active,
-    body.xmas-theme button[aria-selected="true"],
-    body.xmas-theme button.bg-\[\#FFA239\],
-    body.xmas-theme button.bg-orange-500 {
+    body.xmas-theme button[aria-selected="true"] {
         background: linear-gradient(135deg, #d95d4e 0%, #b93323 100%) !important;
         color: #ffffff !important;
         border-color: #812122 !important;
     }
 
-    /* Ép Ví Carrot và nút Đăng nhập Google về nền trắng giống Lịch sử & Ví nước */
+    /* 2. Ép ô Lịch sử & Ví Carrot (và Ví nước, Đăng nhập) về nền TRẮNG tinh đồng bộ */
+    body.xmas-theme header button[onclick*="History" i],
     body.xmas-theme header button[onclick*="Carrot" i],
     body.xmas-theme header button[onclick*="Auth" i],
     body.xmas-theme header button[onclick*="Login" i],
-    body.xmas-theme header #carrot-wallet-btn,
-    body.xmas-theme header #auth-btn {
+    body.xmas-theme header button[class*="bg-[#FFEDB9]"],
+    body.xmas-theme header div[class*="bg-[#FFEDB9]"],
+    body.xmas-theme header a[class*="bg-[#FFEDB9]"] {
         background: #ffffff !important;
         color: #1d4431 !important;
         border-color: #b93323 !important;
