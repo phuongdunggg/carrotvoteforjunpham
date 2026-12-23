@@ -2287,8 +2287,14 @@ if (shareBtn) {
                 showToast('Cà rốt đã chín rồi! Hãy bấm nút Thu Hoạch để nhận +1 🥕 nhé.', 'info');
                 return;
             }
-            if (userWaterBalance < 48) {
-                showToast(`Bạn cần đủ 48 Giọt nước 💧 để tưới 48 giọt cùng lúc (Hiện có: ${userWaterBalance} 💧)!`, 'error');
+
+            // Tính chính xác số giọt nước CÒN THIẾU dựa trên giai đoạn hiện tại
+            // 4 bước tương ứng: [11, 11, 11, 15] = Tổng 48 giọt
+            const stageCosts = [11, 11, 11, 15];
+            const remainingWaterNeeded = stageCosts.slice(stageIdx).reduce((sum, cost) => sum + cost, 0);
+
+            if (userWaterBalance < remainingWaterNeeded) {
+                showToast(`Bạn cần đủ ${remainingWaterNeeded} Giọt nước 💧 để tưới nhanh phần còn lại (Hiện có: ${userWaterBalance} 💧)!`, 'error');
                 return;
             }
 
@@ -2320,14 +2326,14 @@ if (shareBtn) {
                 lastRenderedGardenStage = 'rain';
                 
                 if (badgeEl) {
-                    badgeEl.textContent = '🌧️ Cơn mưa tưới mát 48 💧...';
+                    badgeEl.textContent = `🌧️ Cơn mưa tưới mát ${remainingWaterNeeded} 💧...`;
                 }
 
                 await Promise.all([
                     setDoc(walletRef, {
                         email: currentUser.email.trim().toLowerCase(),
                         name: currentUser.name || currentUser.email.split('@')[0],
-                        waterBalance: increment(-48),
+                        waterBalance: increment(-remainingWaterNeeded),
                         gardenStage: 4,
                         updatedAtMs: Date.now()
                     }, { merge: true }),
@@ -2338,16 +2344,16 @@ if (shareBtn) {
                 if (btnEl) btnEl.disabled = false;
                 renderGardenUI();
 
-                showToast('⚡ Đã tưới trọn vẹn 48 💧! Cà rốt đã chín (Ảnh 5/5), bấm Thu Hoạch để nhận +1 🥕 ngay nhé!', 'success');
+                showToast(`⚡ Đã tưới thêm ${remainingWaterNeeded} 💧 còn lại! Cà rốt đã chín (Ảnh 5/5), bấm Thu Hoạch để nhận +1 🥕 ngay nhé!`, 'success');
             } catch (err) {
                 console.error(err);
                 isGardenRaining = false;
                 if (btnEl) btnEl.disabled = false;
                 renderGardenUI();
-                showToast('Không thể tưới nhanh 48 giọt lúc này. Vui lòng thử lại!', 'error');
+                showToast(`Không thể tưới nhanh ${remainingWaterNeeded} giọt lúc này. Vui lòng thử lại!`, 'error');
             }
         };
-
+        
         window.openSocialQuestGuideModal = function () {
     document.getElementById('social-quest-guide-modal')?.classList.remove('hidden');
 };
