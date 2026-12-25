@@ -3300,7 +3300,6 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 return;
             }
             firebaseUser = user;
-            initRealtimeListeners();
 
             if (!user.isAnonymous && user.email) {
                 currentUser = {
@@ -3309,15 +3308,26 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     name: user.displayName || user.email.split('@')[0],
                     photoURL: user.photoURL || ''
                 };
-                isCurrentUserAdmin = await verifyAdminRoleByUid(user.uid);
+                // 1. Hiện tên tài khoản & mở ví NGAY LẬP TỨC (không chờ mạng)
+                updateAuthUI();
                 listenUserWallet(user.email);
+                initRealtimeListeners();
+                renderAllSections();
+
+                // 2. Kiểm tra quyền Admin ngầm phía sau rồi cập nhật lại nút Admin
+                verifyAdminRoleByUid(user.uid).then((isAdmin) => {
+                    isCurrentUserAdmin = isAdmin;
+                    updateAuthUI();
+                    renderAllSections();
+                });
             } else {
                 currentUser = null;
                 isCurrentUserAdmin = false;
+                updateAuthUI();
                 listenUserWallet(null);
+                initRealtimeListeners();
+                renderAllSections();
             }
-            updateAuthUI();
-            renderAllSections();
         });
 
         // =========================================================================
