@@ -3314,21 +3314,14 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 initRealtimeListeners();
                 renderAllSections();
 
-                // 2. Kiểm tra quyền Admin ngầm phía sau rồi cập nhật lại nút Admin
+                // 2. Kiểm tra quyền Admin ngầm phía sau rồi cập nhật lại nút Admin + listener
                 verifyAdminRoleByUid(user.uid).then((isAdmin) => {
-                    isCurrentUserAdmin = isAdmin;
+                    isCurrentUserAdmin = Boolean(isAdmin);
                     updateAuthUI();
                     renderAllSections();
+                }).catch((err) => {
+                    console.error('Lỗi kiểm tra quyền Admin:', err);
                 });
-            } else {
-                currentUser = null;
-                isCurrentUserAdmin = false;
-                updateAuthUI();
-                listenUserWallet(null);
-                initRealtimeListeners();
-                renderAllSections();
-            }
-        });
 
         // =========================================================================
         // 5. MỤC 1: CHECK-IN (+1 GIỌT NƯỚC) & LỜI CHÚC (CẦN ADMIN DUYỆT)
