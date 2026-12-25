@@ -3308,13 +3308,13 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     name: user.displayName || user.email.split('@')[0],
                     photoURL: user.photoURL || ''
                 };
-                // 1. Hiện tên tài khoản & mở ví NGAY LẬP TỨC (không chờ mạng)
+                // 1. Hiện tên tài khoản & mở ví NGAY LẬP TỨC
                 updateAuthUI();
                 listenUserWallet(user.email);
                 initRealtimeListeners();
                 renderAllSections();
 
-                // 2. Kiểm tra quyền Admin ngầm phía sau rồi cập nhật lại nút Admin + listener
+                // 2. Kiểm tra quyền Admin ngầm phía sau rồi cập nhật lại nút Admin
                 verifyAdminRoleByUid(user.uid).then((isAdmin) => {
                     isCurrentUserAdmin = Boolean(isAdmin);
                     updateAuthUI();
@@ -3322,6 +3322,15 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 }).catch((err) => {
                     console.error('Lỗi kiểm tra quyền Admin:', err);
                 });
+            } else {
+                currentUser = null;
+                isCurrentUserAdmin = false;
+                updateAuthUI();
+                listenUserWallet(null);
+                initRealtimeListeners();
+                renderAllSections();
+            }
+        });
 
         // =========================================================================
         // 5. MỤC 1: CHECK-IN (+1 GIỌT NƯỚC) & LỜI CHÚC (CẦN ADMIN DUYỆT)
