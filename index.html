@@ -3111,6 +3111,23 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 updateCarrotBalanceUI();
                 return;
             }
+
+            // 1. Hiện ngay số dư ví đã lưu tạm (0.05 giây, không phải chờ mạng)
+            const cacheKey = `carrot_wallet_cache_${email.trim().toLowerCase()}`;
+            try {
+                const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached) {
+                    userCarrotBalance = Number(cached.carrotBalance || 0);
+                    userWaterBalance = Number(cached.waterBalance || 0);
+                    userGardenStage = Number(cached.gardenStage || 0);
+                    userLastCheckinDate = cached.lastCheckinDate || '';
+                    userLastShareDate = cached.lastShareDate || '';
+                    userDailyShareCount = Number(cached.dailyShareCount || 0);
+                    updateCarrotBalanceUI();
+                }
+            } catch (e) {}
+
+            // 2. Đồng bộ trực tiếp với Firestore ngầm đằng sau
             unsubUserWallet = onSnapshot(walletDocRefByEmail(email), (snap) => {
                 if (snap.exists()) {
                     const data = snap.data();
@@ -3120,6 +3137,17 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     userLastCheckinDate = data.lastCheckinDate || '';
                     userLastShareDate = data.lastShareDate || '';
                     userDailyShareCount = Number(data.dailyShareCount || 0);
+
+                    try {
+                        localStorage.setItem(cacheKey, JSON.stringify({
+                            carrotBalance: userCarrotBalance,
+                            waterBalance: userWaterBalance,
+                            gardenStage: userGardenStage,
+                            lastCheckinDate: userLastCheckinDate,
+                            lastShareDate: userLastShareDate,
+                            dailyShareCount: userDailyShareCount
+                        }));
+                    } catch (e) {}
                 } else {
                     userCarrotBalance = 0;
                     userWaterBalance = 0;
@@ -3127,6 +3155,7 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                     userLastCheckinDate = '';
                     userLastShareDate = '';
                     userDailyShareCount = 0;
+                    try { localStorage.removeItem(cacheKey); } catch (e) {}
                 }
                 updateCarrotBalanceUI();
             });
@@ -3207,40 +3236,11 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             if (listenersInitialized || !auth.currentUser) return;
             listenersInitialized = true;
 
+            // Nhóm 1 (Ưu tiên cao - nhẹ): Tải ngay để Trang chủ & Menu mượt tức thì
             onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'checkin'), (snap) => {
                 totalCheckins = snap.exists() ? Number(snap.data().total || 0) : 0;
                 const el = document.getElementById('total-checkin-count');
                 if (el) el.textContent = totalCheckins.toLocaleString('vi-VN');
-            }, handleFirestorePermissionError);
-
-            onSnapshot(publicCol('cheers'), (snap) => {
-                cheers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderCheers();
-            }, handleFirestorePermissionError);
-
-            onSnapshot(publicCol('donors'), (snap) => {
-                donors = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderDonors();
-                renderVoteProofs();
-            }, handleFirestorePermissionError);
-
-            onSnapshot(publicCol('donation_audit_logs'), (snap) => {
-                donationAuditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                renderVoteProofs();
-            }, handleFirestorePermissionError);
-
-            onSnapshot(publicCol('vote_proofs'), (snap) => {
-                voteProofs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderVoteProofs();
-            }, handleFirestorePermissionError);
-
-            onSnapshot(publicCol('social_quests'), (snap) => {
-                socialQuests = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderSocialQuests();
             }, handleFirestorePermissionError);
 
             onSnapshot(publicCol('gifts'), (snap) => {
@@ -3250,33 +3250,66 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
                 updateAuthUI();
             }, handleFirestorePermissionError);
 
-            onSnapshot(publicCol('redemptions'), (snap) => {
-                redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-                    renderActivityHistoryModalContent();
-                }
-            }, handleFirestorePermissionError);
-
             onSnapshot(publicCol('posts'), (snap) => {
                 communityPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
                 renderCommunityPosts();
             }, handleFirestorePermissionError);
 
-            onSnapshot(publicCol('wallets'), (snap) => {
-                allWallets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                renderVoteProofs();
-            }, handleFirestorePermissionError);
+            // Nhóm 2 (Dữ liệu nặng): Trì hoãn 600ms để KHÔNG tranh băng thông với Đăng nhập & Ví nước/Carrot
+            setTimeout(() => {
+                onSnapshot(publicCol('cheers'), (snap) => {
+                    cheers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    renderCheers();
+                }, handleFirestorePermissionError);
 
-            onSnapshot(publicCol('activity_logs'), (snap) => {
-                activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderVoteProofs();
-                if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-                    renderActivityHistoryModalContent();
-                }
-            }, handleFirestorePermissionError);
+                onSnapshot(publicCol('donors'), (snap) => {
+                    donors = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    renderDonors();
+                    renderVoteProofs();
+                }, handleFirestorePermissionError);
+
+                onSnapshot(publicCol('donation_audit_logs'), (snap) => {
+                    donationAuditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderVoteProofs();
+                }, handleFirestorePermissionError);
+
+                onSnapshot(publicCol('vote_proofs'), (snap) => {
+                    voteProofs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    renderVoteProofs();
+                }, handleFirestorePermissionError);
+
+                onSnapshot(publicCol('social_quests'), (snap) => {
+                    socialQuests = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    renderSocialQuests();
+                }, handleFirestorePermissionError);
+
+                onSnapshot(publicCol('redemptions'), (snap) => {
+                    redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+                        renderActivityHistoryModalContent();
+                    }
+                }, handleFirestorePermissionError);
+
+                onSnapshot(publicCol('wallets'), (snap) => {
+                    allWallets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderVoteProofs();
+                }, handleFirestorePermissionError);
+
+                onSnapshot(publicCol('activity_logs'), (snap) => {
+                    activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    renderVoteProofs();
+                    if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+                        renderActivityHistoryModalContent();
+                    }
+                }, handleFirestorePermissionError);
+            }, 600);
         }
 
         function renderAllSections() {
