@@ -14,7 +14,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             signOut
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getFirestore,
+            initializeFirestore,
             collection,
             doc,
             getDoc,
@@ -52,7 +52,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         setPersistence(auth, browserLocalPersistence).catch((err) => {
     console.warn('Persistence warning:', err);
 });
-        const db = getFirestore(app);
+        const db = initializeFirestore(app, {
+       experimentalForceLongPolling: true
+   });
         const googleProvider = new GoogleAuthProvider();
 
         // =========================================================================
