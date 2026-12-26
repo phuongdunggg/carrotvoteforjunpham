@@ -1436,16 +1436,6 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
         }
 
 let renderVoteProofsTimer = null;
-function scheduleRenderVoteProofs() {
-    clearTimeout(renderVoteProofsTimer);
-    renderVoteProofsTimer = setTimeout(() => {
-        renderVoteProofs();
-    }, 150);
-}
-
-let adminListenersInitialized = false;
-let historyLoadedOnce = false;
-let renderVoteProofsTimer = null;
 
 function scheduleRenderVoteProofs() {
     clearTimeout(renderVoteProofsTimer);
