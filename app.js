@@ -1445,6 +1445,8 @@ function scheduleRenderVoteProofs() {
 }
 
 // Hàm này CHỈ chạy khi xác nhận tài khoản là ADMIN
+let adminListenersInitialized = false;
+let historyLoadedOnce = false;
 function initAdminRealtimeListeners() {
     if (adminListenersInitialized || !isCurrentUserAdmin) return;
     adminListenersInitialized = true;
