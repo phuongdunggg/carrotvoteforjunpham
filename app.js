@@ -18,6 +18,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             collection,
             doc,
             getDoc,
+            getDocs,    
             addDoc,
             setDoc,
             updateDoc,
@@ -1442,6 +1443,70 @@ function scheduleRenderVoteProofs() {
     }, 150);
 }
 
+let adminListenersInitialized = false;
+let historyLoadedOnce = false;
+let renderVoteProofsTimer = null;
+
+function scheduleRenderVoteProofs() {
+    clearTimeout(renderVoteProofsTimer);
+    renderVoteProofsTimer = setTimeout(() => {
+        renderVoteProofs();
+    }, 150);
+}
+
+// Hàm này CHỈ chạy khi xác nhận tài khoản là ADMIN
+function initAdminRealtimeListeners() {
+    if (adminListenersInitialized || !isCurrentUserAdmin) return;
+    adminListenersInitialized = true;
+
+    onSnapshot(publicCol('donation_audit_logs'), (snap) => {
+        donationAuditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        scheduleRenderVoteProofs();
+    }, handleFirestorePermissionError);
+
+    onSnapshot(publicCol('redemptions'), (snap) => {
+        redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+            renderActivityHistoryModalContent();
+        }
+    }, handleFirestorePermissionError);
+
+    onSnapshot(publicCol('activity_logs'), (snap) => {
+        activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        scheduleRenderVoteProofs();
+        if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+            renderActivityHistoryModalContent();
+        }
+    }, handleFirestorePermissionError);
+}
+
+// Hàm này CHỈ đọc 1 LẦN khi người dùng/CTV bấm mở nút "Lịch sử"
+async function loadHistoryLogsOnce() {
+    if (isCurrentUserAdmin) {
+        initAdminRealtimeListeners();
+        return;
+    }
+    if (historyLoadedOnce) return;
+    historyLoadedOnce = true;
+
+    try {
+        const [redSnap, actSnap] = await Promise.all([
+            getDocs(publicCol('redemptions')),
+            getDocs(publicCol('activity_logs'))
+        ]);
+        redemptions = redSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        activityLogs = actSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderActivityHistoryModalContent();
+    } catch (err) {
+        historyLoadedOnce = false;
+        handleFirestorePermissionError(err);
+    }
+}
+
 function initRealtimeListeners() {
     if (listenersInitialized || !auth.currentUser) return;
     listenersInitialized = true;
@@ -1466,7 +1531,7 @@ function initRealtimeListeners() {
         renderCommunityPosts();
     }, handleFirestorePermissionError);
 
-    // Nhóm 2 (Dữ liệu nặng): Tải sau 100ms + dùng scheduleRenderVoteProofs() để không bị đơ
+    // Nhóm 2 (Chỉ những bảng cần cho người dùng chung)
     setTimeout(() => {
         onSnapshot(publicCol('cheers'), (snap) => {
             cheers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -1478,11 +1543,6 @@ function initRealtimeListeners() {
             donors = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                 .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
             renderDonors();
-            scheduleRenderVoteProofs();
-        }, handleFirestorePermissionError);
-
-        onSnapshot(publicCol('donation_audit_logs'), (snap) => {
-            donationAuditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             scheduleRenderVoteProofs();
         }, handleFirestorePermissionError);
 
@@ -1498,29 +1558,13 @@ function initRealtimeListeners() {
             renderSocialQuests();
         }, handleFirestorePermissionError);
 
-        onSnapshot(publicCol('redemptions'), (snap) => {
-            redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-            if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-                renderActivityHistoryModalContent();
-            }
-        }, handleFirestorePermissionError);
-
         onSnapshot(publicCol('wallets'), (snap) => {
             allWallets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             scheduleRenderVoteProofs();
         }, handleFirestorePermissionError);
-
-        onSnapshot(publicCol('activity_logs'), (snap) => {
-            activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-            scheduleRenderVoteProofs();
-            if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-                renderActivityHistoryModalContent();
-            }
-        }, handleFirestorePermissionError);
     }, 100);
 }
+
         function renderAllSections() {
             renderCheers();
             renderDonors();
@@ -1559,6 +1603,7 @@ function initRealtimeListeners() {
                 // 2. Kiểm tra quyền Admin ngầm phía sau rồi cập nhật lại nút Admin
                 verifyAdminRoleByUid(user.uid).then((isAdmin) => {
                     isCurrentUserAdmin = Boolean(isAdmin);
+                    if (isCurrentUserAdmin) initAdminRealtimeListeners();    
                     updateAuthUI();
                     renderAllSections();
                 }).catch((err) => {
@@ -3510,6 +3555,7 @@ const images = selectedGiftImages.length > 0 ? [...selectedGiftImages] : [driveI
                 return;
             }
             document.getElementById('activity-history-modal')?.classList.remove('hidden');
+            loadHistoryLogsOnce();
             renderActivityHistoryModalContent();
         };
 
