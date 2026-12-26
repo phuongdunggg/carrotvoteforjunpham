@@ -10,61 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Thiết lập font chữ Quicksand và dải màu cam vàng đặc trưng của Carrot x Jun Phạm */
-        body {
-            font-family: 'Quicksand', sans-serif;
-            background-color: #FFF0BE;
-            background-image:
-                radial-gradient(circle at 12% 10%, rgba(255, 162, 57, 0.25) 0%, transparent 45%),
-                radial-gradient(circle at 88% 85%, rgba(255, 162, 89, 0.28) 0%, transparent 48%);
-            color: #476038;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, h4 {
-            text-wrap: balance;
-        }
-        p {
-            text-wrap: pretty;
-        }
-        .glass-card {
-            background-color: #FFFDF7;
-            border: 1.5px solid rgba(255, 162, 57, 0.48);
-            box-shadow: 0 12px 30px -10px rgba(111, 78, 55, 0.14);
-        }
-        .carrot-btn-gradient {
-            background: linear-gradient(135deg, #FFA239 0%, #FFA259 100%);
-        }
-        .carrot-btn-gradient:hover {
-            filter: brightness(1.04);
-        }
-        .tab-active {
-            background: linear-gradient(135deg, #FFA239 0%, #FFA259 100%);
-            color: #FFFFFF !important;
-            box-shadow: 0 6px 16px -4px rgba(255, 162, 57, 0.55);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        @keyframes rainPulse {
-            0%, 100% { transform: scale(1.02); }
-            50% { transform: scale(1.06); }
-        }
-        .garden-rain-anim {
-            animation: rainPulse 0.9s ease-in-out infinite;
-        }
-        /* Thu nhỏ chữ và 3 nút Duyệt / Xóa / Từ chối trong khung chờ duyệt bài đăng */
-#pending-social-quests-list {
-    font-size: 13px !important;
-}
-#pending-social-quests-list button {
-    font-size: 11px !important;
-    padding: 4px 10px !important;
-    border-radius: 8px !important;
-}
+        <link rel="stylesheet" href="style.css?v=1">
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -78,8 +24,27 @@
 
     <!-- === THANH THÔNG BÁO CHẠY CHỮ ĐỔI SỐ GIỌT NƯỚC === -->
 <style>
-<link rel="stylesheet" href="style.css?v=1">
-</style>
+       .carrot-marquee-bar {
+           background: linear-gradient(90deg, #FFEDB9, #FFF8DC, #FFEDB9);
+           border-bottom: 1.5px solid #FFA239;
+           overflow: hidden;
+           white-space: nowrap;
+           width: 100%;
+       }
+       .carrot-marquee-track {
+           display: inline-block;
+           padding: 7px 0;
+           padding-left: 100%;
+           animation: carrot-marquee-scroll 18s linear infinite;
+       }
+       .carrot-marquee-bar:hover .carrot-marquee-track {
+           animation-play-state: paused;
+       }
+       @keyframes carrot-marquee-scroll {
+           0%   { transform: translateX(0); }
+           100% { transform: translateX(-100%); }
+       }
+   </style>
 
 <div class="carrot-marquee-bar text-xs sm:text-sm font-extrabold text-[#476038]">
     <div class="carrot-marquee-track">
