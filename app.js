@@ -1432,86 +1432,93 @@ window.approveSocialQuest = async function (questId, customWaterAmount = null) {
             console.warn('Firestore notice:', err?.message || err);
         }
 
-        function initRealtimeListeners() {
-            if (listenersInitialized || !auth.currentUser) return;
-            listenersInitialized = true;
+let renderVoteProofsTimer = null;
+function scheduleRenderVoteProofs() {
+    clearTimeout(renderVoteProofsTimer);
+    renderVoteProofsTimer = setTimeout(() => {
+        renderVoteProofs();
+    }, 150);
+}
 
-            // Nhóm 1 (Ưu tiên cao - nhẹ): Tải ngay để Trang chủ & Menu mượt tức thì
-            onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'checkin'), (snap) => {
-                totalCheckins = snap.exists() ? Number(snap.data().total || 0) : 0;
-                const el = document.getElementById('total-checkin-count');
-                if (el) el.textContent = totalCheckins.toLocaleString('vi-VN');
-            }, handleFirestorePermissionError);
+function initRealtimeListeners() {
+    if (listenersInitialized || !auth.currentUser) return;
+    listenersInitialized = true;
 
-            onSnapshot(publicCol('gifts'), (snap) => {
-                giftItems = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderGiftGallery();
-                updateAuthUI();
-            }, handleFirestorePermissionError);
+    // Nhóm 1 (Ưu tiên cao - nhẹ): Tải ngay để Trang chủ & Menu mượt tức thì
+    onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'checkin'), (snap) => {
+        totalCheckins = snap.exists() ? Number(snap.data().total || 0) : 0;
+        const el = document.getElementById('total-checkin-count');
+        if (el) el.textContent = totalCheckins.toLocaleString('vi-VN');
+    }, handleFirestorePermissionError);
 
-            onSnapshot(publicCol('posts'), (snap) => {
-                communityPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                renderCommunityPosts();
-            }, handleFirestorePermissionError);
+    onSnapshot(publicCol('gifts'), (snap) => {
+        giftItems = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderGiftGallery();
+        updateAuthUI();
+    }, handleFirestorePermissionError);
 
-            // Nhóm 2 (Dữ liệu nặng): Trì hoãn 600ms để KHÔNG tranh băng thông với Đăng nhập & Ví nước/Carrot
-            setTimeout(() => {
-                onSnapshot(publicCol('cheers'), (snap) => {
-                    cheers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    renderCheers();
-                }, handleFirestorePermissionError);
+    onSnapshot(publicCol('posts'), (snap) => {
+        communityPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderCommunityPosts();
+    }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('donors'), (snap) => {
-                    donors = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    renderDonors();
-                    renderVoteProofs();
-                }, handleFirestorePermissionError);
+    // Nhóm 2 (Dữ liệu nặng): Tải sau 100ms + dùng scheduleRenderVoteProofs() để không bị đơ
+    setTimeout(() => {
+        onSnapshot(publicCol('cheers'), (snap) => {
+            cheers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            renderCheers();
+        }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('donation_audit_logs'), (snap) => {
-                    donationAuditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    renderVoteProofs();
-                }, handleFirestorePermissionError);
+        onSnapshot(publicCol('donors'), (snap) => {
+            donors = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            renderDonors();
+            scheduleRenderVoteProofs();
+        }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('vote_proofs'), (snap) => {
-                    voteProofs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    renderVoteProofs();
-                }, handleFirestorePermissionError);
+        onSnapshot(publicCol('donation_audit_logs'), (snap) => {
+            donationAuditLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            scheduleRenderVoteProofs();
+        }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('social_quests'), (snap) => {
-                    socialQuests = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    renderSocialQuests();
-                }, handleFirestorePermissionError);
+        onSnapshot(publicCol('vote_proofs'), (snap) => {
+            voteProofs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            scheduleRenderVoteProofs();
+        }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('redemptions'), (snap) => {
-                    redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-                        renderActivityHistoryModalContent();
-                    }
-                }, handleFirestorePermissionError);
+        onSnapshot(publicCol('social_quests'), (snap) => {
+            socialQuests = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            renderSocialQuests();
+        }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('wallets'), (snap) => {
-                    allWallets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                    renderVoteProofs();
-                }, handleFirestorePermissionError);
+        onSnapshot(publicCol('redemptions'), (snap) => {
+            redemptions = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+                renderActivityHistoryModalContent();
+            }
+        }, handleFirestorePermissionError);
 
-                onSnapshot(publicCol('activity_logs'), (snap) => {
-                    activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                    renderVoteProofs();
-                    if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
-                        renderActivityHistoryModalContent();
-                    }
-                }, handleFirestorePermissionError);
-            }, 600);
-        }
+        onSnapshot(publicCol('wallets'), (snap) => {
+            allWallets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            scheduleRenderVoteProofs();
+        }, handleFirestorePermissionError);
 
+        onSnapshot(publicCol('activity_logs'), (snap) => {
+            activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            scheduleRenderVoteProofs();
+            if (!document.getElementById('activity-history-modal')?.classList.contains('hidden')) {
+                renderActivityHistoryModalContent();
+            }
+        }, handleFirestorePermissionError);
+    }, 100);
+}
         function renderAllSections() {
             renderCheers();
             renderDonors();
